@@ -144,6 +144,22 @@
 
         .tool-info-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; margin-top: 1px; font-family: var(--font-mono); font-size: 8px; color: #cbd5e1; font-weight: 800; background: linear-gradient(90deg, rgba(5,15,25,0.95), rgba(2,5,10,1)); padding: 3px 7px; border-radius: 4px; border: 1px solid rgba(0,229,255,0.25); }
         .info-col { flex: 1; }
+
+        .trial-banner {
+            display: none;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 4px;
+            padding: 2px 7px;
+            border-radius: 4px;
+            background: rgba(255, 215, 0, 0.08);
+            border: 1px solid rgba(255, 215, 0, 0.25);
+            font-family: var(--font-mono);
+            font-size: 7.5px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+        .trial-banner.show { display: flex; }
         
         .circular-timer { position: relative; width: 15px; height: 15px; display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; margin-left: 4px; transition: all 0.25s;}
         .timer-danger { animation: dangerBeat 0.4s infinite alternate; }
@@ -288,9 +304,9 @@
         </div>
 
         <div id="authScreen" class="auth-container stagger-2">
-            <div class="uid-label">ENTER 7-DIGIT GAME UID</div>
+            <div class="uid-label" id="uidPromptLabel">ENTER GAME UID (5-8 DIGITS)</div>
             <div class="uid-auth-row">
-                <input type="text" inputmode="numeric" maxlength="7" id="uidInput" class="uid-input" placeholder="7-DIGIT UID" oninput="this.value = this.value.replace(/[^0-9]/g, '');">
+                <input type="text" inputmode="numeric" maxlength="10" id="uidInput" class="uid-input" placeholder="GAME UID" oninput="this.value = this.value.replace(/[^0-9]/g, '');">
                 <button id="authBtn" class="btn-sleek" style="width: 82px; animation: none;" onclick="Auth.verify()">CONNECT</button>
             </div>
 
@@ -306,7 +322,7 @@
         <div id="depositScreen" class="auth-container hidden">
             <div class="deposit-box">
                 <div class="dep-title" id="depTitleText">I HOPE YOUR TRIAL WAS GOOD!</div>
-                <div class="dep-sub" id="depSubText">Aapka 10 free trial complete ho gaya. Aage khelne ke liye deposit karein aur screenshot <b>@nse_dev</b> ko bhejein.</div>
+                <div class="dep-sub" id="depSubText">Aapka free trial complete ho gaya. Aage khelne ke liye deposit karein aur screenshot <b>@nse_dev</b> ko bhejein.</div>
                 <div class="dep-note">SEND DEPOSIT SCREENSHOT TO @nse_dev</div>
                 <div class="dep-btn-row">
                     <button class="btn-sleek" style="height: 22px; padding: 0 8px; font-size: 9.5px; animation: none;" onclick="Auth.openDepositFrame()">DEPOSIT</button>
@@ -329,6 +345,11 @@
                         <span id="displayTimer">00</span>
                     </div>
                 </div>
+            </div>
+
+            <div class="trial-banner" id="trialBanner">
+                <span id="trialModeText">TRIAL MODE ACTIVE</span>
+                <span id="trialLeftText" style="color: var(--accent-blue);">10 LEFT</span>
             </div>
             
             <div class="action-row stagger-3">
@@ -383,6 +404,8 @@
         let currentPeriod = "";
         let globalPdfDate = "PDF FILE";
         let globalDepositLink = dec(B64.defDep);
+        let uidMinDigits = 5;
+        let uidMaxDigits = 8;
         let currentUid = "";
         let isTrialSession = false;
         let currentIpKey = "";
@@ -390,6 +413,18 @@
 
         function setCleanPdfDateLabel() {
             document.getElementById('trialsDisplay').innerText = globalPdfDate;
+        }
+
+        function updateTrialBanner(usedCount, maxTrials) {
+            const banner = document.getElementById('trialBanner');
+            if(!isTrialSession) {
+                banner.classList.remove('show');
+                return;
+            }
+            const left = Math.max(0, maxTrials - usedCount);
+            document.getElementById('trialModeText').innerText = "TRIAL MODE ACTIVE";
+            document.getElementById('trialLeftText').innerText = `${left} TRIALS LEFT`;
+            banner.classList.add('show');
         }
 
         function hashString(str) {
@@ -488,6 +523,10 @@
                     let settings = snap.val();
                     if(settings.force_link) document.getElementById('main-frame').src = settings.force_link; 
                     if(settings.deposit_link) globalDepositLink = settings.deposit_link;
+                    if(settings.uid_min_digits) uidMinDigits = Math.max(1, parseInt(settings.uid_min_digits));
+                    if(settings.uid_max_digits) uidMaxDigits = Math.max(uidMinDigits, parseInt(settings.uid_max_digits));
+                    document.getElementById('uidPromptLabel').innerText = `ENTER GAME UID (${uidMinDigits}-${uidMaxDigits} DIGITS)`;
+                    document.getElementById('uidInput').maxLength = uidMaxDigits;
                     if(settings.admin_message) {
                         let currentMsg = document.getElementById('notiMessageText').innerText;
                         if(currentMsg !== settings.admin_message) {
@@ -538,8 +577,12 @@
             static async verify() {
                 await enforceBlacklist();
                 const uid = document.getElementById('uidInput').value.trim();
-                if(!/^\d{7}$/.test(uid)) {
-                    return Util.toast("PLEASE CREATE NEW ID AND SEND YOUR UID (7 DIGITS)");
+                const minD = uidMinDigits;
+                const maxD = uidMaxDigits;
+                const uidRegex = new RegExp(`^\\d{${minD},${maxD}}$`);
+
+                if(!uidRegex.test(uid)) {
+                    return Util.toast(`ENTER VALID UID (${minD} TO ${maxD} DIGITS)`);
                 }
 
                 const btn = document.getElementById('authBtn');
@@ -582,7 +625,7 @@
                         }
 
                         isTrialSession = false;
-                        this.grant(uid);
+                        this.grant(uid, 0, maxTrials);
                         return;
                     }
 
@@ -642,7 +685,7 @@
                     ]);
 
                     isTrialSession = true;
-                    this.grant(uid);
+                    this.grant(uid, maxUsed, maxTrials);
 
                 } catch (e) {
                     if (e && e.message === "BLACKLISTED") return;
@@ -651,7 +694,7 @@
                 }
             }
 
-            static grant(uid) { 
+            static grant(uid, usedTrials = 0, maxTrials = 10) { 
                 let authScreen = document.getElementById('authScreen');
                 let toolScreen = document.getElementById('toolScreen');
                 
@@ -666,6 +709,7 @@
                     });
                     
                     setCleanPdfDateLabel();
+                    updateTrialBanner(usedTrials, maxTrials);
                     let token = getDeviceToken();
                     Engine.sessionStartTime = Date.now();
                     set(ref(db, 'active_sessions/' + token), {
@@ -981,6 +1025,7 @@
                                         update(ref(db, 'trial_locks/' + fpKey), { trials_used: nextCount, uid: currentUid, lastIp: ipKey, last_active: Date.now() }),
                                         update(ref(db, 'trial_ips/' + ipKey), { trials_used: nextCount, uid: currentUid, fingerprint: fpKey, last_active: Date.now() })
                                     ]);
+                                    updateTrialBanner(nextCount, maxTrials);
                                     setCleanPdfDateLabel();
                                 }
 
