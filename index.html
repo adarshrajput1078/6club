@@ -14,20 +14,15 @@
             --primary: #FFD700; 
             --primary-dark: #B8860B; 
             --primary-glow: rgba(255, 215, 0, 0.85); 
-            
             --accent-blue: #00E5FF; 
             --accent-blue-dark: #0088CC;
             --accent-blue-glow: rgba(0, 229, 255, 0.85);
-            
             --silver: #E0E0E0;
             --gold: #FFD700;
-            
             --bg-dark: #02050A; 
-            --bg-panel: rgba(5, 10, 15, 0.95); 
-            
+            --bg-panel: rgba(5, 10, 15, 0.96); 
             --green: #00FF7F; --green-glow: rgba(0, 255, 127, 0.8);
             --red: #FF3333; --red-glow: rgba(255, 51, 51, 0.85); 
-            
             --font-massive: 'Black Ops One', system-ui; 
             --font-tall: 'Teko', sans-serif;
             --font-ui: 'Inter', sans-serif; 
@@ -40,211 +35,208 @@
         
         body::after { 
             content: ""; position: absolute; top: 0; left: 0; width: 100vw; height: 100vh; 
-            background: linear-gradient(rgba(255, 215, 0, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 229, 255, 0.03) 1px, transparent 1px), radial-gradient(circle, transparent 40%, rgba(0,0,0,0.9) 150%); 
-            background-size: 20px 20px, 20px 20px, 100% 100%; z-index: 99999999; pointer-events: none; opacity: 0.7;
+            background: linear-gradient(rgba(255, 215, 0, 0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 229, 255, 0.025) 1px, transparent 1px), radial-gradient(circle, transparent 45%, rgba(0,0,0,0.9) 150%); 
+            background-size: 20px 20px, 20px 20px, 100% 100%; z-index: 99999999; pointer-events: none; opacity: 0.65;
         }
 
-        .app-fade-in { animation: appFadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-        .stagger-1 { animation: slideUpFade 0.6s 0.1s cubic-bezier(0.16, 1, 0.3, 1) forwards; opacity: 0; }
-        .stagger-2 { animation: slideUpFade 0.6s 0.15s cubic-bezier(0.16, 1, 0.3, 1) forwards; opacity: 0; }
-        .stagger-3 { animation: slideUpFade 0.6s 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards; opacity: 0; }
+        .app-fade-in { animation: appFadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .stagger-1 { animation: slideUpFade 0.45s 0.06s cubic-bezier(0.16, 1, 0.3, 1) forwards; opacity: 0; }
+        .stagger-2 { animation: slideUpFade 0.45s 0.1s cubic-bezier(0.16, 1, 0.3, 1) forwards; opacity: 0; }
+        .stagger-3 { animation: slideUpFade 0.45s 0.14s cubic-bezier(0.16, 1, 0.3, 1) forwards; opacity: 0; }
         
-        @keyframes appFadeIn { 0% { opacity: 0; transform: translateY(15px) scale(0.98); filter: blur(6px); } 100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); } }
-        @keyframes appFadeOut { 0% { opacity: 1; transform: scale(1); filter: blur(0); } 100% { opacity: 0; transform: scale(1.03); filter: blur(8px); } }
-        @keyframes slideUpFade { 0% { opacity: 0; transform: translateY(10px); } 100% { opacity: 1; transform: translateY(0); } }
+        @keyframes appFadeIn { 0% { opacity: 0; transform: translateY(10px) scale(0.99); filter: blur(4px); } 100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); } }
+        @keyframes appFadeOut { 0% { opacity: 1; transform: scale(1); filter: blur(0); } 100% { opacity: 0; transform: scale(1.02); filter: blur(6px); } }
+        @keyframes slideUpFade { 0% { opacity: 0; transform: translateY(6px); } 100% { opacity: 1; transform: translateY(0); } }
 
-        .shake-screen { animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both; }
-        @keyframes shake { 10%, 90% { transform: translate3d(-1px, 0, 0); } 20%, 80% { transform: translate3d(2px, 0, 0); } 30%, 50%, 70% { transform: translate3d(-4px, 0, 0); filter: hue-rotate(5deg); } 40%, 60% { transform: translate3d(4px, 0, 0); } }
+        .shake-screen { animation: shake 0.45s cubic-bezier(.36,.07,.19,.97) both; }
+        @keyframes shake { 10%, 90% { transform: translate3d(-1px, 0, 0); } 20%, 80% { transform: translate3d(2px, 0, 0); } 30%, 50%, 70% { transform: translate3d(-3px, 0, 0); filter: hue-rotate(4deg); } 40%, 60% { transform: translate3d(3px, 0, 0); } }
 
-        #top-panel { flex: 0 0 auto; height: auto; width: 100%; z-index: 10; position: relative; padding: 4px 8px; background: var(--bg-panel); backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px); border-bottom: 2px solid rgba(255, 215, 0, 0.4); box-shadow: 0 10px 25px rgba(0,0,0,1), inset 0 -1px 12px rgba(255, 215, 0, 0.2); display: flex; flex-direction: column; }
+        #top-panel { flex: 0 0 auto; height: auto; width: 100%; z-index: 10; position: relative; padding: 4px 7px; background: var(--bg-panel); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border-bottom: 1.5px solid rgba(255, 215, 0, 0.35); box-shadow: 0 8px 20px rgba(0,0,0,0.95), inset 0 -1px 8px rgba(255, 215, 0, 0.15); display: flex; flex-direction: column; }
         #bottom-panel { flex: 1; width: 100%; background: #000; position: relative; z-index: 1; }
         iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; display: block; background: #000;}
 
-        .badge-247 { display: inline-flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #B8860B, #FFD700); color: #000; font-family: var(--font-zombie); font-size: 7px; font-weight: 900; padding: 1.5px 4px; border-radius: 3px; letter-spacing: 1px; box-shadow: 0 0 8px rgba(255, 215, 0, 0.6), inset 0 0 3px rgba(255, 255, 255, 0.6); animation: pulse247 2s cubic-bezier(0.4, 0, 0.2, 1) infinite alternate; border: 1px solid rgba(255, 255, 255, 0.4); margin-left: 4px;}
-        @keyframes pulse247 { 0% { transform: scale(1); filter: drop-shadow(0 0 3px #FFD700) brightness(1); } 100% { transform: scale(1.05); filter: drop-shadow(0 0 8px #FFD700) brightness(1.2); } }
+        .badge-247 { display: inline-flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #B8860B, #FFD700); color: #000; font-family: var(--font-zombie); font-size: 6.5px; font-weight: 900; padding: 1px 4px; border-radius: 3px; letter-spacing: 0.7px; box-shadow: 0 0 6px rgba(255, 215, 0, 0.5); animation: pulse247 2s cubic-bezier(0.4, 0, 0.2, 1) infinite alternate; border: 1px solid rgba(255, 255, 255, 0.35); margin-left: 3px;}
+        @keyframes pulse247 { 0% { transform: scale(1); brightness(1); } 100% { transform: scale(1.04); brightness(1.15); } }
 
-        .top-header { width: 100%; display: flex; justify-content: space-between; align-items: center; margin-bottom: 2px; padding-bottom: 4px; border-bottom: 1px solid rgba(255,215,0,0.15);}
-        .header-left { display: flex; flex-direction: column; justify-content: center; gap: 2px; width: 100%; }
+        .top-header { width: 100%; display: flex; justify-content: space-between; align-items: center; margin-bottom: 2px; padding-bottom: 3px; border-bottom: 1px solid rgba(255,215,0,0.14);}
+        .header-left { display: flex; flex-direction: column; justify-content: center; gap: 1.5px; width: 100%; }
         .brand-row { display: flex; justify-content: space-between; align-items: center; width: 100%; position: relative;}
         
-        .brand-container { display: flex; align-items: center; gap: 4px; position: relative; transform: skewX(-5deg);}
-        .brand-crown { position: absolute; top: -11px; left: -8px; font-size: 14px; filter: drop-shadow(0 0 5px var(--gold)); transform: rotate(-20deg); z-index: 2;}
+        .brand-container { display: flex; align-items: center; gap: 3px; position: relative; transform: skewX(-4deg);}
+        .brand-crown { position: absolute; top: -9px; left: -6px; font-size: 11px; filter: drop-shadow(0 0 4px var(--gold)); transform: rotate(-18deg); z-index: 2;}
         
-        .brand-khelv { font-family: var(--font-massive); font-size: 22px; font-weight: 400; letter-spacing: 1px; color: transparent; 
-            background: linear-gradient(180deg, #FFE600 0%, #FFB300 40%, #FF8000 80%, #D2691E 100%); 
+        .brand-khelv { font-family: var(--font-massive); font-size: 17px; font-weight: 400; letter-spacing: 0.6px; color: transparent; 
+            background: linear-gradient(180deg, #FFE600 0%, #FFB300 45%, #FF8000 85%, #D2691E 100%); 
             -webkit-background-clip: text; line-height: 1; 
-            filter: drop-shadow(0 2px 2px rgba(139,0,0,0.8)) drop-shadow(0 0 8px rgba(255,215,0,0.6)); font-style: italic;
+            filter: drop-shadow(0 1px 2px rgba(139,0,0,0.8)); font-style: italic;
         }
         
-        .brand-win { font-family: var(--font-massive); font-size: 22px; font-weight: 400; letter-spacing: 1px; color: transparent; 
-            background: linear-gradient(180deg, #E0FFFF 0%, #00E5FF 40%, #0088CC 80%, #00008B 100%); 
+        .brand-win { font-family: var(--font-massive); font-size: 17px; font-weight: 400; letter-spacing: 0.6px; color: transparent; 
+            background: linear-gradient(180deg, #E0FFFF 0%, #00E5FF 45%, #0088CC 85%, #00008B 100%); 
             -webkit-background-clip: text; line-height: 1; 
-            filter: drop-shadow(0 2px 2px rgba(0,0,139,0.8)) drop-shadow(0 0 8px rgba(0,229,255,0.6)); font-style: italic; margin-left: 2px;
+            filter: drop-shadow(0 1px 2px rgba(0,0,139,0.8)); font-style: italic; margin-left: 1px;
         }
         
-        .win-stamp { font-family: var(--font-massive); font-size: 9px; color: var(--green); border: 1.5px solid var(--green); padding: 1px 3px; background: rgba(0, 255, 127, 0.1); border-radius: 3px; transform: rotate(-10deg); text-shadow: 0 0 4px var(--green); display: none; letter-spacing: 1px; box-shadow: 0 0 10px rgba(0,255,127,0.3); margin-left: 6px;}
-        .win-stamp.show { display: block; animation: winSmash 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;}
-        @keyframes winSmash { 0% { transform: scale(2.5) rotate(-40deg); opacity: 0; filter: blur(6px); } 100% { transform: scale(1) rotate(-10deg); opacity: 1; filter: blur(0); } }
+        .win-stamp { font-family: var(--font-massive); font-size: 8px; color: var(--green); border: 1px solid var(--green); padding: 0.5px 3px; background: rgba(0, 255, 127, 0.12); border-radius: 3px; transform: rotate(-8deg); text-shadow: 0 0 4px var(--green); display: none; letter-spacing: 0.8px; margin-left: 5px;}
+        .win-stamp.show { display: block; animation: winSmash 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;}
+        @keyframes winSmash { 0% { transform: scale(2) rotate(-25deg); opacity: 0; } 100% { transform: scale(1) rotate(-8deg); opacity: 1; } }
 
-        .controls-row { display: flex; align-items: center; gap: 5px; }
-        .noti-btn { background: rgba(0,0,0,0.8); border: 1px solid rgba(255,215,0,0.4); border-radius: 4px; padding: 2px 6px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 12px; position: relative; transition: 0.1s; box-shadow: inset 0 0 4px rgba(255,215,0,0.2);}
-        .noti-btn:active { transform: scale(0.85); }
-        .noti-dot { position: absolute; top: -2px; right: -2px; width: 7px; height: 7px; background: var(--accent-blue); border-radius: 50%; box-shadow: 0 0 8px var(--accent-blue); animation: blinkBlue 1s infinite alternate; display: none;}
-        @keyframes blinkBlue { 0% { opacity: 1; transform: scale(1); } 100% { opacity: 0.6; transform: scale(1.2); } }
+        .controls-row { display: flex; align-items: center; gap: 4px; }
+        .noti-btn { background: rgba(0,0,0,0.85); border: 1px solid rgba(255,215,0,0.35); border-radius: 4px; padding: 1.5px 5px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 11px; position: relative; transition: 0.1s; }
+        .noti-btn:active { transform: scale(0.88); }
+        .noti-dot { position: absolute; top: -2px; right: -2px; width: 6px; height: 6px; background: var(--accent-blue); border-radius: 50%; box-shadow: 0 0 6px var(--accent-blue); animation: blinkBlue 1s infinite alternate; display: none;}
+        @keyframes blinkBlue { 0% { opacity: 1; transform: scale(1); } 100% { opacity: 0.6; transform: scale(1.15); } }
         
         .status-row { display: flex; align-items: center; gap: 5px;}
-        .server-status { display: inline-flex; align-items: center; gap: 3px; font-size: 8px; font-family: var(--font-mono); color: var(--green); font-weight: 900; text-shadow: 0 0 5px rgba(0,255,127,0.6); letter-spacing: 0.5px;}
-        .live-dot { width: 4px; height: 4px; background: var(--green); border-radius: 50%; box-shadow: 0 0 6px var(--green); animation: blinkGreen 1.2s infinite alternate;}
-        @keyframes blinkGreen { 0% { opacity: 1; transform: scale(1.3);} 100% { opacity: 0.4; transform: scale(0.7);} }
-        .ping-meter { font-size: 8px; font-family: var(--font-mono); font-weight: 900; color: #999; display: flex; align-items: center; gap: 3px; margin-left: auto; letter-spacing: 0.5px;}
-        .ping-val { color: var(--accent-blue); text-shadow: 0 0 8px rgba(0,229,255,0.7);}
+        .server-status { display: inline-flex; align-items: center; gap: 3px; font-size: 7.5px; font-family: var(--font-mono); color: var(--green); font-weight: 900; letter-spacing: 0.4px;}
+        .live-dot { width: 4px; height: 4px; background: var(--green); border-radius: 50%; box-shadow: 0 0 5px var(--green); animation: blinkGreen 1.2s infinite alternate;}
+        @keyframes blinkGreen { 0% { opacity: 1; transform: scale(1.2);} 100% { opacity: 0.5; transform: scale(0.8);} }
+        .ping-meter { font-size: 7.5px; font-family: var(--font-mono); font-weight: 900; color: #94a3b8; display: flex; align-items: center; gap: 2px; margin-left: auto; letter-spacing: 0.4px;}
+        .ping-val { color: var(--accent-blue); }
 
-        .tabs { display: flex; background: rgba(5,10,15,0.95); border-radius: 4px; padding: 2px; border: 1px solid rgba(0,229,255,0.3); box-shadow: inset 0 2px 4px rgba(0,0,0,1);}
-        .tab-btn { padding: 2px 8px; font-size: 8px; font-weight: 900; color: #777; cursor: pointer; border-radius: 3px; border: none; background: transparent; font-family: var(--font-ui); transition: 0.3s; letter-spacing: 0.5px;}
-        .tab-btn.active { background: linear-gradient(180deg, var(--accent-blue), var(--accent-blue-dark)); color: #fff; box-shadow: 0 2px 8px rgba(0,229,255,0.6); text-shadow: 0 1px 3px rgba(0,0,0,0.5);}
+        .tabs { display: flex; background: rgba(5,10,15,0.95); border-radius: 4px; padding: 1.5px; border: 1px solid rgba(0,229,255,0.28); }
+        .tab-btn { padding: 2px 7px; font-size: 7.5px; font-weight: 900; color: #777; cursor: pointer; border-radius: 2.5px; border: none; background: transparent; font-family: var(--font-ui); transition: 0.25s; letter-spacing: 0.4px;}
+        .tab-btn.active { background: linear-gradient(180deg, var(--accent-blue), var(--accent-blue-dark)); color: #000; box-shadow: 0 1px 6px rgba(0,229,255,0.5); }
 
-        .btn-sleek { position: relative; overflow: hidden; height: 32px; padding: 0 12px; font-size: 13px; letter-spacing: 1.5px; font-family: var(--font-tall); font-weight: 900; cursor: pointer; border-radius: 4px; border: 1px solid rgba(255,215,0,0.5); background: linear-gradient(135deg, var(--primary), #FFF8DC, var(--primary)); background-size: 200% 200%; color: #000; display: flex; align-items: center; justify-content: center; text-transform: uppercase; box-shadow: 0 4px 10px rgba(0,0,0,0.9), 0 0 8px rgba(255,215,0,0.4); flex-shrink: 0; animation: gradientShine 3s ease infinite, breathBtn 2s infinite alternate; transition: 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);}
-        .btn-sleek:active { transform: translateY(3px) scale(0.95); box-shadow: 0 1px 3px rgba(0,0,0,1); border-color: transparent;}
-        .btn-sleek:disabled { background: #333; color: #777; cursor: not-allowed; animation: none; box-shadow: inset 0 0 10px rgba(0,0,0,1); border-color: #222;}
+        .btn-sleek { position: relative; overflow: hidden; height: 27px; padding: 0 10px; font-size: 11px; letter-spacing: 1px; font-family: var(--font-tall); font-weight: 900; cursor: pointer; border-radius: 4px; border: 1px solid rgba(255,215,0,0.45); background: linear-gradient(135deg, var(--primary), #FFF8DC, var(--primary)); background-size: 200% 200%; color: #000; display: flex; align-items: center; justify-content: center; text-transform: uppercase; box-shadow: 0 3px 8px rgba(0,0,0,0.85); flex-shrink: 0; animation: gradientShine 3s ease infinite, breathBtn 2.2s infinite alternate; transition: 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);}
+        .btn-sleek:active { transform: translateY(2px) scale(0.96); }
+        .btn-sleek:disabled { background: #262626; color: #777; cursor: not-allowed; animation: none; box-shadow: none; border-color: #1f1f1f;}
         @keyframes gradientShine { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
-        @keyframes breathBtn { 0% { box-shadow: 0 4px 10px rgba(0,0,0,0.9), 0 0 8px rgba(255,215,0,0.3); } 100% { box-shadow: 0 4px 15px rgba(0,0,0,1), 0 0 20px rgba(255,215,0,0.8); border-color: #FFF;} }
+        @keyframes breathBtn { 0% { box-shadow: 0 3px 8px rgba(0,0,0,0.85), 0 0 6px rgba(255,215,0,0.25); } 100% { box-shadow: 0 3px 12px rgba(0,0,0,0.95), 0 0 14px rgba(255,215,0,0.65); } }
 
-        .auth-container, .tool-container { width: 100%; display: flex; flex-direction: column; flex: 1; margin-top: 4px;}
+        .auth-container, .tool-container { width: 100%; display: flex; flex-direction: column; flex: 1; margin-top: 2px;}
         .hidden { display: none !important; }
         
-        .pin-label { text-align:center; font-size:11px; font-family:var(--font-tall); color:var(--primary); letter-spacing:2px; text-shadow: 0 0 8px rgba(255,215,0,0.6); margin-bottom: 4px; font-weight: 700;}
-        .pin-group { display: flex; gap: 6px; justify-content: center; width: 100%; margin: 4px 0 12px 0; perspective: 1000px;}
-        
-        .pin-block { 
-            width: 34px; height: 44px; 
-            border-radius: 5px; 
-            border: 1px solid rgba(0, 229, 255, 0.3); 
-            border-top: 1px solid rgba(255,255,255,0.1);
-            border-bottom: 3px solid var(--accent-blue-dark);
-            background: linear-gradient(180deg, #05101A, #02050A); 
-            text-align: center; color: #fff; font-size: 22px; font-weight: 900; font-family: var(--font-zombie); 
-            outline: none; transition: all 0.15s ease-out; 
-            box-shadow: inset 0 4px 10px rgba(0,0,0,1), 0 4px 8px rgba(0,0,0,0.8); 
-            caret-color: transparent; text-shadow: 0 0 10px var(--accent-blue-glow);
+        .uid-label { text-align:center; font-size:10px; font-family:var(--font-tall); color:var(--primary); letter-spacing:1.4px; margin-bottom: 2px; font-weight: 700;}
+        .uid-auth-row { display: flex; gap: 6px; align-items: center; justify-content: center; width: 100%; max-width: 280px; margin: 2px auto 4px auto; }
+        .uid-input {
+            width: 100%; height: 28px; padding: 0 8px;
+            border-radius: 4px;
+            border: 1px solid rgba(0, 229, 255, 0.35);
+            border-bottom: 2px solid var(--accent-blue-dark);
+            background: linear-gradient(180deg, #05101A, #02050A);
+            text-align: center; color: var(--primary); font-size: 13px; font-weight: 900;
+            font-family: var(--font-mono); letter-spacing: 2px; outline: none;
         }
-        
-        .pin-block:focus { 
-            border-color: var(--primary); border-bottom: 1px solid var(--primary); border-top: 3px solid #FFF;
-            box-shadow: inset 0 5px 15px rgba(0,0,0,1), 0 0 15px rgba(255,215,0,0.5); 
-            background: linear-gradient(180deg, #1A1505, #0A0802); 
-            transform: translateY(2px); 
-            color: var(--primary);
-            text-shadow: 0 0 10px var(--primary-glow);
-        }
-        
-        .pin-pop { animation: pinMechanic 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards !important; }
-        @keyframes pinMechanic { 
-            0% { transform: translateY(2px); filter: brightness(1); } 
-            50% { transform: translateY(-4px) scale(1.1); filter: brightness(1.6); box-shadow: 0 10px 20px var(--primary), inset 0 0 10px #fff; background: rgba(255,215,0,0.4); color:#000; border-color:#fff;} 
-            100% { transform: translateY(0px) scale(1); filter: brightness(1); } 
+        .uid-input:focus {
+            border-color: var(--primary);
+            border-bottom-color: var(--primary);
+            box-shadow: 0 0 8px rgba(255, 215, 0, 0.25);
         }
 
-        .contact-admin { margin-top: 12px; text-align: center; display: flex; flex-direction: column; gap: 6px; align-items: center;}
-        .contact-admin span { font-size: 9px; color: #888; font-family: var(--font-mono); letter-spacing: 1px; font-weight: 900;}
-        .tg-btn { display: flex; align-items: center; gap: 6px; background: linear-gradient(135deg, #0088cc, #005580); color: #fff; padding: 6px 16px; border-radius: 15px; font-family: var(--font-ui); font-size: 10px; font-weight: 900; text-decoration: none; box-shadow: 0 4px 10px rgba(0, 136, 204, 0.5); transition: 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275); border: 1px solid rgba(255,255,255,0.2); letter-spacing: 1px;}
-        .tg-btn:active { transform: scale(0.92); box-shadow: 0 2px 4px rgba(0,136,204,0.7); }
+        .deposit-box {
+            background: rgba(8, 15, 24, 0.92);
+            border: 1px solid rgba(255, 215, 0, 0.35);
+            padding: 6px 8px;
+            border-radius: 5px;
+            text-align: center;
+            margin-top: 2px;
+        }
+        .dep-title { color: var(--primary); font-family: var(--font-tall); font-weight: 700; font-size: 12px; letter-spacing: 0.8px; line-height: 1.1; margin-bottom: 2px; }
+        .dep-sub { color: #cbd5e1; font-size: 8.5px; font-family: var(--font-ui); font-weight: 600; line-height: 1.25; margin-bottom: 3px; }
+        .dep-note { color: var(--accent-blue); font-size: 8px; font-family: var(--font-mono); font-weight: 800; letter-spacing: 0.4px; margin-bottom: 5px; }
+        .dep-btn-row { display: flex; gap: 5px; justify-content: center; align-items: center; flex-wrap: wrap; }
 
-        .tool-info-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; margin-top: 2px; font-family: var(--font-mono); font-size: 8px; color: #ccc; font-weight: 900; background: linear-gradient(90deg, rgba(5,15,25,0.95), rgba(2,5,10,1)); padding: 4px 8px; border-radius: 4px; border: 1px solid rgba(0,229,255,0.3); box-shadow: inset 0 0 8px rgba(0,0,0,1), 0 2px 4px rgba(0,0,0,0.5); }
+        .contact-admin { margin-top: 4px; text-align: center; display: flex; flex-direction: row; gap: 6px; align-items: center; justify-content: center; flex-wrap: wrap;}
+        .contact-admin span { font-size: 8px; color: #888; font-family: var(--font-mono); letter-spacing: 0.5px; font-weight: 800;}
+        .tg-btn { display: inline-flex; align-items: center; gap: 4px; background: linear-gradient(135deg, #0088cc, #005580); color: #fff; padding: 3px 9px; border-radius: 12px; font-family: var(--font-ui); font-size: 8.5px; font-weight: 800; text-decoration: none; box-shadow: 0 2px 6px rgba(0, 136, 204, 0.4); transition: 0.15s; border: 1px solid rgba(255,255,255,0.18); letter-spacing: 0.5px;}
+        .tg-btn:active { transform: scale(0.94); }
+
+        .tool-info-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; margin-top: 1px; font-family: var(--font-mono); font-size: 8px; color: #cbd5e1; font-weight: 800; background: linear-gradient(90deg, rgba(5,15,25,0.95), rgba(2,5,10,1)); padding: 3px 7px; border-radius: 4px; border: 1px solid rgba(0,229,255,0.25); }
         .info-col { flex: 1; }
         
-        .circular-timer { position: relative; width: 16px; height: 16px; display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; margin-left: 6px; transition: all 0.3s;}
+        .circular-timer { position: relative; width: 15px; height: 15px; display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; margin-left: 4px; transition: all 0.25s;}
         .timer-danger { animation: dangerBeat 0.4s infinite alternate; }
-        @keyframes dangerBeat { 0% { transform: scale(1); filter: drop-shadow(0 0 4px var(--red)); } 100% { transform: scale(1.2); filter: drop-shadow(0 0 15px var(--red)); } }
-        .circular-timer svg { position: absolute; top: 0; left: 0; transform: rotate(-90deg); width: 100%; height: 100%; drop-shadow: 0 0 4px var(--accent-blue-glow);}
+        @keyframes dangerBeat { 0% { transform: scale(1); filter: drop-shadow(0 0 3px var(--red)); } 100% { transform: scale(1.15); filter: drop-shadow(0 0 10px var(--red)); } }
+        .circular-timer svg { position: absolute; top: 0; left: 0; transform: rotate(-90deg); width: 100%; height: 100%; }
         .timer-bg { fill: none; stroke: rgba(255,255,255,0.1); stroke-width: 3; }
         .timer-progress { fill: none; stroke: var(--accent-blue); stroke-width: 3; stroke-dasharray: 100; stroke-dashoffset: 0; transition: stroke-dashoffset 1s linear; stroke-linecap: round; }
-        #displayTimer { font-family: var(--font-mono); font-size: 8px; font-weight: 900; color: #fff; z-index: 2;}
+        #displayTimer { font-family: var(--font-mono); font-size: 7.5px; font-weight: 900; color: #fff; z-index: 2;}
 
-        .action-row { display: flex; gap: 8px; position: relative; width: 100%; align-items: center; justify-content: space-between; min-height: 44px;}
-        .input-group { display: flex; gap: 10px; flex: 1; justify-content: center; align-items: center; }
+        .action-row { display: flex; gap: 6px; position: relative; width: 100%; align-items: center; justify-content: space-between; min-height: 34px;}
+        .input-group { display: flex; gap: 8px; flex: 1; justify-content: center; align-items: center; }
         
-        .vault-wrapper { position: relative; display: flex; justify-content: center; align-items: center; width: 34px; height: 34px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #0A152A 0%, #02050A 80%); box-shadow: inset 0 2px 6px rgba(0,0,0,1), 0 3px 8px rgba(0,0,0,0.9); animation: floatIdle 3s ease-in-out infinite alternate; }
-        .vault-wrapper::before { content: ''; position: absolute; width: 115%; height: 115%; border-radius: 50%; border: 1.5px solid transparent; border-top: 1.5px solid var(--primary); border-bottom: 1.5px solid var(--accent-blue); animation: spinRight 2.5s infinite linear; box-shadow: 0 0 4px var(--primary-glow);}
-        .vault-wrapper img { position: relative; z-index: 2; height: 16px; filter: drop-shadow(0 2px 3px rgba(0,0,0,1)); }
+        .vault-wrapper { position: relative; display: flex; justify-content: center; align-items: center; width: 28px; height: 28px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #0A152A 0%, #02050A 80%); box-shadow: inset 0 2px 5px rgba(0,0,0,1), 0 2px 6px rgba(0,0,0,0.85); animation: floatIdle 3s ease-in-out infinite alternate; }
+        .vault-wrapper::before { content: ''; position: absolute; width: 114%; height: 114%; border-radius: 50%; border: 1.2px solid transparent; border-top: 1.2px solid var(--primary); border-bottom: 1.2px solid var(--accent-blue); animation: spinRight 2.5s infinite linear; }
+        .vault-wrapper img { position: relative; z-index: 2; height: 14px; }
         
-        @keyframes floatIdle { 0% { transform: translateY(0); } 100% { transform: translateY(-3px); } }
+        @keyframes floatIdle { 0% { transform: translateY(0); } 100% { transform: translateY(-2px); } }
         @keyframes spinRight { 100% { transform: rotate(360deg); } }
 
         .result-display { flex: 1; height: 100%; display: none; align-items: center; justify-content: center; flex-direction: column; z-index: 5; margin: 0; }
-        .result-display.show { display: flex; animation: resultSnap 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
-        @keyframes resultSnap { 0% { transform: scale(0.2) translateY(15px); opacity: 0; filter: blur(8px); } 60% { transform: scale(1.1) translateY(-5px); opacity: 1; filter: blur(0); } 100% { transform: scale(1) translateY(0); opacity: 1; filter: blur(0); } }
+        .result-display.show { display: flex; animation: resultSnap 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+        @keyframes resultSnap { 0% { transform: scale(0.3) translateY(10px); opacity: 0; } 65% { transform: scale(1.06) translateY(-3px); opacity: 1; } 100% { transform: scale(1) translateY(0); opacity: 1; } }
 
-        .slot-container { width: 100%; max-width: 170px; height: 38px; overflow: hidden; position: relative; display: flex; justify-content: center; align-items: center; margin: 0 auto; border-radius: 5px; border: 1px solid rgba(255,215,0,0.4); background: rgba(5,10,20,0.9); box-shadow: inset 0 0 12px rgba(0,0,0,1);}
-        .slot-container::before, .slot-container::after { content: ''; position: absolute; left: 0; width: 100%; height: 8px; z-index: 5; }
+        .slot-container { width: 100%; max-width: 155px; height: 32px; overflow: hidden; position: relative; display: flex; justify-content: center; align-items: center; margin: 0 auto; border-radius: 4px; border: 1px solid rgba(255,215,0,0.35); background: rgba(5,10,20,0.9); }
+        .slot-container::before, .slot-container::after { content: ''; position: absolute; left: 0; width: 100%; height: 6px; z-index: 5; }
         .slot-container::before { top: 0; background: linear-gradient(180deg, var(--bg-panel), transparent); }
         .slot-container::after { bottom: 0; background: linear-gradient(0deg, var(--bg-panel), transparent); }
 
         .slot-scroll { display: flex; flex-direction: column; align-items: center; animation: scrollFast 0.2s linear infinite; }
         .slot-scroll.stop { animation: none; transform: translateY(0); }
-        .slot-item { height: 38px; display: flex; align-items: center; justify-content: center; gap: 6px; font-family: var(--font-massive); font-size: 18px; color: #fff; text-shadow: 0 0 10px rgba(255,255,255,0.6); white-space: nowrap; }
-        .slot-item img { height: 18px; filter: drop-shadow(0 0 6px rgba(255,255,255,0.8)); margin-left: 2px;}
-        .slot-item .big-text { color: var(--primary); text-shadow: 0 0 10px var(--primary-glow); letter-spacing: 1px;}
-        .slot-item .small-text { color: var(--accent-blue); text-shadow: 0 0 10px var(--accent-blue-glow); letter-spacing: 1px;}
+        .slot-item { height: 32px; display: flex; align-items: center; justify-content: center; gap: 5px; font-family: var(--font-massive); font-size: 14px; color: #fff; white-space: nowrap; }
+        .slot-item img { height: 15px; margin-left: 2px;}
+        .slot-item .big-text { color: var(--primary); text-shadow: 0 0 8px var(--primary-glow); letter-spacing: 0.8px;}
+        .slot-item .small-text { color: var(--accent-blue); text-shadow: 0 0 8px var(--accent-blue-glow); letter-spacing: 0.8px;}
 
-        @keyframes scrollFast { 0% { transform: translateY(0); } 100% { transform: translateY(-266px); } }
+        @keyframes scrollFast { 0% { transform: translateY(0); } 100% { transform: translateY(-224px); } }
 
-        .shockwave { position: absolute; width: 40px; height: 40px; border: 3px solid var(--primary); border-radius: 50%; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0); opacity: 0; box-shadow: 0 0 15px var(--primary); }
-        .shockwave.explode { animation: shock 0.7s ease-out forwards; }
-        @keyframes shock { 0% { transform: translate(-50%, -50%) scale(0); opacity: 1; border-width: 10px;} 100% { transform: translate(-50%, -50%) scale(3); opacity: 0; border-width: 0px;} }
+        .shockwave { position: absolute; width: 32px; height: 32px; border: 2.5px solid var(--primary); border-radius: 50%; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0); opacity: 0; }
+        .shockwave.explode { animation: shock 0.6s ease-out forwards; }
+        @keyframes shock { 0% { transform: translate(-50%, -50%) scale(0); opacity: 1; border-width: 8px;} 100% { transform: translate(-50%, -50%) scale(2.8); opacity: 0; border-width: 0px;} }
 
         .hack-anim-box { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; position: relative; z-index: 2;}
-        .hack-text { font-family: var(--font-mono); font-size: 8px; color: #fff; text-shadow: 0 0 8px var(--primary); letter-spacing: 1.5px; font-weight: 900; margin-top: 4px; text-align: center; }
+        .hack-text { font-family: var(--font-mono); font-size: 7.5px; color: #fff; text-shadow: 0 0 6px var(--primary); letter-spacing: 1px; font-weight: 800; margin-top: 2px; text-align: center; }
         .glitch-text { animation: glitchText 0.3s infinite; }
-        @keyframes glitchText { 0% { opacity:1; transform: skewX(0deg); } 20% { opacity:0.8; transform: skewX(-10deg); color:#fff; } 40% { opacity:1; transform: skewX(10deg); } 60% { opacity:0.9; transform: skewX(0deg); color:var(--primary);} 100% { opacity:1;} }
+        @keyframes glitchText { 0% { opacity:1; } 50% { opacity:0.8; color:var(--primary); } 100% { opacity:1; } }
         
-        .spinner { display: inline-block; width: 12px; height: 12px; border: 2px solid rgba(0,0,0,0.5); border-top-color: #000; border-radius: 50%; animation: spin 0.7s linear infinite; margin-right: 4px; }
+        .spinner { display: inline-block; width: 11px; height: 11px; border: 2px solid rgba(0,0,0,0.45); border-top-color: #000; border-radius: 50%; animation: spin 0.7s linear infinite; margin-right: 4px; }
         @keyframes spin { 100% { transform: rotate(360deg); } }
 
-        #toast { position: fixed; top: 10px; left: 50%; transform: translateX(-50%) translateY(-20px) scale(0.9); background: rgba(5, 10, 20, 0.98); color: #fff; padding: 6px 14px; border-radius: 4px; font-weight: 900; font-size: 10px; border: 1.5px solid var(--accent-blue); z-index: 999999; transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); font-family: var(--font-mono); opacity: 0; box-shadow: 0 6px 20px rgba(0,0,0,1); backdrop-filter: blur(5px); letter-spacing: 1px; width: max-content; }
+        #toast { position: fixed; top: 8px; left: 50%; transform: translateX(-50%) translateY(-16px) scale(0.95); background: rgba(5, 10, 20, 0.98); color: #fff; padding: 5px 12px; border-radius: 4px; font-weight: 900; font-size: 9px; border: 1px solid var(--accent-blue); z-index: 999999; transition: 0.3s ease; font-family: var(--font-mono); opacity: 0; box-shadow: 0 6px 18px rgba(0,0,0,1); letter-spacing: 0.8px; width: max-content; max-width: 92vw; text-align: center; }
         #toast.show { transform: translateX(-50%) translateY(0) scale(1); opacity: 1; }
         
-        .noti-modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 999999; display: none; justify-content: center; align-items: center; backdrop-filter: blur(8px); }
-        .noti-modal { background: linear-gradient(180deg, rgba(10,20,35,0.98), rgba(2,5,10,1)); border: 1.5px solid var(--primary); width: 85%; max-width: 290px; border-radius: 8px; padding: 14px; box-shadow: 0 15px 40px rgba(0,0,0,1); }
-        .noti-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1.5px solid rgba(0,229,255,0.3); padding-bottom: 6px; margin-bottom: 8px; }
-        .noti-title { color: var(--primary); font-family: var(--font-tall); font-size: 16px; font-weight: 700; letter-spacing: 1px;}
-        .close-noti { color: #888; font-size: 18px; font-weight: 900; cursor: pointer; line-height: 1;}
-        .noti-body { color: #eaeaea; font-family: var(--font-ui); font-size: 11px; line-height: 1.5; font-weight: 600; max-height: 150px; overflow-y: auto;}
+        .noti-modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 999999; display: none; justify-content: center; align-items: center; backdrop-filter: blur(6px); }
+        .noti-modal { background: linear-gradient(180deg, rgba(10,20,35,0.98), rgba(2,5,10,1)); border: 1.5px solid var(--primary); width: 86%; max-width: 280px; border-radius: 8px; padding: 12px; box-shadow: 0 15px 40px rgba(0,0,0,1); }
+        .noti-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(0,229,255,0.3); padding-bottom: 5px; margin-bottom: 8px; }
+        .noti-title { color: var(--primary); font-family: var(--font-tall); font-size: 14px; font-weight: 700; letter-spacing: 0.8px;}
+        .close-noti { color: #888; font-size: 16px; font-weight: 900; cursor: pointer; line-height: 1;}
+        .noti-body { color: #e2e8f0; font-family: var(--font-ui); font-size: 10.5px; line-height: 1.45; font-weight: 600; max-height: 140px; overflow-y: auto;}
 
         .req-code-box {
-            margin-top: 10px; padding: 8px; border-radius: 6px;
-            background: rgba(0,0,0,0.7); border: 1px dashed var(--primary);
-            text-align: center; font-family: var(--font-mono); font-size: 10px; color: #ccc;
+            margin-top: 8px; padding: 6px; border-radius: 5px;
+            background: rgba(0,0,0,0.75); border: 1px dashed var(--primary);
+            text-align: center; font-family: var(--font-mono); font-size: 9px; color: #cbd5e1;
             display: none;
         }
         .req-code-num {
-            font-size: 18px; font-weight: 900; color: var(--green);
-            letter-spacing: 3px; margin: 4px 0; text-shadow: 0 0 10px var(--green-glow);
+            font-size: 15px; font-weight: 900; color: var(--green);
+            letter-spacing: 2.5px; margin: 3px 0;
         }
 
-        /* 🔥 LOG HISTORY SECTION: WIN = GREEN NUMBER, LOSS = RED NUMBER 🔥 */
-        .history-box { display: flex; align-items: center; gap: 6px; margin-top: 8px; padding: 6px 10px; background: rgba(5,10,15,0.8); border: 1px solid rgba(0,229,255,0.2); border-radius: 6px; overflow-x: auto; min-height: 38px; box-shadow: inset 0 0 10px rgba(0,0,0,0.9);}
-        .history-label { font-family: var(--font-massive); font-size: 12px; color: var(--primary); letter-spacing: 1px; white-space: nowrap; margin-right: 4px; text-shadow: 0 0 5px rgba(255,215,0,0.5);}
+        .history-box { display: flex; align-items: center; gap: 5px; margin-top: 5px; padding: 4px 8px; background: rgba(5,10,15,0.85); border: 1px solid rgba(0,229,255,0.2); border-radius: 5px; overflow-x: auto; min-height: 30px; }
+        .history-label { font-family: var(--font-massive); font-size: 9.5px; color: var(--primary); letter-spacing: 0.8px; white-space: nowrap; margin-right: 3px; }
         
         .hist-num-img {
-            width: 24px; height: 24px; border-radius: 50%; padding: 2px;
+            width: 20px; height: 20px; border-radius: 50%; padding: 1.5px;
             flex-shrink: 0; display: flex; align-items: center; justify-content: center;
-            animation: popInHDR 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            animation: popInHDR 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
         .hist-num-img img { width: 100%; height: 100%; object-fit: contain; }
 
         .hist-w-img {
-            background: radial-gradient(circle, rgba(0,255,127,0.28), rgba(0,60,30,0.85));
-            border: 1px solid var(--green); box-shadow: 0 0 8px var(--green-glow);
+            background: radial-gradient(circle, rgba(0,255,127,0.25), rgba(0,60,30,0.85));
+            border: 1px solid var(--green); box-shadow: 0 0 6px var(--green-glow);
         }
-        .hist-w-img img { filter: drop-shadow(0 0 4px var(--green-glow)); }
+        .hist-w-img img { filter: drop-shadow(0 0 3px var(--green-glow)); }
 
         .hist-l-img {
-            background: radial-gradient(circle, rgba(255,51,51,0.32), rgba(90,0,0,0.9));
-            border: 1px solid var(--red); box-shadow: 0 0 8px var(--red-glow);
+            background: radial-gradient(circle, rgba(255,51,51,0.3), rgba(90,0,0,0.9));
+            border: 1px solid var(--red); box-shadow: 0 0 6px var(--red-glow);
         }
-        .hist-l-img img { filter: drop-shadow(0 0 4px var(--red-glow)) hue-rotate(-10deg) saturate(1.4); }
+        .hist-l-img img { filter: drop-shadow(0 0 3px var(--red-glow)) hue-rotate(-10deg) saturate(1.4); }
 
-        @keyframes popInHDR { 0% { transform: scale(0) rotate(15deg) translateY(10px); opacity: 0; } 100% { transform: scale(1) rotate(0) translateY(0); opacity: 1; } }
+        @keyframes popInHDR { 0% { transform: scale(0) rotate(12deg); opacity: 0; } 100% { transform: scale(1) rotate(0); opacity: 1; } }
     </style>
 </head>
 <body class="app-fade-in">
@@ -252,17 +244,17 @@
     <div id="notiModal" class="noti-modal-overlay">
         <div class="noti-modal">
             <div class="noti-header">
-                <div class="noti-title">📡 SYSTEM ALERT</div>
+                <div class="noti-title">SYSTEM ALERT</div>
                 <div class="close-noti" onclick="closeNoti()">✕</div>
             </div>
             <div class="noti-body" id="notiMessageText">No new messages from Admin.</div>
             
-            <div style="margin-top: 14px; padding-top: 10px; border-top: 1.5px solid rgba(0,229,255,0.3);">
-                <button class="btn-sleek" style="width: 100%; height: 30px; font-size: 11px;" onclick="Engine.requestExportHistory()">📤 REQUEST TO EXPORT MY HISTORY</button>
+            <div style="margin-top: 10px; padding-top: 8px; border-top: 1px solid rgba(0,229,255,0.25);">
+                <button class="btn-sleek" style="width: 100%; height: 26px; font-size: 10px;" onclick="Engine.requestExportHistory()">REQUEST TO EXPORT MY HISTORY</button>
                 <div id="reqCodeBox" class="req-code-box">
-                    <div>YOUR 4-DIGIT REQUEST CODE:</div>
+                    <div>4-DIGIT REQUEST CODE:</div>
                     <div id="reqCodeDisplay" class="req-code-num">----</div>
-                    <div style="font-size:9px; color:#aaa;">Send this code to Admin to get your PDF.</div>
+                    <div style="font-size:8px; color:#94a3b8;">Send this code to Admin to get your PDF.</div>
                 </div>
             </div>
         </div>
@@ -296,32 +288,41 @@
         </div>
 
         <div id="authScreen" class="auth-container stagger-2">
-            <div class="pin-label">SECURE PIN ACCESS</div>
-            <div class="pin-group" id="pin-inputs">
-                <input type="password" pattern="[0-9]*" inputmode="numeric" maxlength="1" class="pin-block" oninput="moveToNext(this, 0)" onkeydown="handlePinKey(event, 0)">
-                <input type="password" pattern="[0-9]*" inputmode="numeric" maxlength="1" class="pin-block" oninput="moveToNext(this, 1)" onkeydown="handlePinKey(event, 1)">
-                <input type="password" pattern="[0-9]*" inputmode="numeric" maxlength="1" class="pin-block" oninput="moveToNext(this, 2)" onkeydown="handlePinKey(event, 2)">
-                <input type="password" pattern="[0-9]*" inputmode="numeric" maxlength="1" class="pin-block" oninput="moveToNext(this, 3)" onkeydown="handlePinKey(event, 3)">
-                <input type="password" pattern="[0-9]*" inputmode="numeric" maxlength="1" class="pin-block" oninput="moveToNext(this, 4)" onkeydown="handlePinKey(event, 4)">
+            <div class="uid-label">ENTER 7-DIGIT GAME UID</div>
+            <div class="uid-auth-row">
+                <input type="text" inputmode="numeric" maxlength="7" id="uidInput" class="uid-input" placeholder="7-DIGIT UID" oninput="this.value = this.value.replace(/[^0-9]/g, '');">
+                <button id="authBtn" class="btn-sleek" style="width: 82px; animation: none;" onclick="Auth.verify()">CONNECT</button>
             </div>
-            <button id="authBtn" class="btn-sleek" style="width: 120px; margin: 0 auto; animation: none;" onclick="Auth.verify()">VERIFY PIN</button>
 
             <div class="contact-admin">
-                <span>DON'T HAVE A PIN?</span>
+                <span>NEED APPROVAL?</span>
                 <a href="https://t.me/nse_dev" target="_blank" class="tg-btn">
-                    <svg viewBox="0 0 24 24" width="14" height="14" fill="#fff"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.14.18-.357.295-.6.295-.002 0-.003 0-.005 0l.213-3.054 5.56-5.022c.24-.213-.054-.334-.373-.121l-6.869 4.326-2.96-.924c-.64-.203-.658-.64.135-.954l11.566-4.458c.538-.196 1.006.128.832.94z"/></svg>
+                    <svg viewBox="0 0 24 24" width="11" height="11" fill="#fff"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.14.18-.357.295-.6.295-.002 0-.003 0-.005 0l.213-3.054 5.56-5.022c.24-.213-.054-.334-.373-.121l-6.869 4.326-2.96-.924c-.64-.203-.658-.64.135-.954l11.566-4.458c.538-.196 1.006.128.832.94z"/></svg>
                     @nse_dev
                 </a>
+            </div>
+        </div>
+
+        <div id="depositScreen" class="auth-container hidden">
+            <div class="deposit-box">
+                <div class="dep-title" id="depTitleText">I HOPE YOUR TRIAL WAS GOOD!</div>
+                <div class="dep-sub" id="depSubText">Aapka 10 free trial complete ho gaya. Aage khelne ke liye deposit karein aur screenshot <b>@nse_dev</b> ko bhejein.</div>
+                <div class="dep-note">SEND DEPOSIT SCREENSHOT TO @nse_dev</div>
+                <div class="dep-btn-row">
+                    <button class="btn-sleek" style="height: 22px; padding: 0 8px; font-size: 9.5px; animation: none;" onclick="Auth.openDepositFrame()">DEPOSIT</button>
+                    <a href="https://t.me/nse_dev" target="_blank" class="tg-btn" style="padding: 2.5px 8px; font-size: 8px;">SCREENSHOT @nse_dev</a>
+                    <button class="btn-sleek" style="height: 22px; padding: 0 8px; font-size: 9.5px; animation: none;" onclick="location.reload()">RETRY</button>
+                </div>
             </div>
         </div>
         
         <div id="toolScreen" class="tool-container hidden">
             <div class="tool-info-row stagger-2">
-                <div class="info-col" style="text-align: left; font-family: var(--font-massive); font-size: 11px; font-weight: 400; letter-spacing: 1px;">ID: <span id="displayPeriod" style="font-family: var(--font-mono); font-size: 12px; font-weight: 900; color: #fff;">SYNC...</span></div>
+                <div class="info-col" style="text-align: left; font-family: var(--font-massive); font-size: 9.5px; font-weight: 400; letter-spacing: 0.6px;">ID: <span id="displayPeriod" style="font-family: var(--font-mono); font-size: 10px; font-weight: 900; color: #fff;">SYNC...</span></div>
                 
-                <div class="info-col" style="text-align: center;"><span id="trialsDisplay" style="color:var(--primary); font-family: var(--font-tall); font-size: 14px; letter-spacing: 1px; text-shadow: 0 0 5px var(--primary-glow);">PDF FILE</span></div>
+                <div class="info-col" style="text-align: center;"><span id="trialsDisplay" style="color:var(--primary); font-family: var(--font-tall); font-size: 11.5px; letter-spacing: 0.8px;">PDF FILE</span></div>
                 
-                <div class="info-col" style="text-align: right; display: flex; justify-content: flex-end; align-items: center; font-family: var(--font-massive); font-size: 11px; font-weight: 400; letter-spacing: 1px;">
+                <div class="info-col" style="text-align: right; display: flex; justify-content: flex-end; align-items: center; font-family: var(--font-massive); font-size: 9.5px; font-weight: 400; letter-spacing: 0.6px;">
                     TMR: 
                     <div class="circular-timer" id="timerWrapper">
                         <svg viewBox="0 0 36 36"><path class="timer-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" /><path class="timer-progress" id="timerCircle" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" /></svg>
@@ -334,12 +335,12 @@
                 <div class="input-group" id="input-group">
                     <input type="hidden" id="in-n1"><input type="hidden" id="in-n2">
                     <div class="vault-wrapper"><img id="disp-n1" src="" style="display: none;"></div>
-                    <span style="color: var(--primary); font-weight: 900; font-size: 20px; font-family: var(--font-massive); filter: drop-shadow(0 2px 4px rgba(255,215,0,0.6));">+</span>
+                    <span style="color: var(--primary); font-weight: 900; font-size: 15px; font-family: var(--font-massive);">+</span>
                     <div class="vault-wrapper"><img id="disp-n2" src="" style="display: none;"></div>
                 </div>
                 
                 <div id="out-size" class="result-display"></div>
-                <button class="btn-sleek" id="btnAnalyze" style="width: 80px;" onclick="Engine.analyze()">EXTRACT</button>
+                <button class="btn-sleek" id="btnAnalyze" style="width: 72px;" onclick="Engine.analyze()">EXTRACT</button>
             </div>
 
             <div class="history-box stagger-3" id="history-container">
@@ -349,20 +350,73 @@
     </div>
 
     <div id="bottom-panel">
-        <iframe id="main-frame" src="https://www.raxi.info/#/register?invitationCode=88988101446" sandbox="allow-scripts allow-same-origin allow-forms allow-popups" referrerpolicy="no-referrer"></iframe>
+        <iframe id="main-frame" src="" sandbox="allow-scripts allow-same-origin allow-forms allow-popups" referrerpolicy="no-referrer"></iframe>
     </div>
 
     <div id="toast">Message</div>
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
-        import { getDatabase, ref, get, set, update, increment, onValue } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-database.js";
+        import { getDatabase, ref, get, set, update, increment, onValue, push } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-database.js";
 
-        const firebaseConfig = { apiKey: "AIzaSyAJk3E5Itcz7DU-op_bqwgqSobmD8rfNq8", authDomain: "sikkimaitool.firebaseapp.com", databaseURL: "https://sikkimaitool-default-rtdb.asia-southeast1.firebasedatabase.app", projectId: "sikkimaitool" };
-        const app = initializeApp(firebaseConfig); const db = getDatabase(app);
-        const DB_PATHS = { '30s': 'patterns_30s', '1m': 'patterns' };
+        const B64 = {
+            cfg: "eyJhcGlLZXkiOiJBSXphU3lBSmszRTVJdGN6N0RVLW9wX2Jxd2dxU29ibUQ4cmZOcTgiLCJhdXRoRG9tYWluIjoic2lra2ltYWl0b29sLmZpcmViYXNlYXBwLmNvbSIsImRhdGFiYXNlVVJMIjoiaHR0cHM6Ly9zaWtraW1haXRvb2wtZGVmYXVsdC1ydGRiLmFzaWEtc291dGhlYXN0MS5maXJlYmFzZWRhdGFiYXNlLmFwcCIsInByb2plY3RJZCI6InNpa2tpbWFpdG9vbCJ9",
+            p1m: "cGF0dGVybnM=",
+            p30s: "cGF0dGVybnNfMzBz",
+            ipApi: "aHR0cHM6Ly9hcGkuaXBpZnkub3JnP2Zvcm1hdD1qc29u",
+            g1m: "aHR0cHM6Ly9kcmF3LmFyLWxvdHRlcnkwMS5jb20vV2luR28vV2luR29fMU0vR2V0SGlzdG9yeUlzc3VlUGFnZS5qc29u",
+            g30s: "aHR0cHM6Ly9kcmF3LmFyLWxvdHRlcnkwMS5jb20vV2luR28vV2luR29fMzBTL0dldEhpc3RvcnlJc3N1ZVBhZ2UuanNvbg==",
+            defGame: "aHR0cHM6Ly93d3cucmF4aS5pbmZvLyMvcmVnaXN0ZXI/aW52aXRhdGlvbkNvZGU9ODg5ODgxMDE0NDY=",
+            defDep: "aHR0cHM6Ly93d3cucmF4aXdpbi5jbHViLyMvd2FsbGV0L1JlY2hhcmdl"
+        };
 
-        let currentPrediction = ""; let currentPeriod = ""; let globalPdfDate = "PDF FILE";
+        function dec(s) { return atob(s); }
+
+        const firebaseConfig = JSON.parse(dec(B64.cfg));
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+        const DB_PATHS = { '30s': dec(B64.p30s), '1m': dec(B64.p1m) };
+
+        document.getElementById('main-frame').src = dec(B64.defGame);
+
+        let currentPrediction = "";
+        let currentPeriod = "";
+        let globalPdfDate = "PDF FILE";
+        let globalDepositLink = dec(B64.defDep);
+        let currentUid = "";
+        let isTrialSession = false;
+        let currentIpKey = "";
+        let currentFpKey = "";
+
+        function setCleanPdfDateLabel() {
+            document.getElementById('trialsDisplay').innerText = globalPdfDate;
+        }
+
+        function hashString(str) {
+            let h = 2166136261;
+            for (let i = 0; i < str.length; i++) {
+                h ^= str.charCodeAt(i);
+                h = Math.imul(h, 16777619);
+            }
+            return (h >>> 0).toString(36);
+        }
+
+        function getCanvasSignature() {
+            try {
+                const c = document.createElement('canvas');
+                c.width = 120; c.height = 30;
+                const ctx = c.getContext('2d');
+                ctx.textBaseline = 'top';
+                ctx.font = '14px Arial';
+                ctx.fillStyle = '#f60';
+                ctx.fillRect(10, 2, 50, 12);
+                ctx.fillStyle = '#069';
+                ctx.fillText('KV-FP-9', 6, 4);
+                return c.toDataURL().slice(-32);
+            } catch(e) {
+                return 'nocanvas';
+            }
+        }
 
         function getDeviceToken() {
             let token = localStorage.getItem('device_token');
@@ -370,28 +424,70 @@
             return token;
         }
 
-        window.openNoti = function() { document.getElementById('notiModal').style.display = 'flex'; document.getElementById('notiDot').style.display = 'none'; }
-        window.closeNoti = function() { document.getElementById('notiModal').style.display = 'none'; }
-        
-        window.moveToNext = function(elem, idx) {
-            elem.value = elem.value.replace(/[^0-9]/g, '');
-            if(elem.value.length === 1) {
-                elem.classList.add('pin-pop'); setTimeout(() => elem.classList.remove('pin-pop'), 250);
-                let inputs = document.querySelectorAll('.pin-block'); if(idx < 4) inputs[idx+1].focus();
+        function getDeviceFingerprint() {
+            let fp = localStorage.getItem('device_fp');
+            if(!fp) {
+                const raw = [
+                    navigator.userAgent || '',
+                    navigator.platform || '',
+                    navigator.language || '',
+                    Intl.DateTimeFormat().resolvedOptions().timeZone || '',
+                    `${screen.width}x${screen.height}x${window.devicePixelRatio || 1}`,
+                    navigator.hardwareConcurrency || 0,
+                    getCanvasSignature()
+                ].join('|');
+                fp = 'DFP_' + hashString(raw);
+                localStorage.setItem('device_fp', fp);
             }
+            return fp;
         }
-        window.handlePinKey = function(e, idx) {
-            if(e.key === 'Backspace' && e.target.value === '') {
-                let inputs = document.querySelectorAll('.pin-block');
-                if(idx > 0) { inputs[idx-1].focus(); inputs[idx-1].value = ''; }
+
+        async function getClientIpKey() {
+            try {
+                const res = await fetch(dec(B64.ipApi));
+                const data = await res.json();
+                if(data && data.ip) {
+                    return data.ip.replace(/[^a-zA-Z0-9]/g, '_');
+                }
+            } catch(e) {}
+            return "IP_" + getDeviceFingerprint();
+        }
+
+        async function enforceBlacklist() {
+            const devToken = getDeviceToken();
+            const fpKey = getDeviceFingerprint();
+            const ipKey = await getClientIpKey();
+
+            const [ipSnap, fpSnap, devSnap] = await Promise.all([
+                get(ref(db, 'blacklist_ips/' + ipKey)),
+                get(ref(db, 'blacklist_devices/' + fpKey)),
+                get(ref(db, 'blacklist_devices/' + devToken))
+            ]);
+
+            if (ipSnap.exists() || fpSnap.exists() || devSnap.exists()) {
+                document.body.innerHTML = `
+                    <div style="height:100vh;width:100vw;background:#02050A;color:#FF3333;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;font-family:'Fira Code',monospace;">
+                        <div style="font-size:22px;font-weight:900;letter-spacing:1.5px;margin-bottom:8px;">ACCESS BLACKLISTED</div>
+                        <div style="font-size:11px;color:#cbd5e1;max-width:340px;line-height:1.5;margin-bottom:12px;">
+                            Your IP or Device has been blacklisted by Admin. You cannot open or use this tool.
+                        </div>
+                        <div style="font-size:9px;color:#94a3b8;">REF: ${fpKey} | ${ipKey}</div>
+                    </div>
+                `;
+                throw new Error("BLACKLISTED");
             }
         }
 
-        document.addEventListener("DOMContentLoaded", () => {
+        window.openNoti = function() { document.getElementById('notiModal').style.display = 'flex'; document.getElementById('notiDot').style.display = 'none'; }
+        window.closeNoti = function() { document.getElementById('notiModal').style.display = 'none'; }
+        
+        document.addEventListener("DOMContentLoaded", async () => {
+            await enforceBlacklist();
             onValue(ref(db, 'settings'), snap => { 
                 if(snap.exists()) {
                     let settings = snap.val();
                     if(settings.force_link) document.getElementById('main-frame').src = settings.force_link; 
+                    if(settings.deposit_link) globalDepositLink = settings.deposit_link;
                     if(settings.admin_message) {
                         let currentMsg = document.getElementById('notiMessageText').innerText;
                         if(currentMsg !== settings.admin_message) {
@@ -400,10 +496,8 @@
                         }
                     }
                     if(settings.pdf_date) {
-                        globalPdfDate = "PDF FILE: " + settings.pdf_date.toUpperCase();
-                        if(!document.getElementById('authScreen').classList.contains('hidden')) {
-                            document.getElementById('trialsDisplay').innerText = globalPdfDate;
-                        }
+                        globalPdfDate = "PDF FILE " + settings.pdf_date.toUpperCase();
+                        setCleanPdfDateLabel();
                     }
                 }
             });
@@ -417,37 +511,147 @@
         window.Util = class {
             static toast(msg) { 
                 const t = document.getElementById("toast"); t.innerText = msg; 
-                if(msg.includes("ERROR") || msg.includes("INVALID") || msg.includes("OFFLINE") || msg.includes("WAITING") || msg.includes("MAINTENANCE") || msg.includes("FAILED")) {
-                    t.style.borderColor = "var(--red)"; t.style.color = "#fff"; t.style.background = "linear-gradient(135deg, rgba(200,0,0,0.95), rgba(50,0,0,1))"; t.style.boxShadow = "0 10px 30px rgba(0,0,0,1), 0 0 20px rgba(255,51,51,0.6)";
+                if(msg.includes("ERROR") || msg.includes("INVALID") || msg.includes("OFFLINE") || msg.includes("WAITING") || msg.includes("MAINTENANCE") || msg.includes("FAILED") || msg.includes("CREATE NEW") || msg.includes("BOUND") || msg.includes("EXPIRED")) {
+                    t.style.borderColor = "var(--red)"; t.style.color = "#fff"; t.style.background = "linear-gradient(135deg, rgba(200,0,0,0.95), rgba(50,0,0,1))";
                 } else {
-                    t.style.borderColor = "var(--primary-dark)"; t.style.color = "#000"; t.style.background = "linear-gradient(135deg, #FFD700, #B8860B)"; t.style.boxShadow = "0 10px 30px rgba(0,0,0,1), 0 0 20px rgba(255,215,0,0.4)";
+                    t.style.borderColor = "var(--primary-dark)"; t.style.color = "#000"; t.style.background = "linear-gradient(135deg, #FFD700, #B8860B)";
                 }
                 t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 3000); 
             }
         };
 
         window.Auth = class {
-            static async verify() {
-                let inputs = document.querySelectorAll('.pin-block');
-                let pin = Array.from(inputs).map(i => i.value).join('');
-                if(pin.length !== 5) return Util.toast("ENTER 5-DIGIT PIN");
-                
-                let btn = document.getElementById('authBtn');
-                btn.innerHTML = '<span class="spinner"></span>'; btn.disabled = true; btn.style.animation = "none";
-                
-                try {
-                    let snapshot = await get(ref(db, 'settings'));
-                    let settings = snapshot.val();
-                    
-                    if(!settings || !settings.daily_pin) { btn.innerText = "VERIFY PIN"; btn.disabled = false; return Util.toast("PIN SYSTEM OFFLINE"); }
-                    if(settings.maintenance_mode === true) { btn.innerText = "VERIFY PIN"; btn.disabled = false; return Util.toast("SYSTEM MAINTENANCE. TRY LATER!"); }
-                    
-                    if(pin === String(settings.daily_pin)) { this.grant(); } 
-                    else { btn.innerText = "VERIFY PIN"; btn.disabled = false; Util.toast("INVALID PIN"); }
-                } catch (error) { btn.innerText = "VERIFY PIN"; btn.disabled = false; Util.toast("NETWORK ERROR"); }
+            static openDepositFrame() {
+                document.getElementById('main-frame').src = globalDepositLink;
             }
 
-            static grant() { 
+            static showTrialOverScreen(customMsg = "") {
+                document.getElementById('authScreen').classList.add('hidden');
+                document.getElementById('toolScreen').classList.add('hidden');
+                document.getElementById('depositScreen').classList.remove('hidden');
+                if(customMsg) {
+                    document.getElementById('depSubText').innerHTML = customMsg;
+                }
+                document.getElementById('main-frame').src = globalDepositLink;
+            }
+
+            static async verify() {
+                await enforceBlacklist();
+                const uid = document.getElementById('uidInput').value.trim();
+                if(!/^\d{7}$/.test(uid)) {
+                    return Util.toast("PLEASE CREATE NEW ID AND SEND YOUR UID (7 DIGITS)");
+                }
+
+                const btn = document.getElementById('authBtn');
+                btn.innerHTML = '<span class="spinner"></span>';
+                btn.disabled = true;
+
+                try {
+                    const settingsSnap = await get(ref(db, 'settings'));
+                    const settings = settingsSnap.val() || {};
+                    if(settings.maintenance_mode === true) {
+                        btn.innerText = "CONNECT"; btn.disabled = false;
+                        return Util.toast("SYSTEM MAINTENANCE. TRY LATER!");
+                    }
+
+                    const maxTrials = parseInt(settings.free_trials || 10);
+                    const myDevice = getDeviceToken();
+                    const fpKey = getDeviceFingerprint();
+                    const ipKey = await getClientIpKey();
+                    currentIpKey = ipKey;
+                    currentFpKey = fpKey;
+                    currentUid = uid;
+
+                    const uidSnap = await get(ref(db, 'approved_uids/' + uid));
+                    if(uidSnap.exists()) {
+                        const uData = uidSnap.val();
+                        if(uData.active === false) {
+                            btn.innerText = "CONNECT"; btn.disabled = false;
+                            return Util.toast("UID DISABLED BY ADMIN");
+                        }
+                        if(uData.expireAt && Date.now() > uData.expireAt) {
+                            btn.innerText = "CONNECT"; btn.disabled = false;
+                            this.showTrialOverScreen("Aapki UID validity expire ho chuki hai. Renew karne ke liye deposit karein aur screenshot <b>@nse_dev</b> ko bhejein.");
+                            return;
+                        }
+                        if(!uData.deviceId) {
+                            await update(ref(db, 'approved_uids/' + uid), { deviceId: myDevice, fingerprint: fpKey, lastLoginIp: ipKey });
+                        } else if(uData.deviceId !== myDevice) {
+                            btn.innerText = "CONNECT"; btn.disabled = false;
+                            return Util.toast("UID ALREADY BOUND TO ANOTHER DEVICE");
+                        }
+
+                        isTrialSession = false;
+                        this.grant(uid);
+                        return;
+                    }
+
+                    const [fpSnap, ipSnap] = await Promise.all([
+                        get(ref(db, 'trial_locks/' + fpKey)),
+                        get(ref(db, 'trial_ips/' + ipKey))
+                    ]);
+
+                    const fpData = fpSnap.exists() ? fpSnap.val() : null;
+                    const ipData = ipSnap.exists() ? ipSnap.val() : null;
+
+                    const fpUsed = fpData ? parseInt(fpData.trials_used || 0) : 0;
+                    const ipUsed = ipData ? parseInt(ipData.trials_used || 0) : 0;
+                    const maxUsed = Math.max(fpUsed, ipUsed);
+
+                    if(maxUsed >= maxTrials) {
+                        btn.innerText = "CONNECT"; btn.disabled = false;
+                        await Promise.all([
+                            set(ref(db, 'trial_locks/' + fpKey), {
+                                uid: uid,
+                                deviceToken: myDevice,
+                                lastIp: ipKey,
+                                trials_used: maxUsed,
+                                created_at: fpData?.created_at || Date.now(),
+                                last_active: Date.now()
+                            }),
+                            set(ref(db, 'trial_ips/' + ipKey), {
+                                uid: uid,
+                                deviceToken: myDevice,
+                                fingerprint: fpKey,
+                                trials_used: maxUsed,
+                                created_at: ipData?.created_at || Date.now(),
+                                last_active: Date.now()
+                            })
+                        ]);
+                        this.showTrialOverScreen("I hope your trial was good! Aapka free trial complete ho chuka hai. Deposit karke screenshot <b>@nse_dev</b> ko bhejein.");
+                        return;
+                    }
+
+                    await Promise.all([
+                        set(ref(db, 'trial_locks/' + fpKey), {
+                            uid: uid,
+                            deviceToken: myDevice,
+                            lastIp: ipKey,
+                            trials_used: maxUsed,
+                            created_at: fpData?.created_at || Date.now(),
+                            last_active: Date.now()
+                        }),
+                        set(ref(db, 'trial_ips/' + ipKey), {
+                            uid: uid,
+                            deviceToken: myDevice,
+                            fingerprint: fpKey,
+                            trials_used: maxUsed,
+                            created_at: ipData?.created_at || Date.now(),
+                            last_active: Date.now()
+                        })
+                    ]);
+
+                    isTrialSession = true;
+                    this.grant(uid);
+
+                } catch (e) {
+                    if (e && e.message === "BLACKLISTED") return;
+                    btn.innerText = "CONNECT"; btn.disabled = false;
+                    Util.toast("NETWORK ERROR");
+                }
+            }
+
+            static grant(uid) { 
                 let authScreen = document.getElementById('authScreen');
                 let toolScreen = document.getElementById('toolScreen');
                 
@@ -461,12 +665,20 @@
                         child.classList.add(`stagger-${index + 1}`);
                     });
                     
-                    document.getElementById('trialsDisplay').innerText = globalPdfDate;
+                    setCleanPdfDateLabel();
                     let token = getDeviceToken();
                     Engine.sessionStartTime = Date.now();
-                    set(ref(db, 'active_sessions/' + token), { login_time: Engine.sessionStartTime, last_active: Date.now(), game: 'KHELV.WIN' });
+                    set(ref(db, 'active_sessions/' + token), {
+                        uid: uid,
+                        fingerprint: currentFpKey,
+                        ipKey: currentIpKey,
+                        modeType: isTrialSession ? 'TRIAL' : 'VIP',
+                        login_time: Engine.sessionStartTime,
+                        last_active: Date.now(),
+                        game: 'KHELV.WIN'
+                    });
                     
-                    Engine.switchMode('1m'); Engine.startTimer(); Util.toast("SYSTEM ONLINE"); 
+                    Engine.switchMode('1m'); Engine.startTimer(); Util.toast(`UID ${uid} CONNECTED`); 
                 }, 400);
             }
         };
@@ -524,6 +736,26 @@
                 return `${mins}m ${secs}s`;
             }
 
+            static async syncUidReportToDB(tradeEntry = null) {
+                if(!currentUid) return;
+                const playedStr = this.formatDuration(Date.now() - this.sessionStartTime);
+                await update(ref(db, 'uid_activity/' + currentUid), {
+                    uid: currentUid,
+                    deviceId: getDeviceToken(),
+                    fingerprint: currentFpKey || getDeviceFingerprint(),
+                    lastActiveAt: Date.now(),
+                    lastActiveTime: new Date().toLocaleTimeString('en-US', { hour12: false }),
+                    playedDuration: playedStr,
+                    totalWins: this.stats.W,
+                    totalLosses: this.stats.L,
+                    maxLevel: this.stats.maxStreak,
+                    totalTrades: this.detailedLogs.length
+                });
+                if(tradeEntry) {
+                    await push(ref(db, `uid_activity/${currentUid}/logs`), tradeEntry);
+                }
+            }
+
             static async requestExportHistory() {
                 if(this.detailedLogs.length === 0) return Util.toast("NO HISTORY TO REQUEST");
                 
@@ -534,7 +766,10 @@
                 let playDuration = this.formatDuration(Date.now() - this.sessionStartTime);
                 let payload = {
                     code: this.requestCode,
+                    uid: currentUid || 'N/A',
                     deviceId: getDeviceToken(),
+                    fingerprint: currentFpKey || getDeviceFingerprint(),
+                    ipKey: currentIpKey || 'N/A',
                     date: new Date().toLocaleDateString(),
                     requestedAt: new Date().toLocaleTimeString(),
                     playDuration: playDuration,
@@ -555,7 +790,7 @@
             }
 
             static async syncPeriodFromAPI() {
-                let url = this.activeMode === '1m' ? "https://draw.ar-lottery01.com/WinGo/WinGo_1M/GetHistoryIssuePage.json" : "https://draw.ar-lottery01.com/WinGo/WinGo_30S/GetHistoryIssuePage.json";
+                let url = this.activeMode === '1m' ? dec(B64.g1m) : dec(B64.g30s);
                 try {
                     let res = await fetch(url); let json = await res.json();
                     if(json && json.data && json.data.list && json.data.list.length > 1) { 
@@ -601,7 +836,7 @@
                                         `;
                                     }
                                     if(scanText && this.state === "NEXT") {
-                                        scanText.innerText = `🏆 WIN! RESULT: ${realSize} [${num}]`;
+                                        scanText.innerText = `WIN! RESULT: ${realSize} [${num}]`;
                                         scanText.style.color = "var(--green)";
                                     }
 
@@ -612,6 +847,7 @@
                                 }
 
                                 if(this.activeMode === this.pendingPrediction.mode) { this.renderHistory(); }
+                                this.syncUidReportToDB(this.pendingPrediction);
                                 
                                 this.lastPredictedPeriod = null; this.pendingPrediction = null;
                             }
@@ -647,11 +883,30 @@
             }
 
             static async analyze() {
+                await enforceBlacklist();
                 let n1 = document.getElementById('in-n1'); let n2 = document.getElementById('in-n2');
                 let btn = document.getElementById('btnAnalyze'); let resultBox = document.getElementById('out-size'); let inputGroup = document.getElementById('input-group');
 
                 if(this.state === "IDLE") {
                     if(!n1.value || !n2.value) return Util.toast("WAITING FOR SYNC...");
+
+                    const setSnap = await get(ref(db, 'settings/free_trials'));
+                    const maxTrials = parseInt(setSnap.val() || 10);
+
+                    if(isTrialSession) {
+                        const fpKey = currentFpKey || getDeviceFingerprint();
+                        const ipKey = currentIpKey || await getClientIpKey();
+                        const [fpSnap, ipSnap] = await Promise.all([
+                            get(ref(db, 'trial_locks/' + fpKey)),
+                            get(ref(db, 'trial_ips/' + ipKey))
+                        ]);
+                        const fpUsed = fpSnap.exists() ? parseInt(fpSnap.val().trials_used || 0) : 0;
+                        const ipUsed = ipSnap.exists() ? parseInt(ipSnap.val().trials_used || 0) : 0;
+                        if(Math.max(fpUsed, ipUsed) >= maxTrials) {
+                            Auth.showTrialOverScreen("I hope your trial was good! Aapka free trial complete ho chuka hai. Deposit karke screenshot <b>@nse_dev</b> ko bhejein.");
+                            return;
+                        }
+                    }
 
                     let token = getDeviceToken();
                     let currentHour = new Date().getHours();
@@ -699,7 +954,7 @@
                                 currentPrediction = `${baseSize} [${selectedNums[0]}] & [${selectedNums[1]}]`;
                                 let imgHtml = `<img src="${selectedNums[0]}.png"><img src="${selectedNums[1]}.png">`;
                                 let colorClass = isBig ? 'big-text' : 'small-text';
-                                let displayHtml = `<span class="${colorClass}">${baseSize}</span> <div style="display:flex; gap:4px; margin-left:6px;">${imgHtml}</div>`;
+                                let displayHtml = `<span class="${colorClass}">${baseSize}</span> <div style="display:flex; gap:3px; margin-left:4px;">${imgHtml}</div>`;
 
                                 this.lastPrediction = baseSize; 
                                 this.lastPredictedPeriod = currentPeriod;
@@ -709,6 +964,27 @@
                                     time: new Date().toLocaleTimeString('en-US', {hour12:false}), 
                                     realResult: 'PENDING', status: 'PENDING' 
                                 };
+
+                                if(isTrialSession) {
+                                    const fpKey = currentFpKey || getDeviceFingerprint();
+                                    const ipKey = currentIpKey || await getClientIpKey();
+                                    const [fpSnap, ipSnap] = await Promise.all([
+                                        get(ref(db, 'trial_locks/' + fpKey)),
+                                        get(ref(db, 'trial_ips/' + ipKey))
+                                    ]);
+                                    const nextCount = Math.max(
+                                        parseInt(fpSnap.val()?.trials_used || 0),
+                                        parseInt(ipSnap.val()?.trials_used || 0)
+                                    ) + 1;
+
+                                    await Promise.all([
+                                        update(ref(db, 'trial_locks/' + fpKey), { trials_used: nextCount, uid: currentUid, lastIp: ipKey, last_active: Date.now() }),
+                                        update(ref(db, 'trial_ips/' + ipKey), { trials_used: nextCount, uid: currentUid, fingerprint: fpKey, last_active: Date.now() })
+                                    ]);
+                                    setCleanPdfDateLabel();
+                                }
+
+                                this.syncUidReportToDB();
 
                                 document.getElementById('slotRoller').classList.add('stop');
                                 document.getElementById('slotRoller').innerHTML = `<div style="position: relative; width: 100%; display: flex; justify-content: center; align-items: center;"><div class="shockwave explode"></div><div class="slot-item" style="display: flex; align-items: center; justify-content: center;">${displayHtml}</div></div>`;
@@ -721,7 +997,7 @@
                                 this.state = "NEXT"; btn.disabled = false; btn.innerText = "NEXT";
                             } else { Util.toast("DATA NOT FOUND IN PDF"); this.resetUI(); }
                         }, 4000); 
-                    } catch(e) { Util.toast("SERVER ERROR"); this.resetUI(); }
+                    } catch(e) { if (e && e.message === "BLACKLISTED") return; Util.toast("SERVER ERROR"); this.resetUI(); }
                 } else { this.resetUI(); }
             }
             
