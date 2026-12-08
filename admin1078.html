@@ -110,7 +110,7 @@
 
             <div class="nav-category">Main Console</div>
             <div class="nav-item active" onclick="switchView('v-dashboard', this, 'Dashboard'); closeMobileSidebar();">📊 Dashboard</div>
-            <div class="nav-item" onclick="switchView('v-uid-mgr', this, '7-Digit UID Access'); closeMobileSidebar();">🪪 7-Digit UID Access</div>
+            <div class="nav-item" onclick="switchView('v-uid-mgr', this, 'UID Access & Range'); closeMobileSidebar();">🪪 UID Access & Range</div>
             <div class="nav-item" onclick="switchView('v-trial-locks', this, 'Trial & IP Locks'); closeMobileSidebar();">🔒 Trial & IP Locks</div>
             <div class="nav-item" onclick="switchView('v-blacklist', this, 'IP & Device Blacklist'); closeMobileSidebar();">⛔ IP & Device Blacklist</div>
             <div class="nav-item" onclick="switchView('v-uid-activity', this, 'UID Activity & PDF'); closeMobileSidebar();">📈 UID Activity & PDF</div>
@@ -166,14 +166,27 @@
                 </div>
             </div>
 
-            <!-- 2. 7-DIGIT UID ACCESS MANAGER -->
+            <!-- 2. UID ACCESS & DIGIT RANGE -->
             <div id="v-uid-mgr" class="view-section">
                 <div class="msg-box">
-                    <h3>➕ GENERATE / APPROVE 7-DIGIT UID & VALIDITY</h3>
-                    <p>Har device ke liye alag 7-digit UID generate/approve karein. Ek UID ek hi device mein bind hogi.</p>
+                    <h3>📏 UID MIN / MAX DIGIT RULE</h3>
+                    <p>Purane (5-6 digit) aur naye (7-8 digit) members ke liye minimum aur maximum digit set karein.</p>
                     <div class="input-group">
-                        <input type="text" id="uidGenInput" maxlength="7" placeholder="7-Digit UID (e.g. 7482910)" oninput="this.value=this.value.replace(/[^0-9]/g,'');">
-                        <button class="btn-dark" onclick="generateRandomUid()">🎲 RANDOM 7-DIGIT</button>
+                        <input type="number" id="uidMinInput" min="1" max="15" placeholder="Min Digits (e.g. 5)">
+                        <input type="number" id="uidMaxInput" min="1" max="15" placeholder="Max Digits (e.g. 8)">
+                        <button class="btn-cyan" onclick="saveUidDigitRange()">💾 SAVE RANGE</button>
+                    </div>
+                    <div style="font-family:var(--font-mono); font-size:11px; color:var(--text-muted);">
+                        Active Digit Range: <span id="activeDigitRangeText" style="color:#FFD700; font-weight:800;">5 - 8 DIGITS</span>
+                    </div>
+                </div>
+
+                <div class="msg-box">
+                    <h3>➕ GENERATE / APPROVE UID & VALIDITY</h3>
+                    <p>Har device ke liye alag UID generate/approve karein. Ek UID ek hi device mein bind hogi.</p>
+                    <div class="input-group">
+                        <input type="text" id="uidGenInput" maxlength="10" placeholder="UID (e.g. 7482910)" oninput="this.value=this.value.replace(/[^0-9]/g,'');">
+                        <button class="btn-dark" onclick="generateRandomUid()">🎲 RANDOM UID</button>
                         <select id="uidValiditySelect">
                             <option value="1h">Valid: 1 Hour</option>
                             <option value="6h">Valid: 6 Hours</option>
@@ -189,12 +202,12 @@
                 </div>
 
                 <div class="msg-box">
-                    <h3>🪪 APPROVED 7-DIGIT UIDs LIST</h3>
+                    <h3>🪪 APPROVED UIDs LIST</h3>
                     <div class="table-wrapper">
                         <table>
                             <thead>
                                 <tr>
-                                    <th>7-DIGIT UID</th>
+                                    <th>UID</th>
                                     <th>BOUND DEVICE / IP</th>
                                     <th>VALIDITY LEFT</th>
                                     <th>ACTIONS</th>
@@ -210,7 +223,7 @@
             <div id="v-trial-locks" class="view-section">
                 <div class="msg-box">
                     <h3>🔒 CAPTURED DEVICE FINGERPRINT & IP TRIAL LOGS</h3>
-                    <p>Yahan wo sabhi devices/IPs dikhte hain jinhone 7-digit UID se trial liya hai. IP badalne par bhi fingerprint match rehta hai.</p>
+                    <p>Yahan wo sabhi devices/IPs dikhte hain jinhone UID se trial liya hai. IP badalne par bhi fingerprint match rehta hai.</p>
                     <div class="table-wrapper">
                         <table>
                             <thead>
@@ -267,12 +280,12 @@
             <div id="v-uid-activity" class="view-section">
                 <div class="msg-box">
                     <h3>📈 UID PLAY STATS & DIRECT PDF REPORT</h3>
-                    <p>Har 7-digit UID ki performance (Wins, Losses, Max Level, Played Duration) aur trade history ka direct PDF.</p>
+                    <p>Har UID ki performance (Wins, Losses, Max Level, Played Duration) aur trade history ka direct PDF.</p>
                     <div class="table-wrapper">
                         <table>
                             <thead>
                                 <tr>
-                                    <th>7-DIGIT UID</th>
+                                    <th>UID</th>
                                     <th>W / L</th>
                                     <th>MAX LEVEL</th>
                                     <th>PLAYED TIME</th>
@@ -329,7 +342,7 @@
                         <div style="background: rgba(0,0,0,0.5); padding: 14px; border-radius: 8px;">
                             <div style="font-size: 10px; color: var(--text-muted); font-weight: 800;">PDF FILE DATE</div>
                             <div class="auto-number" id="currentActiveDateDisplay" style="font-size: 24px; color: var(--accent-secondary);">DD MMM</div>
-                            <input type="text" id="newDateInput" placeholder="e.g. 08 DEC" style="text-align: center; font-size: 15px; text-transform: uppercase;">
+                            <input type="text" id="newDateInput" placeholder="e.g. 09 DEC" style="text-align: center; font-size: 15px; text-transform: uppercase;">
                         </div>
                     </div>
                     <div style="max-width: 400px; margin: 0 auto;">
@@ -511,6 +524,8 @@
         let trialLocksMap = {};
         let uidActivityMap = {};
         let currentTrialLimit = 10;
+        let uidMinDigits = 5;
+        let uidMaxDigits = 8;
         let tempNeuralMatrix = {};
         let peakChartObj = null;
 
@@ -565,6 +580,17 @@
             return `${Math.max(1, Math.floor(diff / 60000))} MINS`;
         }
 
+        // UID Digit Range
+        window.saveUidDigitRange = async () => {
+            const minVal = parseInt(document.getElementById('uidMinInput').value);
+            const maxVal = parseInt(document.getElementById('uidMaxInput').value);
+            if(isNaN(minVal) || isNaN(maxVal) || minVal < 1 || maxVal < minVal || maxVal > 15) {
+                return showToast("ENTER VALID MIN & MAX DIGITS (1-15)");
+            }
+            await update(ref(db, 'settings'), { uid_min_digits: minVal, uid_max_digits: maxVal });
+            showToast(`📏 UID RANGE SAVED (${minVal}-${maxVal} DIGITS)`);
+        };
+
         // Blacklist Controls
         window.blacklistTarget = async (type, rawVal) => {
             const val = String(rawVal || "").trim();
@@ -591,15 +617,19 @@
             showToast("✅ REMOVED FROM BLACKLIST");
         };
 
-        // 7-Digit UID Manager
+        // UID Manager
         window.generateRandomUid = () => {
-            document.getElementById('uidGenInput').value = String(Math.floor(1000000 + Math.random() * 9000000));
+            const len = Math.max(uidMinDigits, Math.min(uidMaxDigits, 7));
+            const minNum = Math.pow(10, len - 1);
+            const maxNum = Math.pow(10, len) - 1;
+            document.getElementById('uidGenInput').value = String(Math.floor(minNum + Math.random() * (maxNum - minNum + 1)));
         };
 
         window.approveUid = async () => {
             const uid = document.getElementById('uidGenInput').value.trim();
             const durVal = document.getElementById('uidValiditySelect').value;
-            if(!/^\d{7}$/.test(uid)) return showToast("ENTER VALID 7-DIGIT UID");
+            const uidRegex = new RegExp(`^\\d{${uidMinDigits},${uidMaxDigits}}$`);
+            if(!uidRegex.test(uid)) return showToast(`ENTER UID (${uidMinDigits}-${uidMaxDigits} DIGITS)`);
 
             const expireAt = Date.now() + parseDurationMs(durVal);
             await set(ref(db, 'approved_uids/' + uid), {
@@ -609,7 +639,7 @@
                 approvedAt: Date.now()
             });
             document.getElementById('uidGenInput').value = '';
-            showToast(`✅ 7-DIGIT UID ${uid} APPROVED`);
+            showToast(`✅ UID ${uid} APPROVED`);
         };
 
         window.unbindUidDevice = async (uid) => {
@@ -644,7 +674,7 @@
                     </tr>
                 `;
             });
-            tbody.innerHTML = html || `<tr><td colspan="4" style="text-align:center; padding:22px; color:#94a3b8;">No 7-digit UIDs approved yet.</td></tr>`;
+            tbody.innerHTML = html || `<tr><td colspan="4" style="text-align:center; padding:22px; color:#94a3b8;">No UIDs approved yet.</td></tr>`;
         }
 
         // Trial & IP / Fingerprint Lock Controls
@@ -1065,8 +1095,17 @@
             onValue(ref(db, 'settings'), snap => {
                 const d = snap.exists() ? snap.val() : {};
                 currentTrialLimit = parseInt(d.free_trials || 10);
+                uidMinDigits = parseInt(d.uid_min_digits || 5);
+                uidMaxDigits = parseInt(d.uid_max_digits || 8);
                 document.getElementById('currentTrialLimitDisplay').innerText = currentTrialLimit;
                 document.getElementById('currentActiveDateDisplay').innerText = d.pdf_date || "DD MMM";
+                document.getElementById('activeDigitRangeText').innerText = `${uidMinDigits} - ${uidMaxDigits} DIGITS`;
+                if(document.activeElement !== document.getElementById('uidMinInput')) {
+                    document.getElementById('uidMinInput').value = uidMinDigits;
+                }
+                if(document.activeElement !== document.getElementById('uidMaxInput')) {
+                    document.getElementById('uidMaxInput').value = uidMaxDigits;
+                }
                 document.getElementById('activeNotiText').innerText = d.admin_message || "No Active Alerts";
                 document.getElementById('maintStatusText').innerText = d.maintenance_mode ? "LOCKED" : "OPEN";
                 if(d.force_link && document.activeElement !== document.getElementById('adminGameLink')) {
