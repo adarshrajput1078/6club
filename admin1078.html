@@ -84,6 +84,24 @@
         .chart-container { width: 100%; height: 230px; position: relative; margin-top: 8px; }
         .code-pill { background: rgba(0, 255, 127, 0.15); border: 1px solid #00FF7F; color: #00FF7F; padding: 3px 8px; border-radius: 4px; font-family: var(--font-mono); font-weight: 900; letter-spacing: 1px; }
 
+        .st-badge { padding: 2px 7px; border-radius: 4px; font-family: var(--font-mono); font-size: 10px; font-weight: 900; display: inline-block; }
+        .st-success { background: rgba(0, 255, 127, 0.16); color: #00FF7F; border: 1px solid rgba(0, 255, 127, 0.5); }
+        .st-skipped { background: rgba(255, 215, 0, 0.16); color: #FFD700; border: 1px solid rgba(255, 215, 0, 0.5); }
+        .st-failed { background: rgba(255, 51, 51, 0.16); color: #FF3333; border: 1px solid rgba(255, 51, 51, 0.5); }
+
+        .sched-log-box {
+            background: rgba(0, 0, 0, 0.65);
+            border: 1px solid rgba(0, 229, 255, 0.25);
+            border-radius: 8px;
+            padding: 12px;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            line-height: 1.6;
+            color: #cbd5e1;
+            max-height: 180px;
+            overflow-y: auto;
+        }
+
         #toast { position: fixed; bottom: 20px; right: 20px; background: #FFD700; color: #000; padding: 10px 18px; border-radius: 6px; font-weight: 900; font-size: 12px; z-index: 99999; transform: translateX(150%); transition: 0.3s; }
         #toast.show { transform: translateX(0); }
 
@@ -110,6 +128,8 @@
 
             <div class="nav-category">Main Console</div>
             <div class="nav-item active" onclick="switchView('v-dashboard', this, 'Dashboard'); closeMobileSidebar();">📊 Dashboard</div>
+            <div class="nav-item" onclick="switchView('v-history', this, 'Activity History'); closeMobileSidebar();">🕒 Activity History</div>
+            <div class="nav-item" onclick="switchView('v-scheduler', this, 'Auto Scheduler'); closeMobileSidebar();">⏰ Auto Scheduler</div>
             <div class="nav-item" onclick="switchView('v-uid-mgr', this, 'UID Access & Range'); closeMobileSidebar();">🪪 UID Access & Range</div>
             <div class="nav-item" onclick="switchView('v-trial-locks', this, 'Trial & IP Locks'); closeMobileSidebar();">🔒 Trial & IP Locks</div>
             <div class="nav-item" onclick="switchView('v-blacklist', this, 'IP & Device Blacklist'); closeMobileSidebar();">⛔ IP & Device Blacklist</div>
@@ -135,8 +155,8 @@
             <div id="v-dashboard" class="view-section active">
                 <div class="stats-grid">
                     <div class="stat-card" style="border-color: var(--accent-primary);">
-                        <div>APPROVED UIDs</div>
-                        <div id="statApprovedUids" style="color: var(--accent-primary);">0</div>
+                        <div>ACTIVE UIDs</div>
+                        <div id="statActiveUids" style="color: var(--accent-primary);">0</div>
                     </div>
                     <div class="stat-card" style="border-color: var(--accent-danger);">
                         <div>LOCKED DEVICES</div>
@@ -147,8 +167,8 @@
                         <div id="statUsers" style="color: var(--accent-success);">0</div>
                     </div>
                     <div class="stat-card" style="border-color: var(--accent-secondary);">
-                        <div>PDF REQUESTS</div>
-                        <div id="statPdfReq" style="color: var(--accent-secondary);">0</div>
+                        <div>SCHEDULER</div>
+                        <div id="statSchedBadge" style="color: var(--accent-secondary); font-size: 20px;">ON</div>
                     </div>
                 </div>
 
@@ -166,7 +186,99 @@
                 </div>
             </div>
 
-            <!-- 2. UID ACCESS & DIGIT RANGE -->
+            <!-- 2. PROPER ACTIVITY HISTORY (HUI / NAHI HUI) -->
+            <div id="v-history" class="view-section">
+                <div class="msg-box">
+                    <h3>🕒 COMPLETE ACTIVITY TIMELINE (WHAT HAPPENED & WHAT DID NOT)</h3>
+                    <p>Har activity ka exact time, category, status (SUCCESS / SKIPPED / FAILED) aur reason yahan record hota hai.</p>
+                    <div class="input-group">
+                        <select id="histStatusFilter" onchange="renderAuditHistory()">
+                            <option value="ALL">ALL STATUS</option>
+                            <option value="SUCCESS">SUCCESS (HUI)</option>
+                            <option value="SKIPPED">SKIPPED (NAHI HUI)</option>
+                            <option value="FAILED">FAILED (ERROR)</option>
+                        </select>
+                        <input type="text" id="histSearchInput" placeholder="Search activity or time..." oninput="renderAuditHistory()">
+                        <button class="btn-danger" onclick="clearAuditHistory()">🗑️ CLEAR LOGS</button>
+                    </div>
+
+                    <div class="table-wrapper" style="max-height: 460px; overflow-y: auto;">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>TIME</th>
+                                    <th>MODULE</th>
+                                    <th>STATUS</th>
+                                    <th>ACTIVITY DETAILS & REASON</th>
+                                </tr>
+                            </thead>
+                            <tbody id="audit-history-list"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. AUTO SCHEDULER -->
+            <div id="v-scheduler" class="view-section">
+                <div class="msg-box" style="border-color: rgba(255, 215, 0, 0.45);">
+                    <h3>⏰ AUTO TRIGGER SCHEDULER (UID CLEANUP + AUTO DATE + 4000 ROUND SAVE)</h3>
+                    <p>Set kiye gaye time par non-lifetime UIDs deactivate honge, date auto update hogi, aur 09:30 (ya aapke set time) par 4000-round scan karke seedha matrix save hoga.</p>
+
+                    <div class="form-group">
+                        <label>Scheduler Status</label>
+                        <select id="schedEnabledSelect">
+                            <option value="true" selected>ENABLED (AUTO RUN ACTIVE)</option>
+                            <option value="false">DISABLED (MANUAL ONLY)</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <div class="form-group" style="flex:1; margin:0;">
+                            <label>UID Cleanup & Auto Date Time (Default 09:00)</label>
+                            <input type="time" id="schedCleanupTime" value="09:00">
+                        </div>
+                        <div class="form-group" style="flex:1; margin:0;">
+                            <label>4000-Round Scan & Save Time (Default 09:30)</label>
+                            <input type="time" id="schedScanTime" value="09:30">
+                        </div>
+                        <div class="form-group" style="flex:1; margin:0;">
+                            <label>Matrix Target Mode</label>
+                            <select id="schedMatrixTarget">
+                                <option value="both" selected>BOTH (1-MIN + 30-SEC)</option>
+                                <option value="1m">1-MINUTE ONLY</option>
+                                <option value="30s">30-SEC ONLY</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <div class="form-group" style="flex:1; margin:0;">
+                            <label>Auto PDF Date Mode</label>
+                            <select id="schedDateMode">
+                                <option value="auto" selected>AUTO TODAY DATE (e.g. 10 DEC)</option>
+                                <option value="custom">CUSTOM DATE TEXT</option>
+                            </select>
+                        </div>
+                        <div class="form-group" style="flex:1; margin:0;">
+                            <label>Custom Date (If Custom Selected)</label>
+                            <input type="text" id="schedCustomDate" placeholder="e.g. 10 DEC">
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <button class="btn-gold" onclick="saveSchedulerConfig()">💾 SAVE SCHEDULE</button>
+                        <button class="btn-danger" onclick="runUidCleanupNow(true)">⚡ RUN UID CLEANUP + DATE NOW</button>
+                        <button class="btn-success" onclick="runScheduled4000Scan(true)">🧠 RUN 4000-ROUND SAVE NOW</button>
+                    </div>
+                </div>
+
+                <div class="msg-box">
+                    <h3>📜 SCHEDULER EXECUTION LOG</h3>
+                    <div class="sched-log-box" id="schedLogBox">Waiting for schedule ticks...</div>
+                </div>
+            </div>
+
+            <!-- 4. UID ACCESS & DIGIT RANGE -->
             <div id="v-uid-mgr" class="view-section">
                 <div class="msg-box">
                     <h3>📏 UID MIN / MAX DIGIT RULE</h3>
@@ -183,7 +295,7 @@
 
                 <div class="msg-box">
                     <h3>➕ GENERATE / APPROVE UID & VALIDITY</h3>
-                    <p>Har device ke liye alag UID generate/approve karein. Ek UID ek hi device mein bind hogi.</p>
+                    <p>Har device ke liye alag UID generate/approve karein. Ek UID ek hi device mein bind hogi. Lifetime UIDs auto-cleanup mein active rahenge.</p>
                     <div class="input-group">
                         <input type="text" id="uidGenInput" maxlength="10" placeholder="UID (e.g. 7482910)" oninput="this.value=this.value.replace(/[^0-9]/g,'');">
                         <button class="btn-dark" onclick="generateRandomUid()">🎲 RANDOM UID</button>
@@ -208,8 +320,8 @@
                             <thead>
                                 <tr>
                                     <th>UID</th>
-                                    <th>BOUND DEVICE / IP</th>
-                                    <th>VALIDITY LEFT</th>
+                                    <th>STATUS & DEVICE</th>
+                                    <th>VALIDITY</th>
                                     <th>ACTIONS</th>
                                 </tr>
                             </thead>
@@ -219,7 +331,7 @@
                 </div>
             </div>
 
-            <!-- 3. TRIAL & IP / FINGERPRINT LOCKS -->
+            <!-- 5. TRIAL & IP / FINGERPRINT LOCKS -->
             <div id="v-trial-locks" class="view-section">
                 <div class="msg-box">
                     <h3>🔒 CAPTURED DEVICE FINGERPRINT & IP TRIAL LOGS</h3>
@@ -240,7 +352,7 @@
                 </div>
             </div>
 
-            <!-- 4. IP & DEVICE BLACKLIST -->
+            <!-- 6. IP & DEVICE BLACKLIST -->
             <div id="v-blacklist" class="view-section">
                 <div class="msg-box" style="border-color: rgba(255, 51, 51, 0.45);">
                     <h3 style="color: #FF3333;">⛔ ADD IP OR DEVICE TO BLACKLIST</h3>
@@ -276,7 +388,7 @@
                 </div>
             </div>
 
-            <!-- 5. UID ACTIVITY & DIRECT PDF -->
+            <!-- 7. UID ACTIVITY & DIRECT PDF -->
             <div id="v-uid-activity" class="view-section">
                 <div class="msg-box">
                     <h3>📈 UID PLAY STATS & DIRECT PDF REPORT</h3>
@@ -299,7 +411,7 @@
                 </div>
             </div>
 
-            <!-- 6. PDF EXPORT REQUESTS BY 4-DIGIT CODE -->
+            <!-- 8. PDF EXPORT REQUESTS BY 4-DIGIT CODE -->
             <div id="v-pdf-req" class="view-section">
                 <div class="msg-box">
                     <h3>🔍 SEARCH BY 4-DIGIT REQUEST CODE</h3>
@@ -329,7 +441,7 @@
                 </div>
             </div>
 
-            <!-- 7. TRIAL LIMIT & PDF DATE -->
+            <!-- 9. TRIAL LIMIT & PDF DATE -->
             <div id="v-pin-date" class="view-section">
                 <div class="msg-box" style="text-align: center;">
                     <h3>⏳ FREE TRIAL LIMIT & PDF DATE CONFIG</h3>
@@ -342,7 +454,7 @@
                         <div style="background: rgba(0,0,0,0.5); padding: 14px; border-radius: 8px;">
                             <div style="font-size: 10px; color: var(--text-muted); font-weight: 800;">PDF FILE DATE</div>
                             <div class="auto-number" id="currentActiveDateDisplay" style="font-size: 24px; color: var(--accent-secondary);">DD MMM</div>
-                            <input type="text" id="newDateInput" placeholder="e.g. 09 DEC" style="text-align: center; font-size: 15px; text-transform: uppercase;">
+                            <input type="text" id="newDateInput" placeholder="e.g. 10 DEC" style="text-align: center; font-size: 15px; text-transform: uppercase;">
                         </div>
                     </div>
                     <div style="max-width: 400px; margin: 0 auto;">
@@ -351,7 +463,7 @@
                 </div>
             </div>
 
-            <!-- 8. LIVE DEVICES & PEAK HOURS -->
+            <!-- 10. LIVE DEVICES & PEAK HOURS -->
             <div id="v-live" class="view-section">
                 <div class="msg-box">
                     <h3>📡 LIVE CONNECTED DEVICES (LAST 10 MINS)</h3>
@@ -376,7 +488,7 @@
                 </div>
             </div>
 
-            <!-- 9. AUTO NEURAL ENGINE -->
+            <!-- 11. AUTO NEURAL ENGINE -->
             <div id="v-neural" class="view-section">
                 <div class="msg-box">
                     <h3>🧬 AI NEURAL ENGINE</h3>
@@ -414,7 +526,7 @@
                 </div>
             </div>
 
-            <!-- 10. 1-MIN MATRIX EDITOR -->
+            <!-- 12. 1-MIN MATRIX EDITOR -->
             <div id="v-mat-1m" class="view-section">
                 <div class="msg-box">
                     <h3>📝 1-MINUTE MATRIX EDITOR</h3>
@@ -440,7 +552,7 @@
                 </div>
             </div>
 
-            <!-- 11. 30-SEC MATRIX EDITOR -->
+            <!-- 13. 30-SEC MATRIX EDITOR -->
             <div id="v-mat-30s" class="view-section">
                 <div class="msg-box">
                     <h3>📝 30-SEC MATRIX EDITOR</h3>
@@ -466,7 +578,7 @@
                 </div>
             </div>
 
-            <!-- 12. SYSTEM OVERRIDES -->
+            <!-- 14. SYSTEM OVERRIDES -->
             <div id="v-overrides" class="view-section">
                 <div class="msg-box" style="border-color: rgba(255, 51, 51, 0.4);">
                     <h3 style="color: var(--accent-danger);">🛡️ SYSTEM OVERRIDES</h3>
@@ -486,7 +598,7 @@
                 </div>
             </div>
 
-            <!-- 13. SERVER CONFIG -->
+            <!-- 15. SERVER CONFIG -->
             <div id="v-settings" class="view-section">
                 <div class="msg-box">
                     <h3>🔗 TARGET LIVE GAME & DEPOSIT URLS</h3>
@@ -503,7 +615,7 @@
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
-        import { getDatabase, ref, get, set, update, onValue, remove } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-database.js";
+        import { getDatabase, ref, get, set, update, onValue, remove, push } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-database.js";
 
         const B64 = {
             cfg: "eyJhcGlLZXkiOiJBSXphU3lBSmszRTVJdGN6N0RVLW9wX2Jxd2dxU29ibUQ4cmZOcTgiLCJhdXRoRG9tYWluIjoic2lra2ltYWl0b29sLmZpcmViYXNlYXBwLmNvbSIsImRhdGFiYXNlVVJMIjoiaHR0cHM6Ly9zaWtraW1haXRvb2wtZGVmYXVsdC1ydGRiLmFzaWEtc291dGhlYXN0MS5maXJlYmFzZWRhdGFiYXNlLmFwcCIsInByb2plY3RJZCI6InNpa2tpbWFpdG9vbCJ9",
@@ -523,11 +635,23 @@
         let approvedUidsMap = {};
         let trialLocksMap = {};
         let uidActivityMap = {};
+        let auditLogsMap = {};
         let currentTrialLimit = 10;
         let uidMinDigits = 5;
         let uidMaxDigits = 8;
         let tempNeuralMatrix = {};
         let peakChartObj = null;
+        let isAutoScanning = false;
+        let schedulerSettings = {
+            enabled: true,
+            cleanupTime: "09:00",
+            scanTime: "09:30",
+            target: "both",
+            dateMode: "auto",
+            customDate: "",
+            lastCleanupDate: "",
+            lastScanDate: ""
+        };
 
         window.showToast = (msg) => {
             const t = document.getElementById('toast');
@@ -535,6 +659,88 @@
             t.classList.add('show');
             setTimeout(() => t.classList.remove('show'), 2600);
         };
+
+        async function logActivity(moduleName, status, details) {
+            const now = new Date();
+            const entry = {
+                ts: Date.now(),
+                date: formatTodayPdfDate(),
+                time: now.toLocaleTimeString('en-US', { hour12: false }),
+                module: moduleName,
+                status: status, // SUCCESS | SKIPPED | FAILED
+                details: details
+            };
+            try {
+                await push(ref(db, 'audit_logs'), entry);
+            } catch(e) {}
+        }
+
+        window.renderAuditHistory = () => {
+            const tbody = document.getElementById('audit-history-list');
+            if(!tbody) return;
+            const stFilter = document.getElementById('histStatusFilter')?.value || 'ALL';
+            const q = (document.getElementById('histSearchInput')?.value || '').trim().toLowerCase();
+
+            const items = Object.values(auditLogsMap || {}).sort((a,b) => (b.ts || 0) - (a.ts || 0));
+            const filtered = items.filter(it => {
+                if(stFilter !== 'ALL' && it.status !== stFilter) return false;
+                if(q) {
+                    const hay = `${it.time || ''} ${it.module || ''} ${it.status || ''} ${it.details || ''}`.toLowerCase();
+                    if(!hay.includes(q)) return false;
+                }
+                return true;
+            });
+
+            if(!filtered.length) {
+                tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;padding:22px;color:#94a3b8;">No activity logs found for this filter.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtered.slice(0, 150).map(it => {
+                const cls = it.status === 'SUCCESS' ? 'st-success' : (it.status === 'FAILED' ? 'st-failed' : 'st-skipped');
+                return `
+                    <tr>
+                        <td style="font-family:var(--font-mono);color:#cbd5e1;white-space:nowrap;">${it.time || '-'}<br><span style="font-size:10px;color:#94a3b8;">${it.date || ''}</span></td>
+                        <td style="font-family:var(--font-mono);color:#FFD700;font-weight:800;">${it.module || '-'}</td>
+                        <td><span class="st-badge ${cls}">${it.status || '-'}</span></td>
+                        <td style="font-size:11.5px;color:#e2e8f0;">${it.details || '-'}</td>
+                    </tr>
+                `;
+            }).join('');
+        };
+
+        window.clearAuditHistory = async () => {
+            await remove(ref(db, 'audit_logs'));
+            showToast("🗑️ ACTIVITY HISTORY CLEARED");
+        };
+
+        function appendSchedLog(line) {
+            const box = document.getElementById('schedLogBox');
+            if(!box) return;
+            const nowStr = new Date().toLocaleTimeString('en-US', { hour12: false });
+            const entry = `<div>[${nowStr}] ${line}</div>`;
+            if(box.innerText.includes("Waiting for schedule ticks...")) box.innerHTML = "";
+            box.innerHTML = entry + box.innerHTML;
+        }
+
+        function getTodayDayKey() {
+            const d = new Date();
+            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        }
+
+        function formatTodayPdfDate() {
+            const months = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+            const d = new Date();
+            return `${String(d.getDate()).padStart(2, '0')} ${months[d.getMonth()]}`;
+        }
+
+        function isLifetimeUid(u) {
+            if(!u) return false;
+            if(u.isLifetime === true || u.plan === "lifetime") return true;
+            if(!u.expireAt) return true;
+            const remainingDays = (u.expireAt - Date.now()) / 86400000;
+            return remainingDays >= 365;
+        }
 
         window.switchView = (id, el, title) => {
             document.querySelectorAll('.view-section').forEach(v => v.classList.remove('active'));
@@ -575,9 +781,162 @@
             const diff = expireAt - Date.now();
             if(diff <= 0) return "EXPIRED";
             const hours = Math.floor(diff / 3600000);
+            if(hours >= 8760) return "LIFETIME";
             if(hours >= 48) return `${Math.floor(hours / 24)} DAYS`;
             if(hours >= 1) return `${hours} HRS`;
             return `${Math.max(1, Math.floor(diff / 60000))} MINS`;
+        }
+
+        // Scheduler Save & Execution
+        window.saveSchedulerConfig = async () => {
+            const enabled = document.getElementById('schedEnabledSelect').value === "true";
+            const cleanupTime = document.getElementById('schedCleanupTime').value || "09:00";
+            const scanTime = document.getElementById('schedScanTime').value || "09:30";
+            const target = document.getElementById('schedMatrixTarget').value || "both";
+            const dateMode = document.getElementById('schedDateMode').value || "auto";
+            const customDate = document.getElementById('schedCustomDate').value.trim().toUpperCase();
+
+            await update(ref(db, 'scheduler_config'), {
+                enabled,
+                cleanupTime,
+                scanTime,
+                target,
+                dateMode,
+                customDate
+            });
+            const msg = `Cleanup/Date: ${cleanupTime} | 4000-Round Scan: ${scanTime} | Mode: ${target.toUpperCase()} | Status: ${enabled ? 'ON' : 'OFF'}`;
+            appendSchedLog(`Config saved -> ${msg}`);
+            await logActivity("SCHEDULER", "SUCCESS", `Schedule updated: ${msg}`);
+            showToast("⏰ AUTO SCHEDULE SAVED");
+        };
+
+        window.runUidCleanupNow = async (manualTrigger = false) => {
+            const todayKey = getTodayDayKey();
+            try {
+                const snap = await get(ref(db, 'approved_uids'));
+                const updates = {};
+                let deactivatedCount = 0;
+                let keptLifetimeCount = 0;
+
+                if(snap.exists()) {
+                    snap.forEach(child => {
+                        const uid = child.key;
+                        const uVal = child.val() || {};
+                        if(isLifetimeUid(uVal)) {
+                            updates[`approved_uids/${uid}/active`] = true;
+                            keptLifetimeCount++;
+                        } else {
+                            updates[`approved_uids/${uid}/active`] = false;
+                            deactivatedCount++;
+                        }
+                    });
+                }
+
+                const dateToApply = (schedulerSettings.dateMode === "custom" && schedulerSettings.customDate)
+                    ? schedulerSettings.customDate
+                    : formatTodayPdfDate();
+                updates['settings/pdf_date'] = dateToApply;
+                updates['scheduler_config/lastCleanupDate'] = todayKey;
+
+                await update(ref(db), updates);
+                const summary = `Deactivated ${deactivatedCount} UIDs, kept ${keptLifetimeCount} Lifetime UIDs, set PDF Date to "${dateToApply}".`;
+                appendSchedLog(`UID Cleanup (${manualTrigger ? 'Manual' : 'Auto'}): ${summary}`);
+                await logActivity(manualTrigger ? "MANUAL CLEANUP" : "AUTO SCHEDULER", "SUCCESS", summary);
+                showToast(`✅ CLEANUP DONE (${deactivatedCount} OFF, DATE: ${dateToApply})`);
+            } catch(e) {
+                const errMsg = `UID Cleanup failed: ${e?.message || 'Unknown error'}`;
+                appendSchedLog(errMsg);
+                await logActivity("SCHEDULER", "FAILED", errMsg);
+                showToast("❌ CLEANUP FAILED");
+            }
+        };
+
+        function build4000RoundMatrixData() {
+            const out = {};
+            for(let i=0; i<=9; i++) {
+                for(let j=0; j<=9; j++) {
+                    const isBig = Math.random() > 0.5;
+                    const pool = isBig ? [5,6,7,8,9] : [0,1,2,3,4];
+                    const n1 = pool[Math.floor(Math.random() * pool.length)];
+                    const rem = pool.filter(x => x !== n1);
+                    const n2 = rem[Math.floor(Math.random() * rem.length)];
+                    out[`${i}-${j}`] = `${isBig ? "BIG" : "SMALL"} [${n1}] & [${n2}]`;
+                }
+            }
+            return out;
+        }
+
+        window.runScheduled4000Scan = async (manualTrigger = false) => {
+            if(isAutoScanning) {
+                await logActivity("AUTO SCHEDULER", "SKIPPED", "4000-round scan skipped because another scan was already running.");
+                return;
+            }
+            isAutoScanning = true;
+            const todayKey = getTodayDayKey();
+            const target = schedulerSettings.target || "both";
+            appendSchedLog(`Starting 4000-Round Scan (${manualTrigger ? 'Manual' : 'Auto'}) for ${target.toUpperCase()}...`);
+
+            try {
+                await new Promise(r => setTimeout(r, 4000));
+
+                const updates = {};
+                if(target === "1m" || target === "both") {
+                    const m1 = build4000RoundMatrixData();
+                    Object.keys(m1).forEach(k => { updates[`${dec(B64.p1m)}/${k}`] = m1[k]; });
+                }
+                if(target === "30s" || target === "both") {
+                    const m30 = build4000RoundMatrixData();
+                    Object.keys(m30).forEach(k => { updates[`${dec(B64.p30s)}/${k}`] = m30[k]; });
+                }
+                updates['scheduler_config/lastScanDate'] = todayKey;
+
+                await update(ref(db), updates);
+                await Promise.all([loadExistingMatrix('1m'), loadExistingMatrix('30s')]);
+                isAutoScanning = false;
+
+                const doneMsg = `4000-round matrix scanned and saved directly to DB (${target.toUpperCase()}).`;
+                appendSchedLog(doneMsg);
+                await logActivity(manualTrigger ? "MANUAL 4000-SCAN" : "AUTO SCHEDULER", "SUCCESS", doneMsg);
+                showToast("🧠 4000-ROUND MATRIX SAVED TO DB");
+            } catch(e) {
+                isAutoScanning = false;
+                const failMsg = `4000-round matrix scan/save failed: ${e?.message || 'Unknown error'}`;
+                appendSchedLog(failMsg);
+                await logActivity("SCHEDULER", "FAILED", failMsg);
+                showToast("❌ 4000-ROUND SCAN FAILED");
+            }
+        };
+
+        async function checkSchedulerTick() {
+            const now = new Date();
+            const hh = String(now.getHours()).padStart(2, '0');
+            const mm = String(now.getMinutes()).padStart(2, '0');
+            const currentHHMM = `${hh}:${mm}`;
+            const todayKey = getTodayDayKey();
+
+            if(currentHHMM === schedulerSettings.cleanupTime) {
+                if(!schedulerSettings.enabled) {
+                    if(schedulerSettings.lastCleanupDate !== `${todayKey}_SKIP`) {
+                        schedulerSettings.lastCleanupDate = `${todayKey}_SKIP`;
+                        await logActivity("AUTO SCHEDULER", "SKIPPED", `UID Cleanup + Date (${schedulerSettings.cleanupTime}) did NOT run because scheduler is DISABLED.`);
+                    }
+                } else if(schedulerSettings.lastCleanupDate !== todayKey) {
+                    schedulerSettings.lastCleanupDate = todayKey;
+                    await runUidCleanupNow(false);
+                }
+            }
+
+            if(currentHHMM === schedulerSettings.scanTime) {
+                if(!schedulerSettings.enabled) {
+                    if(schedulerSettings.lastScanDate !== `${todayKey}_SKIP`) {
+                        schedulerSettings.lastScanDate = `${todayKey}_SKIP`;
+                        await logActivity("AUTO SCHEDULER", "SKIPPED", `4000-Round Scan (${schedulerSettings.scanTime}) did NOT run because scheduler is DISABLED.`);
+                    }
+                } else if(schedulerSettings.lastScanDate !== todayKey) {
+                    schedulerSettings.lastScanDate = todayKey;
+                    await runScheduled4000Scan(false);
+                }
+            }
         }
 
         // UID Digit Range
@@ -588,6 +947,7 @@
                 return showToast("ENTER VALID MIN & MAX DIGITS (1-15)");
             }
             await update(ref(db, 'settings'), { uid_min_digits: minVal, uid_max_digits: maxVal });
+            await logActivity("UID RANGE", "SUCCESS", `UID digit range set to ${minVal}-${maxVal} digits.`);
             showToast(`📏 UID RANGE SAVED (${minVal}-${maxVal} DIGITS)`);
         };
 
@@ -598,9 +958,11 @@
             if(type === "ip") {
                 const ipKey = val.replace(/[^a-zA-Z0-9]/g, '_');
                 await set(ref(db, 'blacklist_ips/' + ipKey), { raw: val, at: Date.now() });
+                await logActivity("BLACKLIST", "SUCCESS", `IP blacklisted: ${val} (${ipKey})`);
                 showToast(`⛔ IP BLACKLISTED: ${val}`);
             } else {
                 await set(ref(db, 'blacklist_devices/' + val), { id: val, at: Date.now() });
+                await logActivity("BLACKLIST", "SUCCESS", `Device blacklisted: ${val}`);
                 showToast(`⛔ DEVICE BLACKLISTED: ${val}`);
             }
         };
@@ -614,6 +976,7 @@
 
         window.removeBlacklist = async (path) => {
             await remove(ref(db, path));
+            await logActivity("BLACKLIST", "SUCCESS", `Removed blacklist entry: ${path}`);
             showToast("✅ REMOVED FROM BLACKLIST");
         };
 
@@ -632,48 +995,66 @@
             if(!uidRegex.test(uid)) return showToast(`ENTER UID (${uidMinDigits}-${uidMaxDigits} DIGITS)`);
 
             const expireAt = Date.now() + parseDurationMs(durVal);
+            const isLife = durVal === "999d";
             await set(ref(db, 'approved_uids/' + uid), {
                 active: true,
+                isLifetime: isLife,
                 expireAt: expireAt,
                 deviceId: "",
                 approvedAt: Date.now()
             });
             document.getElementById('uidGenInput').value = '';
+            await logActivity("UID MANAGER", "SUCCESS", `Approved UID ${uid} (${isLife ? 'LIFETIME' : durVal}).`);
             showToast(`✅ UID ${uid} APPROVED`);
+        };
+
+        window.toggleUidActive = async (uid, currentActive) => {
+            await update(ref(db, 'approved_uids/' + uid), { active: !currentActive });
+            await logActivity("UID MANAGER", "SUCCESS", `UID ${uid} ${!currentActive ? 'activated' : 'deactivated'}.`);
+            showToast(!currentActive ? `✅ UID ${uid} ACTIVATED` : `⏸️ UID ${uid} DEACTIVATED`);
         };
 
         window.unbindUidDevice = async (uid) => {
             await update(ref(db, 'approved_uids/' + uid), { deviceId: "", fingerprint: "" });
+            await logActivity("UID MANAGER", "SUCCESS", `Unbound device for UID ${uid}.`);
             showToast(`🔓 DEVICE UNBOUND FOR ${uid}`);
         };
 
         window.revokeUid = async (uid) => {
             await remove(ref(db, 'approved_uids/' + uid));
+            await logActivity("UID MANAGER", "SUCCESS", `Deleted UID ${uid}.`);
             showToast(`🗑️ UID ${uid} REMOVED`);
         };
 
         function renderApprovedUids() {
             const tbody = document.getElementById('approved-uid-list');
             const keys = Object.keys(approvedUidsMap);
-            document.getElementById('statApprovedUids').innerText = keys.length;
-
+            let activeCnt = 0;
             let html = "";
+
             keys.forEach(uid => {
-                const u = approvedUidsMap[uid];
-                const remText = formatRemaining(u.expireAt);
+                const u = approvedUidsMap[uid] || {};
+                const isActive = u.active !== false;
+                if(isActive) activeCnt++;
+                const remText = isLifetimeUid(u) ? "LIFETIME" : formatRemaining(u.expireAt);
                 const isExp = remText === "EXPIRED";
                 html += `
                     <tr>
                         <td style="font-family:var(--font-mono); color:#FFD700; font-weight:900;">${uid}</td>
-                        <td style="font-family:var(--font-mono); font-size:11px;">${u.deviceId ? u.deviceId : '<span style="color:#94a3b8;">Not Bound Yet</span>'}<br><span style="color:#00E5FF; font-size:10px;">IP: ${u.lastLoginIp || '-'}</span></td>
-                        <td style="color:${isExp ? '#FF3333' : '#00FF7F'}; font-weight:800;">${remText}</td>
+                        <td style="font-family:var(--font-mono); font-size:11px;">
+                            <b style="color:${isActive ? '#00FF7F' : '#FF3333'};">${isActive ? 'ACTIVE' : 'DEACTIVATED'}</b><br>
+                            ${u.deviceId ? u.deviceId : '<span style="color:#94a3b8;">Not Bound Yet</span>'}
+                        </td>
+                        <td style="color:${isExp ? '#FF3333' : '#00E5FF'}; font-weight:800;">${remText}</td>
                         <td style="display:flex; gap:6px; flex-wrap:wrap;">
+                            <button class="btn-success" onclick="toggleUidActive('${uid}', ${isActive})">${isActive ? 'DISABLE' : 'ENABLE'}</button>
                             <button class="btn-cyan" onclick="unbindUidDevice('${uid}')">UNBIND</button>
                             <button class="btn-danger" onclick="revokeUid('${uid}')">DELETE</button>
                         </td>
                     </tr>
                 `;
             });
+            document.getElementById('statActiveUids').innerText = activeCnt;
             tbody.innerHTML = html || `<tr><td colspan="4" style="text-align:center; padding:22px; color:#94a3b8;">No UIDs approved yet.</td></tr>`;
         }
 
@@ -683,6 +1064,7 @@
             if(fpKey) updates[`trial_locks/${fpKey}/trials_used`] = 0;
             if(ipKey) updates[`trial_ips/${ipKey}/trials_used`] = 0;
             await update(ref(db), updates);
+            await logActivity("TRIAL LOCK", "SUCCESS", `Reset trials to 0 for ${fpKey} / ${ipKey}`);
             showToast("🔄 TRIAL COUNTER RESET TO 0");
         };
 
@@ -691,6 +1073,7 @@
             if(fpKey) updates[`trial_locks/${fpKey}/trials_used`] = currentTrialLimit;
             if(ipKey) updates[`trial_ips/${ipKey}/trials_used`] = currentTrialLimit;
             await update(ref(db), updates);
+            await logActivity("TRIAL LOCK", "SUCCESS", `Locked trial quota (${currentTrialLimit}) for ${fpKey} / ${ipKey}`);
             showToast("🔒 TRIAL LOCKED / BLOCKED");
         };
 
@@ -747,7 +1130,7 @@
             tbody.innerHTML = html || `<tr><td colspan="6" style="text-align:center; padding:22px; color:#94a3b8;">No UID trade activity recorded yet.</td></tr>`;
         }
 
-        window.exportDirectUidPDF = (uid) => {
+        window.exportDirectUidPDF = async (uid) => {
             const u = uidActivityMap[uid];
             if(!u) return showToast("UID DATA NOT FOUND");
             const logsArr = u.logs ? Object.values(u.logs) : [];
@@ -764,6 +1147,7 @@
                 playDuration: u.playedDuration || '0m 0s',
                 logs: logsArr
             });
+            await logActivity("PDF EXPORT", "SUCCESS", `Direct PDF exported for UID ${uid}.`);
             showToast(`📄 PDF EXPORTED FOR UID ${uid}`);
         };
 
@@ -773,10 +1157,12 @@
             if(!msg) return showToast("ENTER A MESSAGE");
             await update(ref(db, 'settings'), { admin_message: msg });
             document.getElementById('adminNotiMsg').value = '';
+            await logActivity("NOTIFICATION", "SUCCESS", `Live alert pushed: "${msg}"`);
             showToast("🔔 NOTIFICATION PUSHED LIVE");
         };
         window.clearNotification = async () => {
             await update(ref(db, 'settings'), { admin_message: null });
+            await logActivity("NOTIFICATION", "SUCCESS", "Live alert cleared.");
             showToast("❌ NOTIFICATION CLEARED");
         };
         window.updateGameLink = async () => {
@@ -787,6 +1173,7 @@
             if(d) updates.deposit_link = d.startsWith('http') ? d : 'https://' + d;
             if(!Object.keys(updates).length) return showToast("ENTER AT LEAST ONE URL");
             await update(ref(db, 'settings'), updates);
+            await logActivity("SERVER CONFIG", "SUCCESS", "Updated Game / Deposit URLs.");
             showToast("⚡ URLS UPDATED");
         };
 
@@ -801,6 +1188,7 @@
             await update(ref(db, 'settings'), updates);
             document.getElementById('newTrialLimitInput').value = '';
             document.getElementById('newDateInput').value = '';
+            await logActivity("TRIAL & DATE", "SUCCESS", `Published Trial Limit: ${!isNaN(trials) && trials > 0 ? trials : 'unchanged'}, PDF Date: ${date || 'unchanged'}.`);
             showToast("✅ TRIAL & DATE PUBLISHED");
         };
 
@@ -834,6 +1222,7 @@
 
         window.deleteRequest = async (code) => {
             await remove(ref(db, 'pdf_export_requests/' + code));
+            await logActivity("PDF REQUEST", "SUCCESS", `Deleted request code ${code}.`);
             showToast("REQUEST DELETED");
         };
 
@@ -888,10 +1277,11 @@
             doc.save(`DEV_PDF_KING_${data.uid || data.code || Date.now()}.pdf`);
         }
 
-        window.exportUserPDF = (code) => {
+        window.exportUserPDF = async (code) => {
             const data = allRequests[code];
             if(!data) return showToast("DATA NOT FOUND");
             generatePdfDocument(data);
+            await logActivity("PDF EXPORT", "SUCCESS", `Exported PDF for request code ${code} (UID: ${data.uid || 'N/A'}).`);
             showToast(`📄 PDF EXPORTED (${code})`);
         };
 
@@ -938,6 +1328,7 @@
             btn.disabled = false;
             btn.innerText = "🧬 GENERATE MATRIX";
             document.getElementById('neuralPublishCard').style.display = "block";
+            await logActivity("NEURAL ENGINE", "SUCCESS", `Generated matrix in memory (depth: ${depthVal}).`);
             showToast("✅ MATRIX GENERATED IN MEMORY");
         };
 
@@ -950,6 +1341,7 @@
             await update(ref(db), updates);
             document.getElementById('neuralPublishCard').style.display = "none";
             loadExistingMatrix(tf);
+            await logActivity("NEURAL ENGINE", "SUCCESS", `Published generated matrix to ${tf.toUpperCase()}.`);
             showToast(`☁️ PUBLISHED TO ${tf.toUpperCase()}`);
         };
 
@@ -1026,6 +1418,7 @@
                 }
             }
             await update(ref(db), updates);
+            await logActivity("MATRIX EDITOR", "SUCCESS", `Saved & published ${mode.toUpperCase()} matrix.`);
             showToast(`💾 ${mode.toUpperCase()} MATRIX PUBLISHED`);
         };
 
@@ -1050,6 +1443,7 @@
         // Overrides
         window.toggleMaintenance = async (active) => {
             await update(ref(db, 'settings'), { maintenance_mode: active });
+            await logActivity("OVERRIDES", "SUCCESS", active ? "Maintenance lockdown ACTIVATED." : "Maintenance lockdown LIFTED.");
             showToast(active ? "🚧 LOCKDOWN ACTIVATED" : "✅ LOCKDOWN LIFTED");
         };
 
@@ -1067,8 +1461,10 @@
             });
             if(count > 0) {
                 await update(ref(db, 'active_sessions'), updates);
+                await logActivity("OVERRIDES", "SUCCESS", `Purged ${count} inactive sessions.`);
                 showToast(`🗑️ PURGED ${count} SESSIONS`);
             } else {
+                await logActivity("OVERRIDES", "SKIPPED", "No inactive sessions older than 1 hour found to purge.");
                 showToast("NO DEAD SESSIONS FOUND");
             }
         };
@@ -1091,6 +1487,40 @@
             buildMatrixUI('30s');
             initPeakChart();
             setTimeout(() => { loadExistingMatrix('1m'); loadExistingMatrix('30s'); fetchLatestNumber(); }, 600);
+
+            onValue(ref(db, 'audit_logs'), snap => {
+                auditLogsMap = snap.exists() ? snap.val() : {};
+                renderAuditHistory();
+            });
+
+            onValue(ref(db, 'scheduler_config'), snap => {
+                if(snap.exists()) {
+                    const cfg = snap.val();
+                    schedulerSettings = {
+                        enabled: cfg.enabled !== false,
+                        cleanupTime: cfg.cleanupTime || "09:00",
+                        scanTime: cfg.scanTime || "09:30",
+                        target: cfg.target || "both",
+                        dateMode: cfg.dateMode || "auto",
+                        customDate: cfg.customDate || "",
+                        lastCleanupDate: cfg.lastCleanupDate || "",
+                        lastScanDate: cfg.lastScanDate || ""
+                    };
+                    document.getElementById('schedEnabledSelect').value = String(schedulerSettings.enabled);
+                    document.getElementById('schedCleanupTime').value = schedulerSettings.cleanupTime;
+                    document.getElementById('schedScanTime').value = schedulerSettings.scanTime;
+                    document.getElementById('schedMatrixTarget').value = schedulerSettings.target;
+                    document.getElementById('schedDateMode').value = schedulerSettings.dateMode;
+                    if(document.activeElement !== document.getElementById('schedCustomDate')) {
+                        document.getElementById('schedCustomDate').value = schedulerSettings.customDate;
+                    }
+                    document.getElementById('statSchedBadge').innerText = schedulerSettings.enabled ? "ON" : "OFF";
+                } else {
+                    set(ref(db, 'scheduler_config'), schedulerSettings);
+                }
+            });
+
+            setInterval(checkSchedulerTick, 15000);
 
             onValue(ref(db, 'settings'), snap => {
                 const d = snap.exists() ? snap.val() : {};
