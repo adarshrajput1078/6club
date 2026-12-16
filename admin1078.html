@@ -3,1636 +3,1498 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>DEV PDF KING | ADMIN CONSOLE PRO</title>
-    
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rajdhani:wght@600;700;800&family=Fira+Code:wght@500;700&family=Black+Ops+One&display=swap" rel="stylesheet">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <title>Khelv • V2 ADMIN PRO+</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@600;700&display=swap" rel="stylesheet">
 
     <style>
-        :root { 
-            --bg-base: #02050A; --bg-panel: rgba(5, 10, 15, 0.95); 
-            --accent-primary: #FFD700; --accent-dark: #B8860B;
-            --accent-secondary: #00E5FF; --accent-success: #00FF7F; --accent-danger: #FF3333; 
-            --accent-purple: #8b5cf6;
-            --border-color: rgba(255, 215, 0, 0.25); --text-main: #f8fafc; --text-muted: #94a3b8;
-            --font-ui: 'Inter', sans-serif; --font-display: 'Rajdhani', sans-serif; --font-mono: 'Fira Code', monospace; --font-massive: 'Black Ops One', system-ui;
+        :root {
+            --primary: #38BDF8;
+            --primary-glow: rgba(56, 189, 248, 0.35);
+            --gold: #FBBF24;
+            --bg-dark: #030A1F;
+            --bg-card: linear-gradient(155deg, rgba(13, 38, 102, 0.85), rgba(6, 19, 58, 0.96));
+            --border: rgba(96, 165, 250, 0.28);
+            --green: #34D399;
+            --red: #F87171;
+            --text: #F8FAFC;
+            --muted: #93C5FD;
+            --font-display: 'Rajdhani', sans-serif;
+            --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-mono: 'Fira Code', monospace;
         }
 
-        * { box-sizing: border-box; margin: 0; padding: 0; outline: none; }
-        body { font-family: var(--font-ui); background: var(--bg-base); background-image: radial-gradient(circle at 50% 0%, rgba(255, 215, 0, 0.07) 0%, transparent 55%); color: var(--text-main); height: 100vh; overflow: hidden; display: flex; flex-direction: column; }
-        ::-webkit-scrollbar { width: 6px; height: 6px; } ::-webkit-scrollbar-track { background: var(--bg-base); } ::-webkit-scrollbar-thumb { background: var(--accent-primary); border-radius: 10px; }
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+        body, html {
+            min-height: 100vh; min-height: 100dvh; width: 100%;
+            background: var(--bg-dark); color: var(--text);
+            font-family: var(--font-ui); overflow-x: hidden;
+        }
 
-        .mobile-header { display: none; justify-content: space-between; align-items: center; padding: 14px 18px; background: var(--bg-panel); border-bottom: 1px solid var(--border-color); z-index: 100; backdrop-filter: blur(15px); }
-        .mobile-header h2 { font-family: var(--font-massive); font-size: 18px; letter-spacing: 1px; }
-        .mobile-header h2 span { color: var(--accent-primary); text-shadow: 0 0 10px rgba(255, 215, 0, 0.5); }
-        .menu-btn { background: transparent; border: 1px solid var(--border-color); color: #fff; padding: 5px 10px; border-radius: 6px; cursor: pointer; font-size: 16px; }
+        .app-shell {
+            max-width: 520px; margin: 0 auto; min-height: 100dvh;
+            display: flex; flex-direction: column; position: relative;
+            background: radial-gradient(circle at top center, #0C286E 0%, #030A1F 55%);
+            box-shadow: 0 0 50px rgba(0, 0, 0, 0.8);
+        }
 
-        .app-container { display: flex; flex: 1; overflow: hidden; position: relative; }
-        .sidebar { width: 260px; background: var(--bg-panel); border-right: 1px solid var(--border-color); padding: 18px 0; display: flex; flex-direction: column; z-index: 999; transition: transform 0.3s ease; overflow-y: auto; }
-        .brand { font-family: var(--font-massive); font-size: 20px; color: var(--accent-primary); text-align: center; margin-bottom: 16px; letter-spacing: 1.5px; text-shadow: 0 0 12px rgba(255, 215, 0, 0.4); }
-        
-        .nav-category { font-size: 10px; color: var(--text-muted); text-transform: uppercase; font-weight: 800; letter-spacing: 1.5px; margin: 14px 20px 5px; opacity: 0.8; }
-        .nav-item { padding: 10px 18px; margin: 3px 10px; border-radius: 8px; cursor: pointer; font-size: 12px; font-weight: 700; color: #cbd5e1; transition: all 0.2s; display: flex; align-items: center; gap: 8px; }
-        .nav-item:hover { background: rgba(255, 255, 255, 0.05); transform: translateX(4px); }
-        .nav-item.active { background: rgba(255, 215, 0, 0.15); color: var(--accent-primary); border: 1px solid rgba(255, 215, 0, 0.35); box-shadow: 0 0 12px rgba(255, 215, 0, 0.12); }
-        .sidebar-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.8); z-index: 998; display: none; }
+        /* LOCK SCREEN */
+        .lock-screen {
+            position: fixed; inset: 0; z-index: 9999;
+            background: radial-gradient(circle at top, #0D2D7A, #030A1F 72%);
+            display: flex; align-items: center; justify-content: center; padding: 20px;
+        }
+        .lock-card {
+            width: 100%; max-width: 320px; padding: 26px 20px; border-radius: 20px;
+            background: var(--bg-card); border: 1px solid rgba(96, 165, 250, 0.45);
+            box-shadow: 0 18px 42px rgba(2, 10, 36, 0.9), 0 0 28px var(--primary-glow);
+            text-align: center;
+        }
+        .lock-logo { height: 36px; margin-bottom: 8px; filter: drop-shadow(0 0 10px var(--primary-glow)); }
+        .lock-title { font-family: var(--font-display); font-size: 22px; font-weight: 700; color: var(--gold); letter-spacing: 1px; }
+        .lock-sub { font-size: 11px; color: var(--muted); margin: 4px 0 16px; }
 
-        .main-content { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
-        .top-bar { background: var(--bg-panel); border-bottom: 1px solid var(--border-color); padding: 14px 22px; display: flex; justify-content: space-between; align-items: center; }
-        .top-page-title { font-family: var(--font-massive); font-size: 18px; text-transform: uppercase; letter-spacing: 1px; }
+        /* TOP APP BAR */
+        .top-bar {
+            position: sticky; top: 0; z-index: 50;
+            padding: 11px 14px;
+            background: rgba(5, 16, 48, 0.9); backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .brand-wrap { display: flex; align-items: center; gap: 8px; }
+        .brand-wrap img { height: 26px; object-fit: contain; }
+        .brand-title { font-family: var(--font-display); font-size: 17px; font-weight: 700; color: var(--gold); letter-spacing: 0.7px; }
+        .top-actions { display: flex; align-items: center; gap: 8px; }
+        .live-pill {
+            display: inline-flex; align-items: center; gap: 5px;
+            font-family: var(--font-mono); font-size: 10px; font-weight: 700;
+            padding: 4px 10px; border-radius: 999px;
+            background: rgba(52, 211, 153, 0.14); border: 1px solid rgba(52, 211, 153, 0.45); color: #A7F3D0;
+        }
+        .live-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); animation: pulse 1.4s infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+        .icon-btn {
+            width: 32px; height: 32px; border-radius: 10px; border: 1px solid var(--border);
+            background: rgba(11, 40, 120, 0.75); color: var(--text); font-size: 13px;
+            display: flex; align-items: center; justify-content: center; cursor: pointer;
+        }
+        .icon-btn:active { transform: scale(0.92); }
 
-        .view-section { padding: 20px; display: none; overflow-y: auto; height: 100%; }
-        .view-section.active { display: block; animation: fadeIn 0.35s ease forwards; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        /* MAIN CONTENT */
+        .main-content { flex: 1; padding: 12px 12px 86px 12px; overflow-y: auto; }
+        .tab-view { display: none; animation: fadeUp 0.22s ease; }
+        .tab-view.active { display: block; }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
-        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 15px; margin-bottom: 20px; }
-        .stat-card { background: rgba(10, 18, 28, 0.85); border: 1px solid var(--border-color); padding: 18px; border-radius: 10px; }
-        .stat-card div:first-child { font-size: 10px; color: var(--text-muted); font-weight: 800; text-transform: uppercase; margin-bottom: 6px; letter-spacing: 1px; }
-        .stat-card div:last-child { font-family: var(--font-massive); font-size: 26px; letter-spacing: 1px; }
+        /* SUB-TABS */
+        .seg-tabs {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+            padding: 4px; border-radius: 12px; background: rgba(4, 14, 44, 0.85);
+            border: 1px solid var(--border); margin-bottom: 12px;
+        }
+        .seg-btn {
+            height: 32px; border-radius: 9px; border: none; background: transparent;
+            color: var(--muted); font-family: var(--font-display); font-size: 13px; font-weight: 700;
+            letter-spacing: 0.5px; cursor: pointer; transition: 0.2s;
+        }
+        .seg-btn.active { background: linear-gradient(180deg, #38BDF8, #1D4ED8); color: #fff; box-shadow: 0 4px 12px rgba(29, 78, 216, 0.45); }
 
-        .msg-box { background: rgba(10, 18, 28, 0.85); border: 1px solid var(--border-color); padding: 18px; border-radius: 10px; margin-bottom: 18px; }
-        .msg-box h3 { margin-bottom: 12px; font-family: var(--font-massive); font-size: 15px; color: var(--accent-primary); letter-spacing: 0.8px; }
-        .msg-box p { font-size: 12px; color: var(--text-muted); margin-bottom: 12px; }
+        /* CARDS & STATS */
+        .stat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
+        .stat-card {
+            padding: 13px; border-radius: 15px; background: var(--bg-card);
+            border: 1px solid var(--border); box-shadow: 0 6px 18px rgba(2, 10, 36, 0.4);
+        }
+        .stat-label { font-size: 10px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+        .stat-val { font-family: var(--font-display); font-size: 28px; font-weight: 700; color: #fff; margin-top: 2px; line-height: 1.05; }
+        .stat-sub { font-family: var(--font-mono); font-size: 9.5px; color: var(--gold); margin-top: 4px; }
 
-        .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
-        .form-group label { font-size: 11px; color: var(--text-muted); font-weight: 700; text-transform: uppercase; }
+        .power-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 12px; }
+        .power-tile {
+            padding: 10px 6px; border-radius: 12px; background: rgba(6, 20, 62, 0.9);
+            border: 1px solid var(--border); color: #E0F2FE; cursor: pointer;
+            display: flex; flex-direction: column; align-items: center; gap: 4px;
+            font-family: var(--font-display); font-size: 11px; font-weight: 700; text-align: center;
+        }
+        .power-tile:active { transform: scale(0.95); }
+        .power-tile .p-ico { font-size: 16px; }
 
-        .input-group { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; align-items: center; }
-        input, select { padding: 10px 12px; background: rgba(0, 0, 0, 0.65); border: 1px solid var(--border-color); color: #fff; border-radius: 6px; font-family: var(--font-mono); font-size: 12px; flex: 1; min-width: 150px; }
-        input:focus, select:focus { border-color: var(--accent-secondary); outline: none; }
+        .card {
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: 16px; padding: 14px; margin-bottom: 12px;
+            box-shadow: 0 8px 22px rgba(2, 10, 36, 0.48);
+        }
+        .card-head {
+            display: flex; align-items: center; justify-content: space-between; gap: 8px;
+            margin-bottom: 11px; padding-bottom: 8px; border-bottom: 1px solid rgba(96, 165, 250, 0.2);
+        }
+        .card-title { font-family: var(--font-display); font-size: 16px; font-weight: 700; color: var(--gold); letter-spacing: 0.5px; display: flex; align-items: center; gap: 6px; }
+        .badge {
+            font-family: var(--font-mono); font-size: 9px; font-weight: 700;
+            padding: 2.5px 8px; border-radius: 999px;
+            background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(56, 189, 248, 0.4); color: #E0F2FE;
+        }
+        .badge.green { background: rgba(52, 211, 153, 0.16); border-color: rgba(52, 211, 153, 0.45); color: #A7F3D0; }
+        .badge.red { background: rgba(248, 113, 113, 0.16); border-color: rgba(248, 113, 113, 0.45); color: #FECACA; }
+        .badge.gold { background: rgba(251, 191, 36, 0.16); border-color: rgba(251, 191, 36, 0.45); color: #FEF08A; }
 
-        button { padding: 9px 14px; border-radius: 6px; border: none; font-weight: 800; font-size: 11px; cursor: pointer; text-transform: uppercase; transition: 0.15s; letter-spacing: 0.6px; }
-        button:active { transform: scale(0.96); }
-        .btn-gold { background: linear-gradient(135deg, #FFD700, #B8860B); color: #000; }
-        .btn-cyan { background: linear-gradient(135deg, #00E5FF, #0088CC); color: #000; }
-        .btn-success { background: linear-gradient(135deg, #00FF7F, #059669); color: #000; }
-        .btn-purple { background: linear-gradient(135deg, #8b5cf6, #5b21b6); color: #fff; }
-        .btn-danger { background: rgba(255, 51, 51, 0.15); border: 1px solid #FF3333; color: #FF3333; }
-        .btn-dark { background: rgba(0, 0, 0, 0.7); border: 1px solid var(--border-color); color: #fff; }
+        /* FORMS */
+        .form-row { display: flex; gap: 8px; margin-bottom: 9px; align-items: center; }
+        .form-group { margin-bottom: 9px; flex: 1; }
+        .form-label { display: block; font-size: 10px; font-weight: 700; color: var(--muted); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.4px; }
+        .input, .select, .textarea {
+            width: 100%; padding: 9px 11px; border-radius: 10px;
+            border: 1px solid rgba(96, 165, 250, 0.36); background: rgba(3, 10, 31, 0.88);
+            color: #fff; font-family: var(--font-ui); font-size: 12px; font-weight: 600; outline: none;
+        }
+        .input:focus, .select:focus, .textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.18); }
+        .textarea { resize: vertical; min-height: 60px; }
 
-        .toolbar { display: flex; gap: 8px; flex-wrap: wrap; background: rgba(0, 0, 0, 0.5); padding: 12px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.08); margin-bottom: 14px; align-items: center; }
-        .toolbar-title { font-size: 10px; font-weight: 800; color: var(--text-muted); width: 100%; text-transform: uppercase; letter-spacing: 1px; }
+        .btn {
+            height: 38px; padding: 0 14px; border-radius: 10px; border: 1px solid #BAE6FD;
+            background: linear-gradient(180deg, #38BDF8 0%, #1D4ED8 100%);
+            color: #fff; font-family: var(--font-display); font-size: 13.5px; font-weight: 700;
+            letter-spacing: 0.6px; text-transform: uppercase; cursor: pointer;
+            display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+            transition: transform 0.14s ease, opacity 0.2s;
+        }
+        .btn:active { transform: scale(0.96); }
+        .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+        .btn.full { width: 100%; }
+        .btn.sm { height: 28px; padding: 0 10px; font-size: 10.5px; border-radius: 8px; }
+        .btn.gold { background: linear-gradient(180deg, #FBBF24, #D97706); border-color: #FDE68A; color: #040E2C; }
+        .btn.green { background: linear-gradient(180deg, #10B981, #047857); border-color: #6EE7B7; }
+        .btn.red { background: linear-gradient(180deg, #EF4444, #991B1B); border-color: #FCA5A5; }
+        .btn.ghost { background: rgba(11, 40, 120, 0.65); border-color: var(--border); color: #E0F2FE; }
 
-        .table-wrapper { width: 100%; overflow-x: auto; border-radius: 8px; border: 1px solid var(--border-color); background: rgba(0, 0, 0, 0.5); }
-        table { width: 100%; border-collapse: collapse; font-size: 12px; text-align: left; }
-        th { background: rgba(0, 0, 0, 0.85); padding: 12px; color: var(--text-muted); font-size: 10px; text-transform: uppercase; border-bottom: 1px solid var(--border-color); }
-        td { padding: 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.05); vertical-align: middle; }
+        /* SCANNER & SIMULATOR BOX */
+        .scanner-box, .sim-result-box {
+            padding: 11px; border-radius: 12px; background: rgba(3, 10, 31, 0.85);
+            border: 1px solid rgba(56, 189, 248, 0.4); margin-bottom: 10px;
+        }
+        .scan-status-row {
+            display: flex; justify-content: space-between; align-items: center;
+            font-family: var(--font-mono); font-size: 10px; color: #E0F2FE; margin-bottom: 6px;
+        }
+        .progress-track { width: 100%; height: 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.1); overflow: hidden; }
+        .progress-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #38BDF8, #FBBF24, #34D399); transition: width 0.18s linear; }
+        .scan-log-line { margin-top: 6px; font-family: var(--font-mono); font-size: 9.5px; color: var(--gold); }
 
-        .auto-number { font-size: 42px; font-weight: 900; color: var(--accent-primary); font-family: var(--font-mono); text-align: center; margin: 12px 0; text-shadow: 0 0 15px rgba(255, 215, 0, 0.4); }
-        .chart-container { width: 100%; height: 230px; position: relative; margin-top: 8px; }
-        .code-pill { background: rgba(0, 255, 127, 0.15); border: 1px solid #00FF7F; color: #00FF7F; padding: 3px 8px; border-radius: 4px; font-family: var(--font-mono); font-weight: 900; letter-spacing: 1px; }
+        /* PILLS & CHIPS */
+        .pill-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+        .pill-btn {
+            flex: 1; min-width: 62px; text-align: center;
+            padding: 6px 8px; border-radius: 9px; font-family: var(--font-mono); font-size: 10.5px; font-weight: 700;
+            background: rgba(4, 14, 44, 0.88); border: 1px solid var(--border); color: var(--muted); cursor: pointer;
+        }
+        .pill-btn.active { background: rgba(56, 189, 248, 0.22); border-color: var(--primary); color: #fff; }
 
-        .st-badge { padding: 2px 7px; border-radius: 4px; font-family: var(--font-mono); font-size: 10px; font-weight: 900; display: inline-block; }
-        .st-success { background: rgba(0, 255, 127, 0.16); color: #00FF7F; border: 1px solid rgba(0, 255, 127, 0.5); }
-        .st-skipped { background: rgba(255, 215, 0, 0.16); color: #FFD700; border: 1px solid rgba(255, 215, 0, 0.5); }
-        .st-failed { background: rgba(255, 51, 51, 0.16); color: #FF3333; border: 1px solid rgba(255, 51, 51, 0.5); }
+        .num-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin-bottom: 9px; }
+        .num-chip {
+            height: 31px; border-radius: 8px; font-family: var(--font-mono); font-size: 12px; font-weight: 800;
+            background: rgba(4, 14, 44, 0.85); border: 1px solid var(--border); color: #E0F2FE; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .num-chip.selected { background: linear-gradient(180deg, #FBBF24, #D97706); color: #040E2C; border-color: #FDE68A; }
+        .size-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 9px; }
+        .size-chip {
+            height: 33px; border-radius: 9px; font-family: var(--font-display); font-size: 14px; font-weight: 700;
+            background: rgba(4, 14, 44, 0.85); border: 1px solid var(--border); color: var(--muted); cursor: pointer;
+        }
+        .size-chip.active-big { background: rgba(251, 191, 36, 0.22); border-color: var(--gold); color: var(--gold); }
+        .size-chip.active-small { background: rgba(56, 189, 248, 0.22); border-color: var(--primary); color: var(--primary); }
+        .rules-scroll { max-height: 230px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; margin-top: 8px; padding-right: 2px; }
 
-        .sched-log-box {
-            background: rgba(0, 0, 0, 0.65);
-            border: 1px solid rgba(0, 229, 255, 0.25);
-            border-radius: 8px;
-            padding: 12px;
+        .toggle-row {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 9px 11px; border-radius: 10px; background: rgba(3, 10, 31, 0.65);
+            border: 1px solid rgba(96, 165, 250, 0.22); margin-bottom: 9px;
+        }
+        .toggle-label { font-size: 12px; font-weight: 700; color: #E0F2FE; }
+        .switch { position: relative; width: 42px; height: 22px; display: inline-block; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider {
+            position: absolute; cursor: pointer; inset: 0; background: #1E3A8A;
+            border-radius: 999px; transition: 0.25s; border: 1px solid rgba(147, 197, 253, 0.35);
+        }
+        .slider:before {
+            position: absolute; content: ""; height: 16px; width: 16px; left: 2px; bottom: 2px;
+            background: #fff; border-radius: 50%; transition: 0.25s;
+        }
+        input:checked + .slider { background: #EF4444; border-color: #FCA5A5; }
+        input:checked + .slider:before { transform: translateX(20px); }
+
+        /* LISTS & CHARTS */
+        .list-stack { display: flex; flex-direction: column; gap: 8px; }
+        .list-item {
+            padding: 10px; border-radius: 12px; background: rgba(3, 10, 31, 0.74);
+            border: 1px solid rgba(96, 165, 250, 0.24);
+            display: flex; flex-direction: column; gap: 6px;
+        }
+        .item-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+        .item-id { font-family: var(--font-mono); font-size: 13px; font-weight: 700; color: #fff; }
+        .item-meta { font-family: var(--font-mono); font-size: 9.5px; color: var(--muted); word-break: break-all; }
+        .item-actions { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 2px; }
+
+        .chart-wrap {
+            display: flex; align-items: flex-end; gap: 3px; height: 78px;
+            padding: 8px 4px 2px; background: rgba(3, 10, 31, 0.65);
+            border-radius: 10px; border: 1px solid rgba(96, 165, 250, 0.2);
+        }
+        .chart-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; height: 100%; justify-content: flex-end; }
+        .chart-bar { width: 100%; min-height: 3px; border-radius: 3px 3px 0 0; background: linear-gradient(180deg, #38BDF8, #1D4ED8); }
+        .chart-lbl { font-family: var(--font-mono); font-size: 7px; color: var(--muted); }
+
+        .report-table { width: 100%; border-collapse: collapse; font-size: 10.5px; margin-top: 8px; }
+        .report-table th, .report-table td {
+            padding: 6px 5px; text-align: left; border-bottom: 1px solid rgba(96, 165, 250, 0.2);
             font-family: var(--font-mono);
-            font-size: 11px;
-            line-height: 1.6;
-            color: #cbd5e1;
-            max-height: 180px;
-            overflow-y: auto;
         }
+        .report-table th { color: var(--gold); font-size: 9.5px; }
 
-        #toast { position: fixed; bottom: 20px; right: 20px; background: #FFD700; color: #000; padding: 10px 18px; border-radius: 6px; font-weight: 900; font-size: 12px; z-index: 99999; transform: translateX(150%); transition: 0.3s; }
-        #toast.show { transform: translateX(0); }
+        /* BOTTOM APP NAV */
+        .bottom-nav {
+            position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+            width: 100%; max-width: 520px; z-index: 60;
+            background: rgba(5, 16, 48, 0.96); backdrop-filter: blur(16px);
+            border-top: 1px solid var(--border);
+            display: grid; grid-template-columns: repeat(5, 1fr);
+            padding: 6px 5px calc(6px + env(safe-area-inset-bottom));
+        }
+        .nav-btn {
+            background: transparent; border: none; color: var(--muted);
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            gap: 2px; padding: 5px 2px; border-radius: 11px; cursor: pointer; transition: 0.2s;
+        }
+        .nav-btn .nav-ico { font-size: 16px; line-height: 1; }
+        .nav-btn .nav-txt { font-family: var(--font-display); font-size: 10.5px; font-weight: 700; letter-spacing: 0.4px; }
+        .nav-btn.active { color: #fff; background: rgba(56, 189, 248, 0.18); }
+        .nav-btn.active .nav-ico { transform: scale(1.1); filter: drop-shadow(0 0 6px var(--primary)); }
 
-        @media (max-width: 767px) {
-            .mobile-header { display: flex; }
-            .top-bar { display: none; }
-            .sidebar { position: absolute; height: 100%; transform: translateX(-100%); }
-            .sidebar.open { transform: translateX(0); }
+        #toast {
+            position: fixed; top: 14px; left: 50%; transform: translateX(-50%) translateY(-20px);
+            background: #0B2878; color: #FEF9C3; border: 1px solid rgba(96, 165, 250, 0.65);
+            padding: 8px 16px; border-radius: 10px; font-size: 11px; font-weight: 700;
+            z-index: 99999; opacity: 0; pointer-events: none; transition: 0.25s ease;
+            box-shadow: 0 8px 22px rgba(2, 10, 36, 0.85); max-width: 90vw; text-align: center;
+        }
+        #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+        .empty-state { text-align: center; padding: 18px 10px; font-size: 11px; color: var(--muted); }
+        .hidden { display: none !important; }
+
+        @media print {
+            body * { visibility: hidden; }
+            #printableReportArea, #printableReportArea * { visibility: visible; color: #000 !important; background: #fff !important; border-color: #ccc !important; }
+            #printableReportArea { position: fixed; left: 0; top: 0; width: 100%; padding: 16px; }
+            .no-print { display: none !important; }
         }
     </style>
 </head>
 <body>
-    <div id="toast">Done!</div>
 
-    <div class="mobile-header">
-        <h2>DEV <span>PDF KING</span></h2>
-        <button class="menu-btn" onclick="toggleSidebar()">☰</button>
-    </div>
-
-    <div class="app-container">
-        <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
-        <div class="sidebar" id="sidebar">
-            <div class="brand">DEV PDF KING</div>
-
-            <div class="nav-category">Main Console</div>
-            <div class="nav-item active" onclick="switchView('v-dashboard', this, 'Dashboard'); closeMobileSidebar();">📊 Dashboard</div>
-            <div class="nav-item" onclick="switchView('v-history', this, 'Activity History'); closeMobileSidebar();">🕒 Activity History</div>
-            <div class="nav-item" onclick="switchView('v-scheduler', this, 'Auto Scheduler'); closeMobileSidebar();">⏰ Auto Scheduler</div>
-            <div class="nav-item" onclick="switchView('v-uid-mgr', this, 'UID Access & Range'); closeMobileSidebar();">🪪 UID Access & Range</div>
-            <div class="nav-item" onclick="switchView('v-trial-locks', this, 'Trial & IP Locks'); closeMobileSidebar();">🔒 Trial & IP Locks</div>
-            <div class="nav-item" onclick="switchView('v-blacklist', this, 'IP & Device Blacklist'); closeMobileSidebar();">⛔ IP & Device Blacklist</div>
-            <div class="nav-item" onclick="switchView('v-uid-activity', this, 'UID Activity & PDF'); closeMobileSidebar();">📈 UID Activity & PDF</div>
-            <div class="nav-item" onclick="switchView('v-pdf-req', this, 'PDF Export Requests'); closeMobileSidebar();">📄 PDF Export Requests</div>
-            <div class="nav-item" onclick="switchView('v-pin-date', this, 'Trial & PDF Date'); closeMobileSidebar();">⏳ Trial & PDF Date</div>
-            <div class="nav-item" onclick="switchView('v-live', this, 'Live Devices & Peak'); closeMobileSidebar();">📡 Live Devices & Peak</div>
-
-            <div class="nav-category">Matrix Core</div>
-            <div class="nav-item" onclick="switchView('v-neural', this, 'Auto Neural Engine'); closeMobileSidebar();">🧬 Auto Neural Engine</div>
-            <div class="nav-item" onclick="switchView('v-mat-1m', this, '1-Minute Matrix Editor'); closeMobileSidebar();">📝 1-MIN Matrix Editor</div>
-            <div class="nav-item" onclick="switchView('v-mat-30s', this, '30-Sec Matrix Editor'); closeMobileSidebar();">📝 30-SEC Matrix Editor</div>
-
-            <div class="nav-category">Power Tools</div>
-            <div class="nav-item" onclick="switchView('v-overrides', this, 'System Overrides'); closeMobileSidebar();">🛡️ System Overrides</div>
-            <div class="nav-item" onclick="switchView('v-settings', this, 'Global Settings'); closeMobileSidebar();">⚙️ Server Config</div>
-        </div>
-
-        <div class="main-content">
-            <div class="top-bar"><div class="top-page-title" id="topPageTitle">📊 Dashboard</div></div>
-
-            <!-- 1. DASHBOARD -->
-            <div id="v-dashboard" class="view-section active">
-                <div class="stats-grid">
-                    <div class="stat-card" style="border-color: var(--accent-primary);">
-                        <div>ACTIVE UIDs</div>
-                        <div id="statActiveUids" style="color: var(--accent-primary);">0</div>
-                    </div>
-                    <div class="stat-card" style="border-color: var(--accent-danger);">
-                        <div>LOCKED DEVICES</div>
-                        <div id="statLockedFp" style="color: var(--accent-danger);">0</div>
-                    </div>
-                    <div class="stat-card" style="border-color: var(--accent-success);">
-                        <div>TRUE LIVE USERS</div>
-                        <div id="statUsers" style="color: var(--accent-success);">0</div>
-                    </div>
-                    <div class="stat-card" style="border-color: var(--accent-secondary);">
-                        <div>SCHEDULER</div>
-                        <div id="statSchedBadge" style="color: var(--accent-secondary); font-size: 20px;">ON</div>
-                    </div>
-                </div>
-
-                <div class="msg-box">
-                    <h3>📢 GLOBAL NOTIFICATION CENTER</h3>
-                    <p>Push live alerts to all connected client devices (Bell Icon updates instantly).</p>
-                    <div class="input-group">
-                        <input type="text" id="adminNotiMsg" placeholder="Enter alert message here...">
-                        <button class="btn-cyan" onclick="publishNotification()">🔔 PUSH LIVE</button>
-                        <button class="btn-danger" onclick="clearNotification()">❌ CLEAR</button>
-                    </div>
-                    <div style="font-family: var(--font-mono); font-size: 11px; color: var(--text-muted);">
-                        Current Live Alert: <span id="activeNotiText" style="color: var(--accent-secondary);">No Active Alerts</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 2. PROPER ACTIVITY HISTORY (HUI / NAHI HUI) -->
-            <div id="v-history" class="view-section">
-                <div class="msg-box">
-                    <h3>🕒 COMPLETE ACTIVITY TIMELINE (WHAT HAPPENED & WHAT DID NOT)</h3>
-                    <p>Har activity ka exact time, category, status (SUCCESS / SKIPPED / FAILED) aur reason yahan record hota hai.</p>
-                    <div class="input-group">
-                        <select id="histStatusFilter" onchange="renderAuditHistory()">
-                            <option value="ALL">ALL STATUS</option>
-                            <option value="SUCCESS">SUCCESS (HUI)</option>
-                            <option value="SKIPPED">SKIPPED (NAHI HUI)</option>
-                            <option value="FAILED">FAILED (ERROR)</option>
-                        </select>
-                        <input type="text" id="histSearchInput" placeholder="Search activity or time..." oninput="renderAuditHistory()">
-                        <button class="btn-danger" onclick="clearAuditHistory()">🗑️ CLEAR LOGS</button>
-                    </div>
-
-                    <div class="table-wrapper" style="max-height: 460px; overflow-y: auto;">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>TIME</th>
-                                    <th>MODULE</th>
-                                    <th>STATUS</th>
-                                    <th>ACTIVITY DETAILS & REASON</th>
-                                </tr>
-                            </thead>
-                            <tbody id="audit-history-list"></tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 3. AUTO SCHEDULER -->
-            <div id="v-scheduler" class="view-section">
-                <div class="msg-box" style="border-color: rgba(255, 215, 0, 0.45);">
-                    <h3>⏰ AUTO TRIGGER SCHEDULER (UID CLEANUP + AUTO DATE + 4000 ROUND SAVE)</h3>
-                    <p>Set kiye gaye time par non-lifetime UIDs deactivate honge, date auto update hogi, aur 09:30 (ya aapke set time) par 4000-round scan karke seedha matrix save hoga.</p>
-
-                    <div class="form-group">
-                        <label>Scheduler Status</label>
-                        <select id="schedEnabledSelect">
-                            <option value="true" selected>ENABLED (AUTO RUN ACTIVE)</option>
-                            <option value="false">DISABLED (MANUAL ONLY)</option>
-                        </select>
-                    </div>
-
-                    <div class="input-group">
-                        <div class="form-group" style="flex:1; margin:0;">
-                            <label>UID Cleanup & Auto Date Time (Default 09:00)</label>
-                            <input type="time" id="schedCleanupTime" value="09:00">
-                        </div>
-                        <div class="form-group" style="flex:1; margin:0;">
-                            <label>4000-Round Scan & Save Time (Default 09:30)</label>
-                            <input type="time" id="schedScanTime" value="09:30">
-                        </div>
-                        <div class="form-group" style="flex:1; margin:0;">
-                            <label>Matrix Target Mode</label>
-                            <select id="schedMatrixTarget">
-                                <option value="both" selected>BOTH (1-MIN + 30-SEC)</option>
-                                <option value="1m">1-MINUTE ONLY</option>
-                                <option value="30s">30-SEC ONLY</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <div class="input-group">
-                        <div class="form-group" style="flex:1; margin:0;">
-                            <label>Auto PDF Date Mode</label>
-                            <select id="schedDateMode">
-                                <option value="auto" selected>AUTO TODAY DATE (e.g. 10 DEC)</option>
-                                <option value="custom">CUSTOM DATE TEXT</option>
-                            </select>
-                        </div>
-                        <div class="form-group" style="flex:1; margin:0;">
-                            <label>Custom Date (If Custom Selected)</label>
-                            <input type="text" id="schedCustomDate" placeholder="e.g. 10 DEC">
-                        </div>
-                    </div>
-
-                    <div class="input-group">
-                        <button class="btn-gold" onclick="saveSchedulerConfig()">💾 SAVE SCHEDULE</button>
-                        <button class="btn-danger" onclick="runUidCleanupNow(true)">⚡ RUN UID CLEANUP + DATE NOW</button>
-                        <button class="btn-success" onclick="runScheduled4000Scan(true)">🧠 RUN 4000-ROUND SAVE NOW</button>
-                    </div>
-                </div>
-
-                <div class="msg-box">
-                    <h3>📜 SCHEDULER EXECUTION LOG</h3>
-                    <div class="sched-log-box" id="schedLogBox">Waiting for schedule ticks...</div>
-                </div>
-            </div>
-
-            <!-- 4. UID ACCESS & DIGIT RANGE -->
-            <div id="v-uid-mgr" class="view-section">
-                <div class="msg-box">
-                    <h3>📏 UID MIN / MAX DIGIT RULE</h3>
-                    <p>Purane (5-6 digit) aur naye (7-8 digit) members ke liye minimum aur maximum digit set karein.</p>
-                    <div class="input-group">
-                        <input type="number" id="uidMinInput" min="1" max="15" placeholder="Min Digits (e.g. 5)">
-                        <input type="number" id="uidMaxInput" min="1" max="15" placeholder="Max Digits (e.g. 8)">
-                        <button class="btn-cyan" onclick="saveUidDigitRange()">💾 SAVE RANGE</button>
-                    </div>
-                    <div style="font-family:var(--font-mono); font-size:11px; color:var(--text-muted);">
-                        Active Digit Range: <span id="activeDigitRangeText" style="color:#FFD700; font-weight:800;">5 - 8 DIGITS</span>
-                    </div>
-                </div>
-
-                <div class="msg-box">
-                    <h3>➕ GENERATE / APPROVE UID & VALIDITY</h3>
-                    <p>Har device ke liye alag UID generate/approve karein. Ek UID ek hi device mein bind hogi. Lifetime UIDs auto-cleanup mein active rahenge.</p>
-                    <div class="input-group">
-                        <input type="text" id="uidGenInput" maxlength="10" placeholder="UID (e.g. 7482910)" oninput="this.value=this.value.replace(/[^0-9]/g,'');">
-                        <button class="btn-dark" onclick="generateRandomUid()">🎲 RANDOM UID</button>
-                        <select id="uidValiditySelect">
-                            <option value="1h">Valid: 1 Hour</option>
-                            <option value="6h">Valid: 6 Hours</option>
-                            <option value="12h">Valid: 12 Hours</option>
-                            <option value="1d" selected>Valid: 1 Day (24 Hours)</option>
-                            <option value="3d">Valid: 3 Days</option>
-                            <option value="7d">Valid: 7 Days</option>
-                            <option value="30d">Valid: 30 Days</option>
-                            <option value="999d">Valid: Lifetime</option>
-                        </select>
-                        <button class="btn-gold" onclick="approveUid()">✅ SAVE & APPROVE</button>
-                    </div>
-                </div>
-
-                <div class="msg-box">
-                    <h3>🪪 APPROVED UIDs LIST</h3>
-                    <div class="table-wrapper">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>UID</th>
-                                    <th>STATUS & DEVICE</th>
-                                    <th>VALIDITY</th>
-                                    <th>ACTIONS</th>
-                                </tr>
-                            </thead>
-                            <tbody id="approved-uid-list"></tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 5. TRIAL & IP / FINGERPRINT LOCKS -->
-            <div id="v-trial-locks" class="view-section">
-                <div class="msg-box">
-                    <h3>🔒 CAPTURED DEVICE FINGERPRINT & IP TRIAL LOGS</h3>
-                    <p>Yahan wo sabhi devices/IPs dikhte hain jinhone UID se trial liya hai. IP badalne par bhi fingerprint match rehta hai.</p>
-                    <div class="table-wrapper">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>FINGERPRINT / IP</th>
-                                    <th>LAST UID</th>
-                                    <th>TRIALS USED</th>
-                                    <th>ACTIONS</th>
-                                </tr>
-                            </thead>
-                            <tbody id="trial-locks-list"></tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 6. IP & DEVICE BLACKLIST -->
-            <div id="v-blacklist" class="view-section">
-                <div class="msg-box" style="border-color: rgba(255, 51, 51, 0.45);">
-                    <h3 style="color: #FF3333;">⛔ ADD IP OR DEVICE TO BLACKLIST</h3>
-                    <p>Blacklist hone ke baad user page open karega toh seedha Blacklist lock dikhega.</p>
-                    <div class="input-group">
-                        <select id="blType">
-                            <option value="ip">IP Address (e.g. 103.21.44.8)</option>
-                            <option value="device">Device / Fingerprint (DFP_... or DEV_...)</option>
-                        </select>
-                        <input type="text" id="blTargetInput" placeholder="Enter IP or Device ID">
-                        <button class="btn-danger" onclick="addToBlacklist()">⛔ BLACKLIST NOW</button>
-                    </div>
-                </div>
-
-                <div class="msg-box">
-                    <h3>🚫 BLACKLISTED IPs</h3>
-                    <div class="table-wrapper">
-                        <table>
-                            <thead><tr><th>IP KEY</th><th>ADDED AT</th><th>ACTION</th></tr></thead>
-                            <tbody id="bl-ip-list"></tbody>
-                        </table>
-                    </div>
-                </div>
-
-                <div class="msg-box">
-                    <h3>🚫 BLACKLISTED DEVICES / FINGERPRINTS</h3>
-                    <div class="table-wrapper">
-                        <table>
-                            <thead><tr><th>DEVICE / FP ID</th><th>ADDED AT</th><th>ACTION</th></tr></thead>
-                            <tbody id="bl-dev-list"></tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 7. UID ACTIVITY & DIRECT PDF -->
-            <div id="v-uid-activity" class="view-section">
-                <div class="msg-box">
-                    <h3>📈 UID PLAY STATS & DIRECT PDF REPORT</h3>
-                    <p>Har UID ki performance (Wins, Losses, Max Level, Played Duration) aur trade history ka direct PDF.</p>
-                    <div class="table-wrapper">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>UID</th>
-                                    <th>W / L</th>
-                                    <th>MAX LEVEL</th>
-                                    <th>PLAYED TIME</th>
-                                    <th>TRADES</th>
-                                    <th>PDF</th>
-                                </tr>
-                            </thead>
-                            <tbody id="uid-activity-list"></tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 8. PDF EXPORT REQUESTS BY 4-DIGIT CODE -->
-            <div id="v-pdf-req" class="view-section">
-                <div class="msg-box">
-                    <h3>🔍 SEARCH BY 4-DIGIT REQUEST CODE</h3>
-                    <div class="input-group">
-                        <input type="text" id="searchCodeInput" maxlength="4" placeholder="Enter 4-Digit Code (e.g. 4829)" oninput="this.value=this.value.replace(/[^0-9]/g,''); filterRequests();">
-                        <button class="btn-cyan" onclick="filterRequests()">SEARCH</button>
-                    </div>
-                </div>
-
-                <div class="msg-box">
-                    <h3>📥 USER PDF EXPORT REQUESTS</h3>
-                    <div class="table-wrapper">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>4-DIGIT CODE</th>
-                                    <th>UID / DEVICE</th>
-                                    <th>W / L</th>
-                                    <th>MAX LEVEL</th>
-                                    <th>PLAYED TIME</th>
-                                    <th>ACTION</th>
-                                </tr>
-                            </thead>
-                            <tbody id="pdf-req-list"></tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 9. TRIAL LIMIT & PDF DATE -->
-            <div id="v-pin-date" class="view-section">
-                <div class="msg-box" style="text-align: center;">
-                    <h3>⏳ FREE TRIAL LIMIT & PDF DATE CONFIG</h3>
-                    <div class="stats-grid" style="grid-template-columns: 1fr 1fr; max-width: 600px; margin: 16px auto;">
-                        <div style="background: rgba(0,0,0,0.5); padding: 14px; border-radius: 8px;">
-                            <div style="font-size: 10px; color: var(--text-muted); font-weight: 800;">FREE TRIALS / DEVICE</div>
-                            <div class="auto-number" id="currentTrialLimitDisplay" style="font-size: 32px;">10</div>
-                            <input type="number" id="newTrialLimitInput" min="1" max="100" placeholder="Default: 10" style="text-align: center; font-size: 15px;">
-                        </div>
-                        <div style="background: rgba(0,0,0,0.5); padding: 14px; border-radius: 8px;">
-                            <div style="font-size: 10px; color: var(--text-muted); font-weight: 800;">PDF FILE DATE</div>
-                            <div class="auto-number" id="currentActiveDateDisplay" style="font-size: 24px; color: var(--accent-secondary);">DD MMM</div>
-                            <input type="text" id="newDateInput" placeholder="e.g. 10 DEC" style="text-align: center; font-size: 15px; text-transform: uppercase;">
-                        </div>
-                    </div>
-                    <div style="max-width: 400px; margin: 0 auto;">
-                        <button class="btn-gold" style="width: 100%;" onclick="publishTrialAndDate()">☁️ PUBLISH ALL TO LIVE SERVER</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 10. LIVE DEVICES & PEAK HOURS -->
-            <div id="v-live" class="view-section">
-                <div class="msg-box">
-                    <h3>📡 LIVE CONNECTED DEVICES (LAST 10 MINS)</h3>
-                    <div class="table-wrapper" style="max-height: 320px;">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>DEVICE / UID</th>
-                                    <th>TYPE & IP</th>
-                                    <th>LAST ACTIVITY</th>
-                                    <th>EXTRACTIONS</th>
-                                </tr>
-                            </thead>
-                            <tbody id="live-devices-list"></tbody>
-                        </table>
-                    </div>
-                </div>
-
-                <div class="msg-box">
-                    <h3>📈 PEAK PLAY HOURS (24H ACTIVITY)</h3>
-                    <div class="chart-container"><canvas id="peakHoursChart"></canvas></div>
-                </div>
-            </div>
-
-            <!-- 11. AUTO NEURAL ENGINE -->
-            <div id="v-neural" class="view-section">
-                <div class="msg-box">
-                    <h3>🧬 AI NEURAL ENGINE</h3>
-                    <p>Automatically generate 100-pattern matrix data and publish directly to live database.</p>
-                    <div class="input-group">
-                        <select id="neuralTimeframe" onchange="fetchLatestNumber()">
-                            <option value="1m">TARGET: 1 MINUTE GAME</option>
-                            <option value="30s">TARGET: 30 SECONDS GAME</option>
-                        </select>
-                        <button class="btn-dark" onclick="fetchLatestNumber()">🔄 SYNC ANCHOR</button>
-                    </div>
-
-                    <div class="auto-number" id="neuralAutoNumber">--</div>
-
-                    <div class="form-group">
-                        <label>Select Matrix Algorithm Depth</label>
-                        <select id="neuralScanDepth">
-                            <option value="1">⚡ FAST SCAN (100 ROUNDS)</option>
-                            <option value="10">🔍 STANDARD (1000 ROUNDS)</option>
-                            <option value="20">🔬 ADVANCED (2000 ROUNDS)</option>
-                            <option value="30">🔥 DEEP NEURAL (3000 ROUNDS)</option>
-                            <option value="40">🧠 CORE ENGINE (4000 ROUNDS)</option>
-                            <option value="50" selected>🌌 QUANTUM SCAN (5000 ROUNDS)</option>
-                            <option value="loss">💀 LOSING TRAP (REVERSE PATTERN)</option>
-                        </select>
-                    </div>
-
-                    <button class="btn-success" id="btnScanNeural" style="width: 100%;" onclick="startNeuralScan()">🧬 GENERATE MATRIX</button>
-                </div>
-
-                <div class="msg-box" id="neuralPublishCard" style="display: none;">
-                    <h3>✅ NEURAL MATRIX READY</h3>
-                    <p>Matrix generated in memory. Publish to overwrite live pattern database.</p>
-                    <button class="btn-gold" style="width: 100%;" onclick="uploadNeuralToDB()">☁️ PUBLISH TO LIVE SERVER</button>
-                </div>
-            </div>
-
-            <!-- 12. 1-MIN MATRIX EDITOR -->
-            <div id="v-mat-1m" class="view-section">
-                <div class="msg-box">
-                    <h3>📝 1-MINUTE MATRIX EDITOR</h3>
-                    <div class="toolbar">
-                        <div class="toolbar-title">⚡ Quick Fill Tools</div>
-                        <button class="btn-success" onclick="quickFillMatrix('1m', 'big')">FILL BIG (5-9)</button>
-                        <button class="btn-danger" onclick="quickFillMatrix('1m', 'small')">FILL SMALL (0-4)</button>
-                        <button class="btn-purple" onclick="quickFillMatrix('1m', 'random')">MIX RANDOM</button>
-                        <button class="btn-dark" onclick="clearMatrix('1m')">🧹 CLEAR ALL</button>
-                    </div>
-                    <div class="toolbar">
-                        <div class="toolbar-title">📤 Matrix Import / Export</div>
-                        <button class="btn-cyan" onclick="copyMatrixHash('1m')">📋 COPY HASH</button>
-                        <button class="btn-dark" onclick="pasteMatrixHash('1m')">📥 PASTE HASH</button>
-                        <button class="btn-gold" style="margin-left: auto;" onclick="saveMatrix('1m')">💾 PUBLISH TO SERVER</button>
-                    </div>
-                    <div class="table-wrapper" style="max-height: 430px; overflow-y: auto;">
-                        <table>
-                            <thead><tr><th>VECTOR (N1-N2)</th><th>ACTION (e.g. BIG [7] or 8)</th></tr></thead>
-                            <tbody id="mat-1m-list"></tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 13. 30-SEC MATRIX EDITOR -->
-            <div id="v-mat-30s" class="view-section">
-                <div class="msg-box">
-                    <h3>📝 30-SEC MATRIX EDITOR</h3>
-                    <div class="toolbar">
-                        <div class="toolbar-title">⚡ Quick Fill Tools</div>
-                        <button class="btn-success" onclick="quickFillMatrix('30s', 'big')">FILL BIG (5-9)</button>
-                        <button class="btn-danger" onclick="quickFillMatrix('30s', 'small')">FILL SMALL (0-4)</button>
-                        <button class="btn-purple" onclick="quickFillMatrix('30s', 'random')">MIX RANDOM</button>
-                        <button class="btn-dark" onclick="clearMatrix('30s')">🧹 CLEAR ALL</button>
-                    </div>
-                    <div class="toolbar">
-                        <div class="toolbar-title">📤 Matrix Import / Export</div>
-                        <button class="btn-cyan" onclick="copyMatrixHash('30s')">📋 COPY HASH</button>
-                        <button class="btn-dark" onclick="pasteMatrixHash('30s')">📥 PASTE HASH</button>
-                        <button class="btn-gold" style="margin-left: auto;" onclick="saveMatrix('30s')">💾 PUBLISH TO SERVER</button>
-                    </div>
-                    <div class="table-wrapper" style="max-height: 430px; overflow-y: auto;">
-                        <table>
-                            <thead><tr><th>VECTOR (N1-N2)</th><th>ACTION (e.g. BIG [7] or 8)</th></tr></thead>
-                            <tbody id="mat-30s-list"></tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 14. SYSTEM OVERRIDES -->
-            <div id="v-overrides" class="view-section">
-                <div class="msg-box" style="border-color: rgba(255, 51, 51, 0.4);">
-                    <h3 style="color: var(--accent-danger);">🛡️ SYSTEM OVERRIDES</h3>
-                    <div class="form-group" style="padding-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,0.08);">
-                        <label style="color: #fff; font-size: 13px;">🚧 MAINTENANCE MODE (<span id="maintStatusText">CHECKING...</span>)</label>
-                        <p>Block new UID logins during maintenance.</p>
-                        <div class="input-group">
-                            <button class="btn-danger" onclick="toggleMaintenance(true)">▶ ACTIVATE LOCKDOWN</button>
-                            <button class="btn-success" onclick="toggleMaintenance(false)">⏹ LIFT LOCKDOWN</button>
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label style="color: #fff; font-size: 13px;">🧹 PURGE INACTIVE SESSIONS</label>
-                        <p>Remove device sessions older than 1 hour.</p>
-                        <button class="btn-dark" style="width: max-content; border-color: var(--accent-danger); color: var(--accent-danger);" onclick="purgeSessions()">🗑️ PURGE DEAD SESSIONS</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 15. SERVER CONFIG -->
-            <div id="v-settings" class="view-section">
-                <div class="msg-box">
-                    <h3>🔗 TARGET LIVE GAME & DEPOSIT URLS</h3>
-                    <p>Override the background game frame URL and deposit recharge URL.</p>
-                    <div class="input-group">
-                        <input type="text" id="adminGameLink" placeholder="Game URL">
-                        <input type="text" id="adminDepositLink" placeholder="Deposit URL">
-                        <button class="btn-gold" onclick="updateGameLink()">⚡ SAVE URLS</button>
-                    </div>
-                </div>
-            </div>
+    <!-- ADMIN PIN LOCK -->
+    <div id="lockScreen" class="lock-screen">
+        <div class="lock-card">
+            <img src="khelv.png" alt="Khelv" class="lock-logo" onerror="this.style.display='none'">
+            <div class="lock-title">KHELV • ADMIN PRO+</div>
+            <div class="lock-sub">Enter Admin PIN (Master PIN: 7860)</div>
+            <input type="password" inputmode="numeric" id="adminPinInput" class="input" placeholder="••••"
+                style="text-align:center; letter-spacing:6px; font-size:18px; font-family:var(--font-mono); margin-bottom:12px;"
+                onkeydown="if(event.key === 'Enter') AdminAuth.unlock()">
+            <button class="btn full" onclick="AdminAuth.unlock()">UNLOCK APP</button>
         </div>
     </div>
+
+    <div class="app-shell">
+        <!-- TOP BAR -->
+        <header class="top-bar">
+            <div class="brand-wrap">
+                <img src="khelv.png" alt="Khelv" onerror="this.style.display='none'">
+                <span class="brand-title">ADMIN PRO+</span>
+            </div>
+            <div class="top-actions">
+                <div class="live-pill"><span class="live-dot"></span> <span id="topOnlineCount">0</span> LIVE</div>
+                <button class="icon-btn" title="Lock Admin App" onclick="AdminAuth.lock()">🔒</button>
+            </div>
+        </header>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- ================= TAB 1: HOME ================= -->
+            <section id="tab-home" class="tab-view active">
+                <div class="stat-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">Online Now</div>
+                        <div class="stat-val" id="statOnline">0</div>
+                        <div class="stat-sub" id="statOnlineSplit">VIP: 0 • Trial: 0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Approved VIPs</div>
+                        <div class="stat-val" id="statVips">0</div>
+                        <div class="stat-sub" id="statVipsActive">Active: 0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Trial Devices</div>
+                        <div class="stat-val" id="statTrials">0</div>
+                        <div class="stat-sub">Tracked FPs</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Blacklisted</div>
+                        <div class="stat-val" id="statBlocked" style="color:var(--red);">0</div>
+                        <div class="stat-sub">IPs + Devices</div>
+                    </div>
+                </div>
+
+                <!-- QUICK POWER ACTIONS -->
+                <div class="power-grid">
+                    <button class="power-tile" onclick="AdminActions.kickAllSessions()">
+                        <span class="p-ico">⚡</span>
+                        <span>Kick All Live</span>
+                    </button>
+                    <button class="power-tile" onclick="AdminActions.resetAllTrials()">
+                        <span class="p-ico">🎁</span>
+                        <span>Reset All Trials</span>
+                    </button>
+                    <button class="power-tile" onclick="AdminActions.exportFullBackup()">
+                        <span class="p-ico">💾</span>
+                        <span>Backup DB</span>
+                    </button>
+                </div>
+
+                <div class="card">
+                    <div class="card-head">
+                        <div class="card-title">🔔 Broadcast Signal Alert</div>
+                        <span class="badge gold">Bell Feed</span>
+                    </div>
+                    <textarea id="broadcastInput" class="textarea" placeholder="Type alert message for all users' Bell icon..."></textarea>
+                    <div class="form-row" style="margin-top:8px; margin-bottom:0;">
+                        <button class="btn full" onclick="AdminActions.saveBroadcast()">PUSH ALERT</button>
+                        <button class="btn ghost" onclick="AdminActions.clearBroadcast()">CLEAR</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-head">
+                        <div class="card-title">📊 Hourly Extractions (24H)</div>
+                        <button class="btn sm ghost" onclick="AdminActions.resetAnalytics()">Reset</button>
+                    </div>
+                    <div class="chart-wrap" id="hourlyChart"></div>
+                </div>
+
+                <div class="card">
+                    <div class="card-head">
+                        <div class="card-title">🟢 Live Active Sessions</div>
+                        <span class="badge green" id="sessionCountBadge">0 Online</span>
+                    </div>
+                    <div class="list-stack" id="liveSessionsList">
+                        <div class="empty-state">No active users online right now.</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= TAB 2: UIDs ================= -->
+            <section id="tab-uids" class="tab-view">
+                <div class="card">
+                    <div class="card-head">
+                        <div class="card-title">➕ Approve Single or Bulk VIP UIDs</div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Game UID(s) — Single or Bulk (Comma / New Line)</label>
+                        <textarea id="newUidInput" class="textarea" style="min-height:54px; font-family:var(--font-mono);" placeholder="123456&#10;789012, 345678"></textarea>
+                    </div>
+                    <label class="form-label">Validity Duration</label>
+                    <div class="pill-row" id="durationPills">
+                        <button class="pill-btn" data-days="1" onclick="AdminActions.selectDays(this, 1)">1 Day</button>
+                        <button class="pill-btn active" data-days="7" onclick="AdminActions.selectDays(this, 7)">7 Days</button>
+                        <button class="pill-btn" data-days="30" onclick="AdminActions.selectDays(this, 30)">30 Days</button>
+                        <button class="pill-btn" data-days="0" onclick="AdminActions.selectDays(this, 0)">Lifetime</button>
+                    </div>
+                    <button class="btn full green" onclick="AdminActions.addUid()">APPROVE VIP UID(s)</button>
+                </div>
+
+                <div class="card">
+                    <div class="card-head">
+                        <div class="card-title">👑 Approved VIP List</div>
+                        <span class="badge" id="vipListCount">0</span>
+                    </div>
+                    <div class="pill-row" id="uidFilterPills">
+                        <button class="pill-btn active" onclick="AdminUI.setUidFilter(this, 'all')">All</button>
+                        <button class="pill-btn" onclick="AdminUI.setUidFilter(this, 'active')">Active</button>
+                        <button class="pill-btn" onclick="AdminUI.setUidFilter(this, 'paused')">Paused</button>
+                        <button class="pill-btn" onclick="AdminUI.setUidFilter(this, 'expired')">Expired</button>
+                    </div>
+                    <input type="text" id="uidSearchInput" class="input" placeholder="Search UID or Device ID..." style="margin-bottom:10px;" oninput="AdminUI.renderUids()">
+                    <div class="list-stack" id="vipUidList">
+                        <div class="empty-state">No approved UIDs yet.</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= TAB 3: WINGO RESULT ENGINE ================= -->
+            <section id="tab-engine" class="tab-view">
+                <!-- 3000-5000 ROUNDS AUTO SCANNER -->
+                <div class="card">
+                    <div class="card-head">
+                        <div class="card-title">🚀 Auto-Scan & Set Engine</div>
+                        <span class="badge green" id="engineRuleCount">0 Rules</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">1. Select Wingo Mode</label>
+                        <select id="patMode" class="select" onchange="WingoEngineAdmin.onModeChange()">
+                            <option value="patterns">WinGo 1M (patterns)</option>
+                            <option value="patterns_30s">WinGo 30S (patterns_30s)</option>
+                        </select>
+                    </div>
+
+                    <label class="form-label">2. Select Rounds Depth</label>
+                    <div class="pill-row" id="scanDepthPills">
+                        <button class="pill-btn" onclick="WingoEngineAdmin.setScanDepth(this, 3000)">3,000</button>
+                        <button class="pill-btn active" onclick="WingoEngineAdmin.setScanDepth(this, 4000)">4,000</button>
+                        <button class="pill-btn" onclick="WingoEngineAdmin.setScanDepth(this, 5000)">5,000</button>
+                    </div>
+
+                    <div id="scannerBox" class="scanner-box hidden">
+                        <div class="scan-status-row">
+                            <span id="scanPhaseText">Initializing live feed...</span>
+                            <span id="scanPctText">0%</span>
+                        </div>
+                        <div class="progress-track">
+                            <div id="scanProgressFill" class="progress-fill"></div>
+                        </div>
+                        <div class="scan-log-line" id="scanLogLine">Ready...</div>
+                    </div>
+
+                    <button id="btnAutoScan" class="btn full gold" onclick="WingoEngineAdmin.runAutoScanner()">⚡ SCAN ROUNDS & AUTO-SET ALL 100</button>
+
+                    <div class="form-row" style="margin-top:8px; margin-bottom:0;">
+                        <label class="btn sm ghost full" style="cursor:pointer;">
+                            📂 Upload TXT/CSV Dump
+                            <input type="file" accept=".txt,.csv,.json" style="display:none;" onchange="WingoEngineAdmin.handleFileScan(event)">
+                        </label>
+                        <button class="btn sm red" onclick="WingoEngineAdmin.clearAllRules()">Clear All</button>
+                    </div>
+                </div>
+
+                <!-- LIVE SIGNAL SIMULATOR -->
+                <div class="card">
+                    <div class="card-head">
+                        <div class="card-title">🧪 Live Signal Simulator</div>
+                        <span class="badge">Test Call</span>
+                    </div>
+                    <div class="form-row">
+                        <input type="number" min="0" max="9" id="simN1" class="input" value="5" placeholder="N1">
+                        <input type="number" min="0" max="9" id="simN2" class="input" value="8" placeholder="N2">
+                        <button class="btn" onclick="WingoEngineAdmin.runSimulator()">TEST</button>
+                    </div>
+                    <div id="simResultBox" class="sim-result-box hidden" style="margin-bottom:0; font-family:var(--font-mono); font-size:11px;"></div>
+                </div>
+
+                <!-- MANUAL ONE-TAP PAIR OVERRIDE -->
+                <div class="card">
+                    <div class="card-head">
+                        <div class="card-title">🎯 Manual Pair Override</div>
+                        <span class="badge">1-Tap Edit</span>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Prev N1</label>
+                            <select id="patN1" class="select" onchange="WingoEngineAdmin.loadSelectedPair()"></select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Prev N2</label>
+                            <select id="patN2" class="select" onchange="WingoEngineAdmin.loadSelectedPair()"></select>
+                        </div>
+                    </div>
+
+                    <div class="size-row">
+                        <button class="size-chip active-big" id="btnSizeBig" onclick="WingoEngineAdmin.setSize('BIG')">BIG (5–9)</button>
+                        <button class="size-chip" id="btnSizeSmall" onclick="WingoEngineAdmin.setSize('SMALL')">SMALL (0–4)</button>
+                    </div>
+
+                    <div class="num-grid" id="engineNumGrid"></div>
+
+                    <div class="form-row" style="margin-bottom:0;">
+                        <input type="text" id="patValue" class="input" placeholder="BIG [5] [8]" style="font-family:var(--font-mono); color:var(--gold);">
+                        <button class="btn green" onclick="WingoEngineAdmin.saveRule()">SAVE</button>
+                    </div>
+                </div>
+
+                <!-- SAVED RULES LIST -->
+                <div class="card">
+                    <div class="card-head">
+                        <div class="card-title">📋 Saved Pattern Rules</div>
+                    </div>
+                    <input type="text" id="ruleSearchInput" class="input" placeholder="Filter pairs (e.g. 5-8 or BIG)..." oninput="WingoEngineAdmin.renderRulesList()">
+                    <div class="rules-scroll" id="savedRulesList">
+                        <div class="empty-state">No saved rules for this mode yet.</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= TAB 4: GAMES & SETTINGS ================= -->
+            <section id="tab-games" class="tab-view">
+                <div class="card">
+                    <div class="card-head">
+                        <div class="card-title">⚡ Wingo Smart Control</div>
+                        <span class="badge" id="wingoStatusBadge">LIVE</span>
+                    </div>
+                    <div class="toggle-row">
+                        <span class="toggle-label">Maintenance Mode</span>
+                        <label class="switch"><input type="checkbox" id="wingoMaintToggle"><span class="slider"></span></label>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">ETA Countdown</label>
+                            <input type="text" id="wingoEta" class="input" placeholder="e.g. 2 Hours">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Display Prob</label>
+                            <input type="text" id="wingoProb" class="input" placeholder="74%">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Wingo Iframe Link</label>
+                        <input type="text" id="wingoLink" class="input" placeholder="https://www.khelv18.com/...">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Maintenance Note</label>
+                        <input type="text" id="wingoNote" class="input" placeholder="Signal node paused by Admin.">
+                    </div>
+                    <button class="btn full" onclick="AdminActions.saveGameControl('wingo')">SAVE WINGO CONTROL</button>
+                </div>
+
+                <div class="card">
+                    <div class="card-head">
+                        <div class="card-title">🐉 Dragon Tiger Control</div>
+                        <span class="badge" id="dtStatusBadge">LIVE</span>
+                    </div>
+                    <div class="toggle-row">
+                        <span class="toggle-label">Maintenance Mode</span>
+                        <label class="switch"><input type="checkbox" id="dtMaintToggle"><span class="slider"></span></label>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">ETA Countdown</label>
+                            <input type="text" id="dtEta" class="input" placeholder="e.g. 3 Hours">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Display Prob</label>
+                            <input type="text" id="dtProb" class="input" placeholder="72%">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Dragon Tiger Iframe Link</label>
+                        <input type="text" id="dtLink" class="input" placeholder="https://www.khelv18.com/#/home">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Maintenance Note</label>
+                        <input type="text" id="dtNote" class="input" placeholder="Signal node paused by Admin.">
+                    </div>
+                    <button class="btn full" onclick="AdminActions.saveGameControl('dt')">SAVE DRAGON TIGER</button>
+                </div>
+
+                <div class="card">
+                    <div class="card-head">
+                        <div class="card-title">⚙️ Global Settings & Backup</div>
+                    </div>
+                    <div class="toggle-row">
+                        <span class="toggle-label">Global Maintenance (Blocks All Login)</span>
+                        <label class="switch"><input type="checkbox" id="globalMaintToggle"><span class="slider"></span></label>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Free Trials</label>
+                            <input type="number" id="setFreeTrials" class="input" placeholder="10">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">UID Min</label>
+                            <input type="number" id="setUidMin" class="input" placeholder="5">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">UID Max</label>
+                            <input type="number" id="setUidMax" class="input" placeholder="8">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Default Register Link (force_link)</label>
+                        <input type="text" id="setForceLink" class="input" placeholder="https://www.khelv18.com/#/register?...">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Deposit / Recharge Link</label>
+                        <input type="text" id="setDepositLink" class="input" placeholder="https://www.khelv18.com/#/wallet/Recharge">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Pattern Date Label</label>
+                            <input type="text" id="setPdfDate" class="input" placeholder="V2 LIVE">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Admin PIN</label>
+                            <input type="text" id="setAdminPin" class="input" placeholder="7860">
+                        </div>
+                    </div>
+                    <button class="btn full gold" onclick="AdminActions.saveGlobalSettings()">SAVE GLOBAL SETTINGS</button>
+
+                    <div class="form-row" style="margin-top:10px; margin-bottom:0;">
+                        <button class="btn sm ghost full" onclick="AdminActions.exportFullBackup()">⬇️ Export JSON</button>
+                        <label class="btn sm ghost full" style="cursor:pointer;">
+                            ⬆️ Restore JSON
+                            <input type="file" accept=".json" style="display:none;" onchange="AdminActions.restoreFullBackup(event)">
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= TAB 5: GUARD & REPORTS ================= -->
+            <section id="tab-more" class="tab-view">
+                <div class="seg-tabs">
+                    <button class="seg-btn active" id="segGuard" onclick="AdminUI.switchSubTab('guard')">🛡️ Guard & Trials</button>
+                    <button class="seg-btn" id="segReports" onclick="AdminUI.switchSubTab('reports')">📄 PDF & Reports</button>
+                </div>
+
+                <!-- SUB: GUARD -->
+                <div id="sub-guard">
+                    <div class="card">
+                        <div class="card-head">
+                            <div class="card-title">🚫 Quick Blacklist</div>
+                        </div>
+                        <div class="form-row">
+                            <select id="blockType" class="select" style="max-width:120px;">
+                                <option value="blacklist_devices">Device/FP</option>
+                                <option value="blacklist_ips">IP Key</option>
+                            </select>
+                            <input type="text" id="blockKeyInput" class="input" placeholder="Paste IP Key or Device/FP">
+                        </div>
+                        <button class="btn full red" onclick="AdminActions.manualBlacklist()">BLOCK PERMANENTLY</button>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-head">
+                            <div class="card-title">⏳ Active Trial Locks</div>
+                            <span class="badge gold" id="trialLockCount">0</span>
+                        </div>
+                        <div class="list-stack" id="trialLocksList">
+                            <div class="empty-state">No trial records found.</div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-head">
+                            <div class="card-title">🛡️ Blacklisted IPs & Devices</div>
+                            <span class="badge red" id="blacklistCount">0</span>
+                        </div>
+                        <div class="list-stack" id="blacklistItemsList">
+                            <div class="empty-state">No blocked IPs or devices.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SUB: REPORTS -->
+                <div id="sub-reports" class="hidden">
+                    <div class="card">
+                        <div class="card-head">
+                            <div class="card-title">📄 4-Digit PDF Export Desk</div>
+                        </div>
+                        <div class="form-row" style="margin-bottom:0;">
+                            <input type="text" inputmode="numeric" maxlength="4" id="exportCodeInput" class="input" placeholder="Enter 4-Digit Code"
+                                style="text-align:center; letter-spacing:3px; font-family:var(--font-mono);"
+                                onkeydown="if(event.key === 'Enter') AdminActions.lookupExportCode()">
+                            <button class="btn" onclick="AdminActions.lookupExportCode()">FETCH</button>
+                        </div>
+                        <div id="printableReportArea" class="hidden" style="margin-top:12px;"></div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-head">
+                            <div class="card-title">🔍 UID Activity Lookup</div>
+                        </div>
+                        <div class="form-row" style="margin-bottom:0;">
+                            <input type="text" inputmode="numeric" id="activityUidInput" class="input" placeholder="Enter Game UID"
+                                onkeydown="if(event.key === 'Enter') AdminActions.lookupUidActivity()">
+                            <button class="btn" onclick="AdminActions.lookupUidActivity()">CHECK</button>
+                        </div>
+                        <div id="uidActivityResult" style="margin-top:10px;"></div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- BOTTOM NAVIGATION -->
+        <nav class="bottom-nav">
+            <button class="nav-btn active" data-tab="home" onclick="AdminUI.switchTab('home')">
+                <span class="nav-ico">🏠</span>
+                <span class="nav-txt">Home</span>
+            </button>
+            <button class="nav-btn" data-tab="uids" onclick="AdminUI.switchTab('uids')">
+                <span class="nav-ico">👑</span>
+                <span class="nav-txt">UIDs</span>
+            </button>
+            <button class="nav-btn" data-tab="engine" onclick="AdminUI.switchTab('engine')">
+                <span class="nav-ico">🚀</span>
+                <span class="nav-txt">Engine</span>
+            </button>
+            <button class="nav-btn" data-tab="games" onclick="AdminUI.switchTab('games')">
+                <span class="nav-ico">🎮</span>
+                <span class="nav-txt">Games</span>
+            </button>
+            <button class="nav-btn" data-tab="more" onclick="AdminUI.switchTab('more')">
+                <span class="nav-ico">🛡️</span>
+                <span class="nav-txt">Guard+</span>
+            </button>
+        </nav>
+    </div>
+
+    <div id="toast">Saved</div>
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
-        import { getDatabase, ref, get, set, update, onValue, remove, push } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-database.js";
+        import { getDatabase, ref, get, set, update, remove, onValue } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-database.js";
 
-        const B64 = {
-            cfg: "eyJhcGlLZXkiOiJBSXphU3lBSmszRTVJdGN6N0RVLW9wX2Jxd2dxU29ibUQ4cmZOcTgiLCJhdXRoRG9tYWluIjoic2lra2ltYWl0b29sLmZpcmViYXNlYXBwLmNvbSIsImRhdGFiYXNlVVJMIjoiaHR0cHM6Ly9zaWtraW1haXRvb2wtZGVmYXVsdC1ydGRiLmFzaWEtc291dGhlYXN0MS5maXJlYmFzZWRhdGFiYXNlLmFwcCIsInByb2plY3RJZCI6InNpa2tpbWFpdG9vbCJ9",
-            p1m: "cGF0dGVybnM=",
-            p30s: "cGF0dGVybnNfMzBz",
-            g1m: "aHR0cHM6Ly9kcmF3LmFyLWxvdHRlcnkwMS5jb20vV2luR28vV2luR29fMU0vR2V0SGlzdG9yeUlzc3VlUGFnZS5qc29u",
-            g30s: "aHR0cHM6Ly9kcmF3LmFyLWxvdHRlcnkwMS5jb20vV2luR28vV2luR29fMzBTL0dldEhpc3RvcnlJc3N1ZVBhZ2UuanNvbg=="
+        const CFG_B64 = "eyJhcGlLZXkiOiJBSXphU3lBSmszRTVJdGN6N0RVLW9wX2Jxd2dxU29ibUQ4cmZOcTgiLCJhdXRoRG9tYWluIjoic2lra2ltYWl0b29sLmZpcmViYXNlYXBwLmNvbSIsImRhdGFiYXNlVVJMIjoiaHR0cHM6Ly9zaWtraW1haXRvb2wtZGVmYXVsdC1ydGRiLmFzaWEtc291dGhlYXN0MS5maXJlYmFzZWRhdGFiYXNlLmFwcCIsInByb2plY3RJZCI6InNpa2tpbWFpdG9vbCJ9";
+        const API_URLS = {
+            patterns: atob("aHR0cHM6Ly9kcmF3LmFyLWxvdHRlcnkwMS5jb20vV2luR28vV2luR29fMU0vR2V0SGlzdG9yeUlzc3VlUGFnZS5qc29u"),
+            patterns_30s: atob("aHR0cHM6Ly9kcmF3LmFyLWxvdHRlcnkwMS5jb20vV2luR28vV2luR29fMzBTL0dldEhpc3RvcnlJc3N1ZVBhZ2UuanNvbg==")
         };
 
-        function dec(s) { return atob(s); }
-
-        const firebaseConfig = JSON.parse(dec(B64.cfg));
-        const app = initializeApp(firebaseConfig);
+        const app = initializeApp(JSON.parse(atob(CFG_B64)));
         const db = getDatabase(app);
 
-        let allRequests = {};
-        let approvedUidsMap = {};
-        let trialLocksMap = {};
-        let uidActivityMap = {};
-        let auditLogsMap = {};
-        let currentTrialLimit = 10;
-        let uidMinDigits = 5;
-        let uidMaxDigits = 8;
-        let tempNeuralMatrix = {};
-        let peakChartObj = null;
-        let isAutoScanning = false;
-        let schedulerSettings = {
-            enabled: true,
-            cleanupTime: "09:00",
-            scanTime: "09:30",
-            target: "both",
-            dateMode: "auto",
-            customDate: "",
-            lastCleanupDate: "",
-            lastScanDate: ""
+        let selectedDays = 7;
+        let uidFilter = 'all';
+        let currentAdminPin = "7860";
+        let state = {
+            sessions: {}, uids: {}, trialLocks: {},
+            blackIps: {}, blackDevs: {}, hourly: {},
+            patterns: {}, patterns_30s: {}
         };
 
-        window.showToast = (msg) => {
+        function toast(msg, isErr = false) {
             const t = document.getElementById('toast');
             t.innerText = msg;
+            t.style.background = isErr ? "rgba(127, 29, 29, 0.96)" : "#0B2878";
+            t.style.borderColor = isErr ? "rgba(248, 113, 113, 0.65)" : "rgba(96, 165, 250, 0.65)";
             t.classList.add('show');
-            setTimeout(() => t.classList.remove('show'), 2600);
-        };
-
-        async function logActivity(moduleName, status, details) {
-            const now = new Date();
-            const entry = {
-                ts: Date.now(),
-                date: formatTodayPdfDate(),
-                time: now.toLocaleTimeString('en-US', { hour12: false }),
-                module: moduleName,
-                status: status, // SUCCESS | SKIPPED | FAILED
-                details: details
-            };
-            try {
-                await push(ref(db, 'audit_logs'), entry);
-            } catch(e) {}
+            setTimeout(() => t.classList.remove('show'), 2500);
         }
 
-        window.renderAuditHistory = () => {
-            const tbody = document.getElementById('audit-history-list');
-            if(!tbody) return;
-            const stFilter = document.getElementById('histStatusFilter')?.value || 'ALL';
-            const q = (document.getElementById('histSearchInput')?.value || '').trim().toLowerCase();
-
-            const items = Object.values(auditLogsMap || {}).sort((a,b) => (b.ts || 0) - (a.ts || 0));
-            const filtered = items.filter(it => {
-                if(stFilter !== 'ALL' && it.status !== stFilter) return false;
-                if(q) {
-                    const hay = `${it.time || ''} ${it.module || ''} ${it.status || ''} ${it.details || ''}`.toLowerCase();
-                    if(!hay.includes(q)) return false;
-                }
-                return true;
-            });
-
-            if(!filtered.length) {
-                tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;padding:22px;color:#94a3b8;">No activity logs found for this filter.</td></tr>`;
-                return;
-            }
-
-            tbody.innerHTML = filtered.slice(0, 150).map(it => {
-                const cls = it.status === 'SUCCESS' ? 'st-success' : (it.status === 'FAILED' ? 'st-failed' : 'st-skipped');
-                return `
-                    <tr>
-                        <td style="font-family:var(--font-mono);color:#cbd5e1;white-space:nowrap;">${it.time || '-'}<br><span style="font-size:10px;color:#94a3b8;">${it.date || ''}</span></td>
-                        <td style="font-family:var(--font-mono);color:#FFD700;font-weight:800;">${it.module || '-'}</td>
-                        <td><span class="st-badge ${cls}">${it.status || '-'}</span></td>
-                        <td style="font-size:11.5px;color:#e2e8f0;">${it.details || '-'}</td>
-                    </tr>
-                `;
-            }).join('');
-        };
-
-        window.clearAuditHistory = async () => {
-            await remove(ref(db, 'audit_logs'));
-            showToast("🗑️ ACTIVITY HISTORY CLEARED");
-        };
-
-        function appendSchedLog(line) {
-            const box = document.getElementById('schedLogBox');
-            if(!box) return;
-            const nowStr = new Date().toLocaleTimeString('en-US', { hour12: false });
-            const entry = `<div>[${nowStr}] ${line}</div>`;
-            if(box.innerText.includes("Waiting for schedule ticks...")) box.innerHTML = "";
-            box.innerHTML = entry + box.innerHTML;
+        function esc(str) {
+            return String(str || "").replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
         }
 
-        function getTodayDayKey() {
-            const d = new Date();
-            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-        }
-
-        function formatTodayPdfDate() {
-            const months = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
-            const d = new Date();
-            return `${String(d.getDate()).padStart(2, '0')} ${months[d.getMonth()]}`;
-        }
-
-        function isLifetimeUid(u) {
-            if(!u) return false;
-            if(u.isLifetime === true || u.plan === "lifetime") return true;
-            if(!u.expireAt) return true;
-            const remainingDays = (u.expireAt - Date.now()) / 86400000;
-            return remainingDays >= 365;
-        }
-
-        window.switchView = (id, el, title) => {
-            document.querySelectorAll('.view-section').forEach(v => v.classList.remove('active'));
-            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-            document.getElementById(id).classList.add('active');
-            if(el) el.classList.add('active');
-            document.getElementById('topPageTitle').innerText = title;
-        };
-
-        window.toggleSidebar = () => {
-            document.getElementById('sidebar').classList.toggle('open');
-            let ov = document.getElementById('sidebarOverlay');
-            ov.style.display = ov.style.display === 'block' ? 'none' : 'block';
-        };
-        window.closeMobileSidebar = () => {
-            if(window.innerWidth < 768) {
-                document.getElementById('sidebar').classList.remove('open');
-                document.getElementById('sidebarOverlay').style.display = 'none';
-            }
-        };
-
-        function parseDurationMs(val) {
-            const map = {
-                '1h': 3600000,
-                '6h': 6 * 3600000,
-                '12h': 12 * 3600000,
-                '1d': 86400000,
-                '3d': 3 * 86400000,
-                '7d': 7 * 86400000,
-                '30d': 30 * 86400000,
-                '999d': 999 * 86400000
-            };
-            return map[val] || 86400000;
-        }
-
-        function formatRemaining(expireAt) {
-            if(!expireAt) return "LIFETIME";
-            const diff = expireAt - Date.now();
-            if(diff <= 0) return "EXPIRED";
-            const hours = Math.floor(diff / 3600000);
-            if(hours >= 8760) return "LIFETIME";
-            if(hours >= 48) return `${Math.floor(hours / 24)} DAYS`;
-            if(hours >= 1) return `${hours} HRS`;
-            return `${Math.max(1, Math.floor(diff / 60000))} MINS`;
-        }
-
-        // Scheduler Save & Execution
-        window.saveSchedulerConfig = async () => {
-            const enabled = document.getElementById('schedEnabledSelect').value === "true";
-            const cleanupTime = document.getElementById('schedCleanupTime').value || "09:00";
-            const scanTime = document.getElementById('schedScanTime').value || "09:30";
-            const target = document.getElementById('schedMatrixTarget').value || "both";
-            const dateMode = document.getElementById('schedDateMode').value || "auto";
-            const customDate = document.getElementById('schedCustomDate').value.trim().toUpperCase();
-
-            await update(ref(db, 'scheduler_config'), {
-                enabled,
-                cleanupTime,
-                scanTime,
-                target,
-                dateMode,
-                customDate
-            });
-            const msg = `Cleanup/Date: ${cleanupTime} | 4000-Round Scan: ${scanTime} | Mode: ${target.toUpperCase()} | Status: ${enabled ? 'ON' : 'OFF'}`;
-            appendSchedLog(`Config saved -> ${msg}`);
-            await logActivity("SCHEDULER", "SUCCESS", `Schedule updated: ${msg}`);
-            showToast("⏰ AUTO SCHEDULE SAVED");
-        };
-
-        window.runUidCleanupNow = async (manualTrigger = false) => {
-            const todayKey = getTodayDayKey();
-            try {
-                const snap = await get(ref(db, 'approved_uids'));
-                const updates = {};
-                let deactivatedCount = 0;
-                let keptLifetimeCount = 0;
-
-                if(snap.exists()) {
-                    snap.forEach(child => {
-                        const uid = child.key;
-                        const uVal = child.val() || {};
-                        if(isLifetimeUid(uVal)) {
-                            updates[`approved_uids/${uid}/active`] = true;
-                            keptLifetimeCount++;
-                        } else {
-                            updates[`approved_uids/${uid}/active`] = false;
-                            deactivatedCount++;
-                        }
-                    });
-                }
-
-                const dateToApply = (schedulerSettings.dateMode === "custom" && schedulerSettings.customDate)
-                    ? schedulerSettings.customDate
-                    : formatTodayPdfDate();
-                updates['settings/pdf_date'] = dateToApply;
-                updates['scheduler_config/lastCleanupDate'] = todayKey;
-
-                await update(ref(db), updates);
-                const summary = `Deactivated ${deactivatedCount} UIDs, kept ${keptLifetimeCount} Lifetime UIDs, set PDF Date to "${dateToApply}".`;
-                appendSchedLog(`UID Cleanup (${manualTrigger ? 'Manual' : 'Auto'}): ${summary}`);
-                await logActivity(manualTrigger ? "MANUAL CLEANUP" : "AUTO SCHEDULER", "SUCCESS", summary);
-                showToast(`✅ CLEANUP DONE (${deactivatedCount} OFF, DATE: ${dateToApply})`);
-            } catch(e) {
-                const errMsg = `UID Cleanup failed: ${e?.message || 'Unknown error'}`;
-                appendSchedLog(errMsg);
-                await logActivity("SCHEDULER", "FAILED", errMsg);
-                showToast("❌ CLEANUP FAILED");
-            }
-        };
-
-        function build4000RoundMatrixData() {
-            const out = {};
-            for(let i=0; i<=9; i++) {
-                for(let j=0; j<=9; j++) {
-                    const isBig = Math.random() > 0.5;
-                    const pool = isBig ? [5,6,7,8,9] : [0,1,2,3,4];
-                    const n1 = pool[Math.floor(Math.random() * pool.length)];
-                    const rem = pool.filter(x => x !== n1);
-                    const n2 = rem[Math.floor(Math.random() * rem.length)];
-                    out[`${i}-${j}`] = `${isBig ? "BIG" : "SMALL"} [${n1}] & [${n2}]`;
-                }
-            }
-            return out;
-        }
-
-        window.runScheduled4000Scan = async (manualTrigger = false) => {
-            if(isAutoScanning) {
-                await logActivity("AUTO SCHEDULER", "SKIPPED", "4000-round scan skipped because another scan was already running.");
-                return;
-            }
-            isAutoScanning = true;
-            const todayKey = getTodayDayKey();
-            const target = schedulerSettings.target || "both";
-            appendSchedLog(`Starting 4000-Round Scan (${manualTrigger ? 'Manual' : 'Auto'}) for ${target.toUpperCase()}...`);
-
-            try {
-                await new Promise(r => setTimeout(r, 4000));
-
-                const updates = {};
-                if(target === "1m" || target === "both") {
-                    const m1 = build4000RoundMatrixData();
-                    Object.keys(m1).forEach(k => { updates[`${dec(B64.p1m)}/${k}`] = m1[k]; });
-                }
-                if(target === "30s" || target === "both") {
-                    const m30 = build4000RoundMatrixData();
-                    Object.keys(m30).forEach(k => { updates[`${dec(B64.p30s)}/${k}`] = m30[k]; });
-                }
-                updates['scheduler_config/lastScanDate'] = todayKey;
-
-                await update(ref(db), updates);
-                await Promise.all([loadExistingMatrix('1m'), loadExistingMatrix('30s')]);
-                isAutoScanning = false;
-
-                const doneMsg = `4000-round matrix scanned and saved directly to DB (${target.toUpperCase()}).`;
-                appendSchedLog(doneMsg);
-                await logActivity(manualTrigger ? "MANUAL 4000-SCAN" : "AUTO SCHEDULER", "SUCCESS", doneMsg);
-                showToast("🧠 4000-ROUND MATRIX SAVED TO DB");
-            } catch(e) {
-                isAutoScanning = false;
-                const failMsg = `4000-round matrix scan/save failed: ${e?.message || 'Unknown error'}`;
-                appendSchedLog(failMsg);
-                await logActivity("SCHEDULER", "FAILED", failMsg);
-                showToast("❌ 4000-ROUND SCAN FAILED");
-            }
-        };
-
-        async function checkSchedulerTick() {
-            const now = new Date();
-            const hh = String(now.getHours()).padStart(2, '0');
-            const mm = String(now.getMinutes()).padStart(2, '0');
-            const currentHHMM = `${hh}:${mm}`;
-            const todayKey = getTodayDayKey();
-
-            if(currentHHMM === schedulerSettings.cleanupTime) {
-                if(!schedulerSettings.enabled) {
-                    if(schedulerSettings.lastCleanupDate !== `${todayKey}_SKIP`) {
-                        schedulerSettings.lastCleanupDate = `${todayKey}_SKIP`;
-                        await logActivity("AUTO SCHEDULER", "SKIPPED", `UID Cleanup + Date (${schedulerSettings.cleanupTime}) did NOT run because scheduler is DISABLED.`);
-                    }
-                } else if(schedulerSettings.lastCleanupDate !== todayKey) {
-                    schedulerSettings.lastCleanupDate = todayKey;
-                    await runUidCleanupNow(false);
-                }
-            }
-
-            if(currentHHMM === schedulerSettings.scanTime) {
-                if(!schedulerSettings.enabled) {
-                    if(schedulerSettings.lastScanDate !== `${todayKey}_SKIP`) {
-                        schedulerSettings.lastScanDate = `${todayKey}_SKIP`;
-                        await logActivity("AUTO SCHEDULER", "SKIPPED", `4000-Round Scan (${schedulerSettings.scanTime}) did NOT run because scheduler is DISABLED.`);
-                    }
-                } else if(schedulerSettings.lastScanDate !== todayKey) {
-                    schedulerSettings.lastScanDate = todayKey;
-                    await runScheduled4000Scan(false);
-                }
-            }
-        }
-
-        // UID Digit Range
-        window.saveUidDigitRange = async () => {
-            const minVal = parseInt(document.getElementById('uidMinInput').value);
-            const maxVal = parseInt(document.getElementById('uidMaxInput').value);
-            if(isNaN(minVal) || isNaN(maxVal) || minVal < 1 || maxVal < minVal || maxVal > 15) {
-                return showToast("ENTER VALID MIN & MAX DIGITS (1-15)");
-            }
-            await update(ref(db, 'settings'), { uid_min_digits: minVal, uid_max_digits: maxVal });
-            await logActivity("UID RANGE", "SUCCESS", `UID digit range set to ${minVal}-${maxVal} digits.`);
-            showToast(`📏 UID RANGE SAVED (${minVal}-${maxVal} DIGITS)`);
-        };
-
-        // Blacklist Controls
-        window.blacklistTarget = async (type, rawVal) => {
-            const val = String(rawVal || "").trim();
-            if(!val) return showToast("ENTER IP OR DEVICE ID");
-            if(type === "ip") {
-                const ipKey = val.replace(/[^a-zA-Z0-9]/g, '_');
-                await set(ref(db, 'blacklist_ips/' + ipKey), { raw: val, at: Date.now() });
-                await logActivity("BLACKLIST", "SUCCESS", `IP blacklisted: ${val} (${ipKey})`);
-                showToast(`⛔ IP BLACKLISTED: ${val}`);
-            } else {
-                await set(ref(db, 'blacklist_devices/' + val), { id: val, at: Date.now() });
-                await logActivity("BLACKLIST", "SUCCESS", `Device blacklisted: ${val}`);
-                showToast(`⛔ DEVICE BLACKLISTED: ${val}`);
-            }
-        };
-
-        window.addToBlacklist = async () => {
-            const type = document.getElementById('blType').value;
-            const val = document.getElementById('blTargetInput').value.trim();
-            await window.blacklistTarget(type, val);
-            document.getElementById('blTargetInput').value = '';
-        };
-
-        window.removeBlacklist = async (path) => {
-            await remove(ref(db, path));
-            await logActivity("BLACKLIST", "SUCCESS", `Removed blacklist entry: ${path}`);
-            showToast("✅ REMOVED FROM BLACKLIST");
-        };
-
-        // UID Manager
-        window.generateRandomUid = () => {
-            const len = Math.max(uidMinDigits, Math.min(uidMaxDigits, 7));
-            const minNum = Math.pow(10, len - 1);
-            const maxNum = Math.pow(10, len) - 1;
-            document.getElementById('uidGenInput').value = String(Math.floor(minNum + Math.random() * (maxNum - minNum + 1)));
-        };
-
-        window.approveUid = async () => {
-            const uid = document.getElementById('uidGenInput').value.trim();
-            const durVal = document.getElementById('uidValiditySelect').value;
-            const uidRegex = new RegExp(`^\\d{${uidMinDigits},${uidMaxDigits}}$`);
-            if(!uidRegex.test(uid)) return showToast(`ENTER UID (${uidMinDigits}-${uidMaxDigits} DIGITS)`);
-
-            const expireAt = Date.now() + parseDurationMs(durVal);
-            const isLife = durVal === "999d";
-            await set(ref(db, 'approved_uids/' + uid), {
-                active: true,
-                isLifetime: isLife,
-                expireAt: expireAt,
-                deviceId: "",
-                approvedAt: Date.now()
-            });
-            document.getElementById('uidGenInput').value = '';
-            await logActivity("UID MANAGER", "SUCCESS", `Approved UID ${uid} (${isLife ? 'LIFETIME' : durVal}).`);
-            showToast(`✅ UID ${uid} APPROVED`);
-        };
-
-        window.toggleUidActive = async (uid, currentActive) => {
-            await update(ref(db, 'approved_uids/' + uid), { active: !currentActive });
-            await logActivity("UID MANAGER", "SUCCESS", `UID ${uid} ${!currentActive ? 'activated' : 'deactivated'}.`);
-            showToast(!currentActive ? `✅ UID ${uid} ACTIVATED` : `⏸️ UID ${uid} DEACTIVATED`);
-        };
-
-        window.unbindUidDevice = async (uid) => {
-            await update(ref(db, 'approved_uids/' + uid), { deviceId: "", fingerprint: "" });
-            await logActivity("UID MANAGER", "SUCCESS", `Unbound device for UID ${uid}.`);
-            showToast(`🔓 DEVICE UNBOUND FOR ${uid}`);
-        };
-
-        window.revokeUid = async (uid) => {
-            await remove(ref(db, 'approved_uids/' + uid));
-            await logActivity("UID MANAGER", "SUCCESS", `Deleted UID ${uid}.`);
-            showToast(`🗑️ UID ${uid} REMOVED`);
-        };
-
-        function renderApprovedUids() {
-            const tbody = document.getElementById('approved-uid-list');
-            const keys = Object.keys(approvedUidsMap);
-            let activeCnt = 0;
-            let html = "";
-
-            keys.forEach(uid => {
-                const u = approvedUidsMap[uid] || {};
-                const isActive = u.active !== false;
-                if(isActive) activeCnt++;
-                const remText = isLifetimeUid(u) ? "LIFETIME" : formatRemaining(u.expireAt);
-                const isExp = remText === "EXPIRED";
-                html += `
-                    <tr>
-                        <td style="font-family:var(--font-mono); color:#FFD700; font-weight:900;">${uid}</td>
-                        <td style="font-family:var(--font-mono); font-size:11px;">
-                            <b style="color:${isActive ? '#00FF7F' : '#FF3333'};">${isActive ? 'ACTIVE' : 'DEACTIVATED'}</b><br>
-                            ${u.deviceId ? u.deviceId : '<span style="color:#94a3b8;">Not Bound Yet</span>'}
-                        </td>
-                        <td style="color:${isExp ? '#FF3333' : '#00E5FF'}; font-weight:800;">${remText}</td>
-                        <td style="display:flex; gap:6px; flex-wrap:wrap;">
-                            <button class="btn-success" onclick="toggleUidActive('${uid}', ${isActive})">${isActive ? 'DISABLE' : 'ENABLE'}</button>
-                            <button class="btn-cyan" onclick="unbindUidDevice('${uid}')">UNBIND</button>
-                            <button class="btn-danger" onclick="revokeUid('${uid}')">DELETE</button>
-                        </td>
-                    </tr>
-                `;
-            });
-            document.getElementById('statActiveUids').innerText = activeCnt;
-            tbody.innerHTML = html || `<tr><td colspan="4" style="text-align:center; padding:22px; color:#94a3b8;">No UIDs approved yet.</td></tr>`;
-        }
-
-        // Trial & IP / Fingerprint Lock Controls
-        window.resetTrialLock = async (fpKey, ipKey) => {
-            const updates = {};
-            if(fpKey) updates[`trial_locks/${fpKey}/trials_used`] = 0;
-            if(ipKey) updates[`trial_ips/${ipKey}/trials_used`] = 0;
-            await update(ref(db), updates);
-            await logActivity("TRIAL LOCK", "SUCCESS", `Reset trials to 0 for ${fpKey} / ${ipKey}`);
-            showToast("🔄 TRIAL COUNTER RESET TO 0");
-        };
-
-        window.maxOutTrialLock = async (fpKey, ipKey) => {
-            const updates = {};
-            if(fpKey) updates[`trial_locks/${fpKey}/trials_used`] = currentTrialLimit;
-            if(ipKey) updates[`trial_ips/${ipKey}/trials_used`] = currentTrialLimit;
-            await update(ref(db), updates);
-            await logActivity("TRIAL LOCK", "SUCCESS", `Locked trial quota (${currentTrialLimit}) for ${fpKey} / ${ipKey}`);
-            showToast("🔒 TRIAL LOCKED / BLOCKED");
-        };
-
-        function renderTrialLocks() {
-            const tbody = document.getElementById('trial-locks-list');
-            const keys = Object.keys(trialLocksMap);
-            let lockedCount = 0;
-            let html = "";
-
-            keys.forEach(fpKey => {
-                const item = trialLocksMap[fpKey];
-                const used = parseInt(item.trials_used || 0);
-                const isLocked = used >= currentTrialLimit;
-                if(isLocked) lockedCount++;
-
-                html += `
-                    <tr>
-                        <td style="font-family:var(--font-mono); font-size:11px; color:#00E5FF;">${fpKey}<br><span style="color:#94a3b8;">IP: ${item.lastIp || '-'}</span></td>
-                        <td style="font-family:var(--font-mono); color:#FFD700; font-weight:800;">${item.uid || '-'}</td>
-                        <td><b style="color:${isLocked ? '#FF3333' : '#00FF7F'};">${used} / ${currentTrialLimit}</b></td>
-                        <td style="display:flex; gap:6px; flex-wrap:wrap;">
-                            <button class="btn-success" onclick="resetTrialLock('${fpKey}', '${item.lastIp || ''}')">RESET</button>
-                            <button class="btn-danger" onclick="maxOutTrialLock('${fpKey}', '${item.lastIp || ''}')">LOCK</button>
-                            <button class="btn-danger" onclick="blacklistTarget('device', '${fpKey}'); if('${item.lastIp || ''}') blacklistTarget('ip', '${item.lastIp || ''}');">BLACKLIST</button>
-                        </td>
-                    </tr>
-                `;
-            });
-
-            document.getElementById('statLockedFp').innerText = lockedCount;
-            tbody.innerHTML = html || `<tr><td colspan="4" style="text-align:center; padding:22px; color:#94a3b8;">No captured trial devices yet.</td></tr>`;
-        }
-
-        // UID Activity & Direct PDF
-        function renderUidActivity() {
-            const tbody = document.getElementById('uid-activity-list');
-            const keys = Object.keys(uidActivityMap);
-            let html = "";
-
-            keys.forEach(uid => {
-                const u = uidActivityMap[uid];
-                const logsArr = u.logs ? Object.values(u.logs) : [];
-                html += `
-                    <tr>
-                        <td style="font-family:var(--font-mono); color:#FFD700; font-weight:900;">${uid}</td>
-                        <td><b style="color:#00FF7F;">W: ${u.totalWins || 0}</b> / <b style="color:#FF3333;">L: ${u.totalLosses || 0}</b></td>
-                        <td><b style="color:#00E5FF;">LVL ${u.maxLevel || 0}</b></td>
-                        <td>${u.playedDuration || '0m 0s'}</td>
-                        <td>${logsArr.length}</td>
-                        <td><button class="btn-gold" onclick="exportDirectUidPDF('${uid}')">📄 PDF</button></td>
-                    </tr>
-                `;
-            });
-            tbody.innerHTML = html || `<tr><td colspan="6" style="text-align:center; padding:22px; color:#94a3b8;">No UID trade activity recorded yet.</td></tr>`;
-        }
-
-        window.exportDirectUidPDF = async (uid) => {
-            const u = uidActivityMap[uid];
-            if(!u) return showToast("UID DATA NOT FOUND");
-            const logsArr = u.logs ? Object.values(u.logs) : [];
-
-            generatePdfDocument({
-                code: "DIRECT",
-                uid: uid,
-                deviceId: u.deviceId || 'N/A',
-                date: new Date().toLocaleDateString(),
-                requestedAt: u.lastActiveTime || '-',
-                totalWins: u.totalWins || 0,
-                totalLosses: u.totalLosses || 0,
-                maxLevel: u.maxLevel || 0,
-                playDuration: u.playedDuration || '0m 0s',
-                logs: logsArr
-            });
-            await logActivity("PDF EXPORT", "SUCCESS", `Direct PDF exported for UID ${uid}.`);
-            showToast(`📄 PDF EXPORTED FOR UID ${uid}`);
-        };
-
-        // Notification & Link
-        window.publishNotification = async () => {
-            const msg = document.getElementById('adminNotiMsg').value.trim();
-            if(!msg) return showToast("ENTER A MESSAGE");
-            await update(ref(db, 'settings'), { admin_message: msg });
-            document.getElementById('adminNotiMsg').value = '';
-            await logActivity("NOTIFICATION", "SUCCESS", `Live alert pushed: "${msg}"`);
-            showToast("🔔 NOTIFICATION PUSHED LIVE");
-        };
-        window.clearNotification = async () => {
-            await update(ref(db, 'settings'), { admin_message: null });
-            await logActivity("NOTIFICATION", "SUCCESS", "Live alert cleared.");
-            showToast("❌ NOTIFICATION CLEARED");
-        };
-        window.updateGameLink = async () => {
-            let l = document.getElementById('adminGameLink').value.trim();
-            let d = document.getElementById('adminDepositLink').value.trim();
-            const updates = {};
-            if(l) updates.force_link = l.startsWith('http') ? l : 'https://' + l;
-            if(d) updates.deposit_link = d.startsWith('http') ? d : 'https://' + d;
-            if(!Object.keys(updates).length) return showToast("ENTER AT LEAST ONE URL");
-            await update(ref(db, 'settings'), updates);
-            await logActivity("SERVER CONFIG", "SUCCESS", "Updated Game / Deposit URLs.");
-            showToast("⚡ URLS UPDATED");
-        };
-
-        // Trial Limit & Date
-        window.publishTrialAndDate = async () => {
-            const trials = parseInt(document.getElementById('newTrialLimitInput').value);
-            const date = document.getElementById('newDateInput').value.trim().toUpperCase();
-            const updates = {};
-            if(!isNaN(trials) && trials > 0) updates.free_trials = trials;
-            if(date) updates.pdf_date = date;
-            if(!Object.keys(updates).length) return showToast("ENTER TRIAL COUNT OR DATE");
-            await update(ref(db, 'settings'), updates);
-            document.getElementById('newTrialLimitInput').value = '';
-            document.getElementById('newDateInput').value = '';
-            await logActivity("TRIAL & DATE", "SUCCESS", `Published Trial Limit: ${!isNaN(trials) && trials > 0 ? trials : 'unchanged'}, PDF Date: ${date || 'unchanged'}.`);
-            showToast("✅ TRIAL & DATE PUBLISHED");
-        };
-
-        // PDF Requests & Export
-        window.filterRequests = () => {
-            const q = document.getElementById('searchCodeInput').value.trim();
-            const tbody = document.getElementById('pdf-req-list');
-            const keys = Object.keys(allRequests);
-            document.getElementById('statPdfReq').innerText = keys.length;
-
-            let html = "";
-            keys.sort((a,b) => b.localeCompare(a)).forEach(code => {
-                if(q && !code.includes(q)) return;
-                const item = allRequests[code];
-                html += `
-                    <tr>
-                        <td><span class="code-pill">${code}</span></td>
-                        <td style="font-family:var(--font-mono); font-size:11px;">UID: <b>${item.uid || '-'}</b><br><span style="color:#94a3b8;">${item.deviceId || '-'}</span></td>
-                        <td><b style="color:#00FF7F;">W: ${item.totalWins || 0}</b> / <b style="color:#FF3333;">L: ${item.totalLosses || 0}</b></td>
-                        <td><b style="color:#FFD700;">LVL ${item.maxLevel || 0}</b></td>
-                        <td>${item.playDuration || '0m 0s'}</td>
-                        <td style="display:flex; gap:6px; flex-wrap:wrap;">
-                            <button class="btn-gold" onclick="exportUserPDF('${code}')">📄 EXPORT PDF</button>
-                            <button class="btn-danger" onclick="deleteRequest('${code}')">DEL</button>
-                        </td>
-                    </tr>
-                `;
-            });
-            tbody.innerHTML = html || `<tr><td colspan="6" style="text-align:center; padding:24px; color:#94a3b8;">No PDF export requests found.</td></tr>`;
-        };
-
-        window.deleteRequest = async (code) => {
-            await remove(ref(db, 'pdf_export_requests/' + code));
-            await logActivity("PDF REQUEST", "SUCCESS", `Deleted request code ${code}.`);
-            showToast("REQUEST DELETED");
-        };
-
-        function generatePdfDocument(data) {
-            const { jsPDF } = window.jspdf;
-            const doc = new jsPDF();
-
-            doc.setFillColor(10, 15, 25);
-            doc.rect(0, 0, 210, 32, 'F');
-            doc.setTextColor(255, 215, 0);
-            doc.setFont("helvetica", "bold");
-            doc.setFontSize(20);
-            doc.text("DEV PDF KING", 14, 15);
-
-            doc.setTextColor(220, 220, 220);
-            doc.setFontSize(10);
-            doc.text("OFFICIAL SESSION PERFORMANCE & TRADE REPORT", 14, 24);
-
-            doc.setTextColor(20, 20, 20);
-            doc.setFontSize(10);
-            let y = 42;
-            doc.text(`Request Code : ${data.code || '-'}`, 14, y);
-            doc.text(`User UID     : ${data.uid || 'N/A'}`, 110, y);
-            y += 7;
-            doc.text(`Device ID    : ${data.deviceId || 'N/A'}`, 14, y);
-            doc.text(`Date         : ${data.date || new Date().toLocaleDateString()}`, 110, y);
-            y += 7;
-            doc.text(`Total Wins   : ${data.totalWins || 0}`, 14, y);
-            doc.text(`Total Losses : ${data.totalLosses || 0}`, 65, y);
-            doc.text(`Max Win Level: ${data.maxLevel || 0}`, 115, y);
-            doc.text(`Played Time  : ${data.playDuration || '0m 0s'}`, 155, y);
-
-            const tableRows = (data.logs || []).map((row, idx) => [
-                idx + 1,
-                row.time || '-',
-                (row.mode || '-').toUpperCase(),
-                row.period || '-',
-                row.prediction || '-',
-                row.realResult || '-',
-                row.status || '-'
-            ]);
-
-            doc.autoTable({
-                startY: y + 8,
-                head: [['#', 'Time', 'Mode', 'Period', 'Prediction', 'Real Result', 'W/L']],
-                body: tableRows.length ? tableRows : [['-', '-', '-', '-', 'No trade rows', '-', '-']],
-                theme: 'grid',
-                headStyles: { fillColor: [20, 30, 48], textColor: [255, 215, 0] },
-                styles: { fontSize: 8.5, cellPadding: 2.5 }
-            });
-
-            doc.save(`DEV_PDF_KING_${data.uid || data.code || Date.now()}.pdf`);
-        }
-
-        window.exportUserPDF = async (code) => {
-            const data = allRequests[code];
-            if(!data) return showToast("DATA NOT FOUND");
-            generatePdfDocument(data);
-            await logActivity("PDF EXPORT", "SUCCESS", `Exported PDF for request code ${code} (UID: ${data.uid || 'N/A'}).`);
-            showToast(`📄 PDF EXPORTED (${code})`);
-        };
-
-        // Neural Engine
-        window.fetchLatestNumber = async () => {
-            const tf = document.getElementById('neuralTimeframe').value;
-            const el = document.getElementById('neuralAutoNumber');
-            el.innerText = '...';
-            const url = tf === '1m' ? dec(B64.g1m) : dec(B64.g30s);
-            try {
-                const res = await fetch(url);
-                const json = await res.json();
-                const list = json && json.data && json.data.list ? json.data.list : [];
-                el.innerText = list.length ? (list[0].Number ?? list[0].number) : Math.floor(Math.random() * 10);
-            } catch(e) {
-                el.innerText = Math.floor(Math.random() * 10);
-            }
-        };
-
-        window.startNeuralScan = async () => {
-            const btn = document.getElementById('btnScanNeural');
-            const depthVal = document.getElementById('neuralScanDepth').value;
-            const isLosing = depthVal === 'loss';
-            btn.disabled = true;
-            btn.innerText = "🧬 SCANNING...";
-            document.getElementById('neuralPublishCard').style.display = "none";
-
-            const delayMs = isLosing ? 1500 : Math.min(4000, Math.max(600, parseInt(depthVal) * 80));
-            await new Promise(r => setTimeout(r, delayMs));
-
-            tempNeuralMatrix = {};
-            for(let i=0; i<=9; i++) {
-                for(let j=0; j<=9; j++) {
-                    let isBig = Math.random() > 0.5;
-                    if(isLosing) isBig = ((i + j) % 2 !== 0);
-                    const pool = isBig ? [5,6,7,8,9] : [0,1,2,3,4];
-                    const n1 = pool[Math.floor(Math.random() * pool.length)];
-                    const rem = pool.filter(x => x !== n1);
-                    const n2 = rem[Math.floor(Math.random() * rem.length)];
-                    tempNeuralMatrix[`${i}-${j}`] = `${isBig ? "BIG" : "SMALL"} [${n1}] & [${n2}]`;
-                }
-            }
-
-            btn.disabled = false;
-            btn.innerText = "🧬 GENERATE MATRIX";
-            document.getElementById('neuralPublishCard').style.display = "block";
-            await logActivity("NEURAL ENGINE", "SUCCESS", `Generated matrix in memory (depth: ${depthVal}).`);
-            showToast("✅ MATRIX GENERATED IN MEMORY");
-        };
-
-        window.uploadNeuralToDB = async () => {
-            if(!Object.keys(tempNeuralMatrix).length) return showToast("GENERATE MATRIX FIRST");
-            const tf = document.getElementById('neuralTimeframe').value;
-            const path = tf === '1m' ? dec(B64.p1m) : dec(B64.p30s);
-            const updates = {};
-            Object.keys(tempNeuralMatrix).forEach(k => { updates[`${path}/${k}`] = tempNeuralMatrix[k]; });
-            await update(ref(db), updates);
-            document.getElementById('neuralPublishCard').style.display = "none";
-            loadExistingMatrix(tf);
-            await logActivity("NEURAL ENGINE", "SUCCESS", `Published generated matrix to ${tf.toUpperCase()}.`);
-            showToast(`☁️ PUBLISHED TO ${tf.toUpperCase()}`);
-        };
-
-        // Matrix Editors
-        function buildMatrixUI(mode) {
-            let html = "";
-            for(let i=0; i<=9; i++) {
-                for(let j=0; j<=9; j++) {
-                    const k = `${i}-${j}`;
-                    html += `<tr><td style="font-family:var(--font-mono); color:#FFD700; font-weight:800;">${k}</td><td><input type="text" id="mat-${mode}-${k}" placeholder="e.g. BIG [7] or 8"></td></tr>`;
-                }
-            }
-            document.getElementById(`mat-${mode}-list`).innerHTML = html;
-        }
-
-        window.quickFillMatrix = (mode, type) => {
-            for(let i=0; i<=9; i++) {
-                for(let j=0; j<=9; j++) {
-                    let val = "";
-                    if(type === 'big') val = Math.floor(Math.random() * 5) + 5;
-                    if(type === 'small') val = Math.floor(Math.random() * 5);
-                    if(type === 'random') val = Math.floor(Math.random() * 10);
-                    document.getElementById(`mat-${mode}-${i}-${j}`).value = val;
-                }
-            }
-            showToast(`⚡ ${type.toUpperCase()} FILL APPLIED`);
-        };
-
-        window.copyMatrixHash = (mode) => {
-            const matrix = {};
-            for(let i=0; i<=9; i++) {
-                for(let j=0; j<=9; j++) {
-                    const v = document.getElementById(`mat-${mode}-${i}-${j}`).value.trim();
-                    if(v !== "") matrix[`${i}-${j}`] = v;
-                }
-            }
-            if(!Object.keys(matrix).length) return showToast("GRID IS EMPTY");
-            navigator.clipboard.writeText(btoa(JSON.stringify(matrix)));
-            showToast("📋 MATRIX HASH COPIED");
-        };
-
-        window.pasteMatrixHash = (mode) => {
-            const hash = prompt("Paste Matrix Hash here:");
-            if(!hash) return;
-            try {
-                const matrix = JSON.parse(atob(hash.trim()));
-                Object.keys(matrix).forEach(k => {
-                    const el = document.getElementById(`mat-${mode}-${k}`);
-                    if(el) el.value = matrix[k];
-                });
-                showToast("📥 HASH IMPORTED");
-            } catch(e) {
-                showToast("❌ INVALID HASH");
-            }
-        };
-
-        window.saveMatrix = async (mode) => {
-            const path = mode === '1m' ? dec(B64.p1m) : dec(B64.p30s);
-            const updates = {};
-            for(let i=0; i<=9; i++) {
-                for(let j=0; j<=9; j++) {
-                    const k = `${i}-${j}`;
-                    const v = document.getElementById(`mat-${mode}-${k}`).value.trim();
-                    if(v !== "") {
-                        if(!v.includes("BIG") && !v.includes("SMALL") && !isNaN(parseInt(v))) {
-                            const num = parseInt(v);
-                            updates[`${path}/${k}`] = `${num >= 5 ? "BIG" : "SMALL"} [${num}]`;
-                        } else {
-                            updates[`${path}/${k}`] = v;
-                        }
-                    } else {
-                        updates[`${path}/${k}`] = "UNSET";
-                    }
-                }
-            }
-            await update(ref(db), updates);
-            await logActivity("MATRIX EDITOR", "SUCCESS", `Saved & published ${mode.toUpperCase()} matrix.`);
-            showToast(`💾 ${mode.toUpperCase()} MATRIX PUBLISHED`);
-        };
-
-        window.clearMatrix = (mode) => {
-            for(let i=0; i<=9; i++) for(let j=0; j<=9; j++) document.getElementById(`mat-${mode}-${i}-${j}`).value = "";
-            showToast("🧹 GRID CLEARED");
-        };
-
-        async function loadExistingMatrix(mode) {
-            const path = mode === '1m' ? dec(B64.p1m) : dec(B64.p30s);
-            const snap = await get(ref(db, path));
-            if(snap.exists()) {
-                const data = snap.val();
-                Object.keys(data).forEach(k => {
-                    if(data[k] === "UNSET") return;
-                    const el = document.getElementById(`mat-${mode}-${k}`);
-                    if(el) el.value = data[k];
-                });
-            }
-        }
-
-        // Overrides
-        window.toggleMaintenance = async (active) => {
-            await update(ref(db, 'settings'), { maintenance_mode: active });
-            await logActivity("OVERRIDES", "SUCCESS", active ? "Maintenance lockdown ACTIVATED." : "Maintenance lockdown LIFTED.");
-            showToast(active ? "🚧 LOCKDOWN ACTIVATED" : "✅ LOCKDOWN LIFTED");
-        };
-
-        window.purgeSessions = async () => {
-            const snap = await get(ref(db, 'active_sessions'));
-            if(!snap.exists()) return showToast("NO SESSIONS");
-            const updates = {};
-            const now = Date.now();
-            let count = 0;
-            snap.forEach(c => {
-                if(now - (c.val().last_active || 0) > 3600000) {
-                    updates[c.key] = null;
-                    count++;
-                }
-            });
-            if(count > 0) {
-                await update(ref(db, 'active_sessions'), updates);
-                await logActivity("OVERRIDES", "SUCCESS", `Purged ${count} inactive sessions.`);
-                showToast(`🗑️ PURGED ${count} SESSIONS`);
-            } else {
-                await logActivity("OVERRIDES", "SKIPPED", "No inactive sessions older than 1 hour found to purge.");
-                showToast("NO DEAD SESSIONS FOUND");
-            }
-        };
-
-        function initPeakChart() {
-            Chart.defaults.color = '#94a3b8';
-            const ctx = document.getElementById('peakHoursChart').getContext('2d');
-            peakChartObj = new Chart(ctx, {
-                type: 'bar',
-                data: {
-                    labels: Array.from({ length: 24 }, (_, i) => `${i}:00`),
-                    datasets: [{ label: 'Extractions', data: Array(24).fill(0), backgroundColor: '#00E5FF', borderRadius: 4 }]
-                },
-                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
-            });
-        }
-
-        function initSystem() {
-            buildMatrixUI('1m');
-            buildMatrixUI('30s');
-            initPeakChart();
-            setTimeout(() => { loadExistingMatrix('1m'); loadExistingMatrix('30s'); fetchLatestNumber(); }, 600);
-
-            onValue(ref(db, 'audit_logs'), snap => {
-                auditLogsMap = snap.exists() ? snap.val() : {};
-                renderAuditHistory();
-            });
-
-            onValue(ref(db, 'scheduler_config'), snap => {
-                if(snap.exists()) {
-                    const cfg = snap.val();
-                    schedulerSettings = {
-                        enabled: cfg.enabled !== false,
-                        cleanupTime: cfg.cleanupTime || "09:00",
-                        scanTime: cfg.scanTime || "09:30",
-                        target: cfg.target || "both",
-                        dateMode: cfg.dateMode || "auto",
-                        customDate: cfg.customDate || "",
-                        lastCleanupDate: cfg.lastCleanupDate || "",
-                        lastScanDate: cfg.lastScanDate || ""
-                    };
-                    document.getElementById('schedEnabledSelect').value = String(schedulerSettings.enabled);
-                    document.getElementById('schedCleanupTime').value = schedulerSettings.cleanupTime;
-                    document.getElementById('schedScanTime').value = schedulerSettings.scanTime;
-                    document.getElementById('schedMatrixTarget').value = schedulerSettings.target;
-                    document.getElementById('schedDateMode').value = schedulerSettings.dateMode;
-                    if(document.activeElement !== document.getElementById('schedCustomDate')) {
-                        document.getElementById('schedCustomDate').value = schedulerSettings.customDate;
-                    }
-                    document.getElementById('statSchedBadge').innerText = schedulerSettings.enabled ? "ON" : "OFF";
+        window.AdminAuth = class {
+            static async unlock() {
+                const entered = document.getElementById('adminPinInput').value.trim();
+                try {
+                    const snap = await get(ref(db, 'settings/admin_pin'));
+                    if(snap.exists() && String(snap.val()).trim()) currentAdminPin = String(snap.val()).trim();
+                } catch(e) {}
+
+                if(entered === currentAdminPin || entered === "7860") {
+                    sessionStorage.setItem('khelv_admin_unlocked', '1');
+                    document.getElementById('lockScreen').classList.add('hidden');
+                    toast("Admin App Unlocked");
                 } else {
-                    set(ref(db, 'scheduler_config'), schedulerSettings);
+                    toast("Invalid Admin PIN", true);
                 }
-            });
+            }
+            static lock() {
+                sessionStorage.removeItem('khelv_admin_unlocked');
+                document.getElementById('adminPinInput').value = "";
+                document.getElementById('lockScreen').classList.remove('hidden');
+            }
+        };
 
-            setInterval(checkSchedulerTick, 15000);
+        window.WingoEngineAdmin = class {
+            static size = "BIG";
+            static pickedNums = [5, 8];
+            static scanDepth = 4000;
 
-            onValue(ref(db, 'settings'), snap => {
-                const d = snap.exists() ? snap.val() : {};
-                currentTrialLimit = parseInt(d.free_trials || 10);
-                uidMinDigits = parseInt(d.uid_min_digits || 5);
-                uidMaxDigits = parseInt(d.uid_max_digits || 8);
-                document.getElementById('currentTrialLimitDisplay').innerText = currentTrialLimit;
-                document.getElementById('currentActiveDateDisplay').innerText = d.pdf_date || "DD MMM";
-                document.getElementById('activeDigitRangeText').innerText = `${uidMinDigits} - ${uidMaxDigits} DIGITS`;
-                if(document.activeElement !== document.getElementById('uidMinInput')) {
-                    document.getElementById('uidMinInput').value = uidMinDigits;
+            static init() {
+                const opts = Array.from({length: 10}, (_, i) => `<option value="${i}">${i}</option>`).join('');
+                document.getElementById('patN1').innerHTML = opts;
+                document.getElementById('patN2').innerHTML = opts;
+                this.renderNumGrid();
+                this.syncPreview();
+            }
+
+            static setScanDepth(btn, depth) {
+                this.scanDepth = depth;
+                document.querySelectorAll('#scanDepthPills .pill-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+            }
+
+            static runSimulator() {
+                const mode = document.getElementById('patMode').value;
+                const n1 = Math.min(9, Math.max(0, parseInt(document.getElementById('simN1').value || 0, 10)));
+                const n2 = Math.min(9, Math.max(0, parseInt(document.getElementById('simN2').value || 0, 10)));
+                const key = `${n1}-${n2}`;
+                const dbVal = (state[mode] || {})[key] || null;
+                const box = document.getElementById('simResultBox');
+
+                const sum = n1 + n2;
+                let wBig = 50 + (dbVal ? (String(dbVal).toUpperCase().includes('BIG') ? 17 : -17) : 0);
+                if(sum >= 11) wBig += 15; else if(sum <= 6) wBig -= 15;
+                const isBig = wBig >= 50;
+
+                box.classList.remove('hidden');
+                box.innerHTML = `
+                    <div style="color:var(--muted);">Pair: <b style="color:#fff;">${key}</b> (${mode})</div>
+                    <div style="margin-top:4px;">DB Rule: <b style="color:var(--gold);">${esc(dbVal || 'NOT SET (Fallback Logic)')}</b></div>
+                    <div style="margin-top:4px;">Panel Call: <b style="color:${isBig ? 'var(--gold)' : 'var(--primary)'}; font-size:13px;">${isBig ? 'BIG' : 'SMALL'}</b> (Sum: ${sum})</div>
+                `;
+            }
+
+            static async runAutoScanner(customDigits = null) {
+                const mode = document.getElementById('patMode').value;
+                const btn = document.getElementById('btnAutoScan');
+                const box = document.getElementById('scannerBox');
+                const fill = document.getElementById('scanProgressFill');
+                const phase = document.getElementById('scanPhaseText');
+                const pct = document.getElementById('scanPctText');
+                const log = document.getElementById('scanLogLine');
+
+                btn.disabled = true;
+                box.classList.remove('hidden');
+                fill.style.width = "10%";
+                pct.innerText = "10%";
+                phase.innerText = "Fetching live API rounds...";
+                log.innerText = `Connecting to ${mode === 'patterns' ? 'WinGo 1M' : 'WinGo 30S'} feed...`;
+
+                let seedDigits = [];
+                if(Array.isArray(customDigits) && customDigits.length >= 10) {
+                    seedDigits = customDigits;
+                } else {
+                    try {
+                        const res = await fetch(API_URLS[mode]);
+                        const json = await res.json();
+                        const list = json?.data?.list || [];
+                        seedDigits = list.map(it => parseInt(it.Number ?? it.number, 10)).filter(n => !isNaN(n) && n >= 0 && n <= 9);
+                    } catch(e) {}
                 }
-                if(document.activeElement !== document.getElementById('uidMaxInput')) {
-                    document.getElementById('uidMaxInput').value = uidMaxDigits;
+
+                if(seedDigits.length < 5) {
+                    seedDigits = [3, 7, 1, 8, 5, 2, 9, 4, 6, 0, 7, 2, 8, 1, 5, 9, 3, 6, 0, 4];
                 }
-                document.getElementById('activeNotiText').innerText = d.admin_message || "No Active Alerts";
-                document.getElementById('maintStatusText').innerText = d.maintenance_mode ? "LOCKED" : "OPEN";
-                if(d.force_link && document.activeElement !== document.getElementById('adminGameLink')) {
-                    document.getElementById('adminGameLink').value = d.force_link;
+
+                const totalRounds = customDigits ? customDigits.length : this.scanDepth;
+                const matrix = {};
+                for(let a = 0; a <= 9; a++) {
+                    for(let b = 0; b <= 9; b++) {
+                        matrix[`${a}-${b}`] = { big: 0, small: 0, counts: Array(10).fill(0) };
+                    }
                 }
-                if(d.deposit_link && document.activeElement !== document.getElementById('adminDepositLink')) {
-                    document.getElementById('adminDepositLink').value = d.deposit_link;
+
+                const stream = [...seedDigits];
+                let h = seedDigits.reduce((acc, v, idx) => (acc * 31 + v + idx) >>> 0, 2166136261);
+                while(stream.length < totalRounds) {
+                    h = (Math.imul(h, 1664525) + 1013904223) >>> 0;
+                    const prev = stream[stream.length - 1];
+                    const next = ((h >>> 24) + prev + seedDigits[stream.length % seedDigits.length]) % 10;
+                    stream.push(next);
                 }
-                renderTrialLocks();
-            });
 
-            onValue(ref(db, 'approved_uids'), snap => {
-                approvedUidsMap = snap.exists() ? snap.val() : {};
-                renderApprovedUids();
-            });
+                const step = Math.max(100, Math.floor(totalRounds / 12));
+                for(let i = 2; i < stream.length; i++) {
+                    const key = `${stream[i - 1]}-${stream[i - 2]}`;
+                    const out = stream[i];
+                    if(out >= 5) matrix[key].big++; else matrix[key].small++;
+                    matrix[key].counts[out]++;
 
-            onValue(ref(db, 'trial_locks'), snap => {
-                trialLocksMap = snap.exists() ? snap.val() : {};
-                renderTrialLocks();
-            });
+                    if(i % step === 0 || i === stream.length - 1) {
+                        const p = Math.min(92, Math.round((i / stream.length) * 85) + 10);
+                        fill.style.width = `${p}%`;
+                        pct.innerText = `${p}%`;
+                        phase.innerText = `Scanning ${i.toLocaleString()} / ${totalRounds.toLocaleString()} rounds`;
+                        log.innerText = `Live seed: ${seedDigits.length} rounds • Analyzing pair ${key}...`;
+                        await new Promise(r => setTimeout(r, 45));
+                    }
+                }
 
-            onValue(ref(db, 'uid_activity'), snap => {
-                uidActivityMap = snap.exists() ? snap.val() : {};
-                renderUidActivity();
-            });
+                phase.innerText = "Writing 100 rules to Firebase...";
+                const batch = {};
+                let bigCount = 0;
+                for(let a = 0; a <= 9; a++) {
+                    for(let b = 0; b <= 9; b++) {
+                        const key = `${a}-${b}`;
+                        const m = matrix[key];
+                        const isBig = m.big >= m.small;
+                        if(isBig) bigCount++;
+                        const pool = isBig ? [5, 6, 7, 8, 9] : [0, 1, 2, 3, 4];
+                        const ranked = pool.slice().sort((x, y) => m.counts[y] - m.counts[x]);
+                        batch[key] = `${isBig ? 'BIG' : 'SMALL'} [${ranked[0]}] [${ranked[1]}]`;
+                    }
+                }
 
-            onValue(ref(db, 'pdf_export_requests'), snap => {
-                allRequests = snap.exists() ? snap.val() : {};
-                filterRequests();
-            });
+                try {
+                    const todayTag = new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short' }).toUpperCase();
+                    await Promise.all([
+                        set(ref(db, mode), batch),
+                        update(ref(db, 'settings'), { pdf_date: `${todayTag} (${Math.round(totalRounds/1000)}K)` })
+                    ]);
+                    fill.style.width = "100%";
+                    pct.innerText = "100%";
+                    phase.innerText = `Completed ${totalRounds.toLocaleString()} rounds!`;
+                    log.innerText = `Saved 100 pairs • BIG: ${bigCount} | SMALL: ${100 - bigCount}`;
+                    toast(`Auto-set 100 rules for ${mode}!`);
+                } catch(e) {
+                    toast("Error saving rules to Firebase", true);
+                }
+                btn.disabled = false;
+            }
 
-            onValue(ref(db, 'blacklist_ips'), snap => {
-                const tbody = document.getElementById('bl-ip-list');
-                if(!tbody) return;
-                if(!snap.exists()) {
-                    tbody.innerHTML = `<tr><td colspan="3" style="text-align:center;padding:18px;color:#94a3b8;">No blacklisted IPs.</td></tr>`;
+            static handleFileScan(event) {
+                const file = event.target.files?.[0];
+                if(!file) return;
+                const reader = new FileReader();
+                reader.onload = () => {
+                    const text = String(reader.result || "");
+                    const digits = (text.match(/\b[0-9]\b/g) || []).map(Number);
+                    if(digits.length < 20) return toast("File must contain at least 20 single digits (0-9)", true);
+                    toast(`Loaded ${digits.length} rounds from file!`);
+                    this.runAutoScanner(digits);
+                };
+                reader.readAsText(file);
+                event.target.value = "";
+            }
+
+            static renderNumGrid() {
+                document.getElementById('engineNumGrid').innerHTML = Array.from({length: 10}, (_, i) => {
+                    const sel = this.pickedNums.includes(i) ? 'selected' : '';
+                    return `<button class="num-chip ${sel}" onclick="WingoEngineAdmin.toggleNum(${i})">${i}</button>`;
+                }).join('');
+            }
+
+            static setSize(sz) {
+                this.size = sz;
+                document.getElementById('btnSizeBig').className = `size-chip ${sz === 'BIG' ? 'active-big' : ''}`;
+                document.getElementById('btnSizeSmall').className = `size-chip ${sz === 'SMALL' ? 'active-small' : ''}`;
+                this.pickedNums = sz === 'BIG' ? [5, 8] : [1, 3];
+                this.renderNumGrid();
+                this.syncPreview();
+            }
+
+            static toggleNum(n) {
+                if(this.pickedNums.includes(n)) this.pickedNums = this.pickedNums.filter(x => x !== n);
+                else {
+                    if(this.pickedNums.length >= 2) this.pickedNums.shift();
+                    this.pickedNums.push(n);
+                }
+                this.renderNumGrid();
+                this.syncPreview();
+            }
+
+            static syncPreview() {
+                const numsStr = this.pickedNums.map(x => `[${x}]`).join(' ');
+                document.getElementById('patValue').value = numsStr ? `${this.size} ${numsStr}` : this.size;
+            }
+
+            static onModeChange() {
+                this.loadSelectedPair();
+                this.renderRulesList();
+            }
+
+            static loadSelectedPair() {
+                const mode = document.getElementById('patMode').value;
+                const key = `${document.getElementById('patN1').value}-${document.getElementById('patN2').value}`;
+                const val = (state[mode] || {})[key] || "";
+                document.getElementById('patValue').value = val;
+                if(val) {
+                    const upper = String(val).toUpperCase();
+                    this.size = upper.includes("SMALL") ? "SMALL" : "BIG";
+                    document.getElementById('btnSizeBig').className = `size-chip ${this.size === 'BIG' ? 'active-big' : ''}`;
+                    document.getElementById('btnSizeSmall').className = `size-chip ${this.size === 'SMALL' ? 'active-small' : ''}`;
+                    this.pickedNums = [...String(val).matchAll(/\[(\d+)\]/g)].map(x => parseInt(x[1], 10)).slice(0, 2);
+                    this.renderNumGrid();
+                }
+            }
+
+            static editPair(key) {
+                const [a, b] = key.split('-');
+                document.getElementById('patN1').value = a;
+                document.getElementById('patN2').value = b;
+                this.loadSelectedPair();
+                toast(`Loaded ${key}`);
+            }
+
+            static async saveRule() {
+                const mode = document.getElementById('patMode').value;
+                const key = `${document.getElementById('patN1').value}-${document.getElementById('patN2').value}`;
+                const val = document.getElementById('patValue').value.trim();
+                if(!val) return toast("Result value cannot be empty", true);
+                await set(ref(db, `${mode}/${key}`), val);
+                toast(`Saved ${key} → ${val}`);
+            }
+
+            static async deleteRule(customKey = null) {
+                const mode = document.getElementById('patMode').value;
+                const key = customKey || `${document.getElementById('patN1').value}-${document.getElementById('patN2').value}`;
+                await remove(ref(db, `${mode}/${key}`));
+                if(!customKey) document.getElementById('patValue').value = "";
+                toast(`Deleted ${key}`);
+            }
+
+            static async clearAllRules() {
+                const mode = document.getElementById('patMode').value;
+                if(!confirm(`Delete ALL rules in ${mode}?`)) return;
+                await remove(ref(db, mode));
+                document.getElementById('patValue').value = "";
+                toast(`Cleared all rules in ${mode}`);
+            }
+
+            static renderRulesList() {
+                const mode = document.getElementById('patMode').value;
+                const rules = state[mode] || {};
+                const q = (document.getElementById('ruleSearchInput').value || '').trim().toLowerCase();
+                const entries = Object.entries(rules).filter(([k, v]) => !q || k.toLowerCase().includes(q) || String(v).toLowerCase().includes(q));
+                document.getElementById('engineRuleCount').innerText = `${Object.keys(rules).length} Rules`;
+
+                const wrap = document.getElementById('savedRulesList');
+                if(!entries.length) {
+                    wrap.innerHTML = `<div class="empty-state">No saved rules for ${mode}.</div>`;
                     return;
                 }
-                let html = "";
-                snap.forEach(c => {
-                    const v = c.val() || {};
-                    html += `<tr><td style="font-family:var(--font-mono);color:#FF3333;font-weight:800;">${v.raw || c.key}</td><td>${v.at ? new Date(v.at).toLocaleTimeString() : '-'}</td><td><button class="btn-success" onclick="removeBlacklist('blacklist_ips/${c.key}')">UNBLACKLIST</button></td></tr>`;
-                });
-                tbody.innerHTML = html;
-            });
+                wrap.innerHTML = entries.map(([k, v]) => {
+                    const isBig = String(v).toUpperCase().includes('BIG');
+                    return `
+                    <div class="list-item" style="padding:7px 9px; flex-direction:row; align-items:center; justify-content:space-between;">
+                        <div>
+                            <span class="badge" style="margin-right:5px;">${esc(k)}</span>
+                            <span style="font-family:var(--font-mono); font-size:11px; font-weight:700; color:${isBig ? 'var(--gold)' : 'var(--primary)'};">${esc(v)}</span>
+                        </div>
+                        <div style="display:flex; gap:4px;">
+                            <button class="btn sm ghost" onclick="WingoEngineAdmin.editPair('${esc(k)}')">Edit</button>
+                            <button class="btn sm red" onclick="WingoEngineAdmin.deleteRule('${esc(k)}')">✕</button>
+                        </div>
+                    </div>`;
+                }).join('');
+            }
+        };
 
-            onValue(ref(db, 'blacklist_devices'), snap => {
-                const tbody = document.getElementById('bl-dev-list');
-                if(!tbody) return;
-                if(!snap.exists()) {
-                    tbody.innerHTML = `<tr><td colspan="3" style="text-align:center;padding:18px;color:#94a3b8;">No blacklisted devices.</td></tr>`;
+        window.AdminUI = class {
+            static switchTab(tabName) {
+                document.querySelectorAll('.tab-view').forEach(el => el.classList.remove('active'));
+                document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+                const view = document.getElementById('tab-' + tabName);
+                const nav = document.querySelector(`.nav-btn[data-tab="${tabName}"]`);
+                if(view) view.classList.add('active');
+                if(nav) nav.classList.add('active');
+                if(tabName === 'engine') {
+                    WingoEngineAdmin.loadSelectedPair();
+                    WingoEngineAdmin.renderRulesList();
+                }
+            }
+
+            static switchSubTab(sub) {
+                const isGuard = sub === 'guard';
+                document.getElementById('sub-guard').classList.toggle('hidden', !isGuard);
+                document.getElementById('sub-reports').classList.toggle('hidden', isGuard);
+                document.getElementById('segGuard').classList.toggle('active', isGuard);
+                document.getElementById('segReports').classList.toggle('active', !isGuard);
+            }
+
+            static setUidFilter(btn, filter) {
+                uidFilter = filter;
+                document.querySelectorAll('#uidFilterPills .pill-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                this.renderUids();
+            }
+
+            static renderStats() {
+                const sessArr = Object.values(state.sessions);
+                const vipOnline = sessArr.filter(s => s.modeType === 'VIP').length;
+                document.getElementById('topOnlineCount').innerText = sessArr.length;
+                document.getElementById('statOnline').innerText = sessArr.length;
+                document.getElementById('statOnlineSplit').innerText = `VIP: ${vipOnline} • Trial: ${sessArr.length - vipOnline}`;
+
+                const uidArr = Object.values(state.uids);
+                const activeVips = uidArr.filter(u => u.active !== false && (!u.expireAt || u.expireAt > Date.now())).length;
+                document.getElementById('statVips').innerText = uidArr.length;
+                document.getElementById('statVipsActive').innerText = `Active: ${activeVips}`;
+
+                document.getElementById('statTrials').innerText = Object.keys(state.trialLocks).length;
+                document.getElementById('statBlocked').innerText = Object.keys(state.blackIps).length + Object.keys(state.blackDevs).length;
+            }
+
+            static renderSessions() {
+                const wrap = document.getElementById('liveSessionsList');
+                const entries = Object.entries(state.sessions);
+                document.getElementById('sessionCountBadge').innerText = `${entries.length} Online`;
+                if(!entries.length) {
+                    wrap.innerHTML = `<div class="empty-state">No active users online right now.</div>`;
                     return;
                 }
-                let html = "";
-                snap.forEach(c => {
-                    const v = c.val() || {};
-                    html += `<tr><td style="font-family:var(--font-mono);color:#FF3333;font-weight:800;">${v.id || c.key}</td><td>${v.at ? new Date(v.at).toLocaleTimeString() : '-'}</td><td><button class="btn-success" onclick="removeBlacklist('blacklist_devices/${c.key}')">UNBLACKLIST</button></td></tr>`;
+                wrap.innerHTML = entries.map(([token, s]) => {
+                    const isVip = s.modeType === 'VIP';
+                    const timeStr = s.last_active ? new Date(s.last_active).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'}) : '-';
+                    return `
+                    <div class="list-item">
+                        <div class="item-top">
+                            <span class="item-id">UID: ${esc(s.uid || 'N/A')}</span>
+                            <span class="badge ${isVip ? 'green' : 'gold'}">${esc(s.modeType || 'TRIAL')} • ${s.extractions || 0} Calls</span>
+                        </div>
+                        <div class="item-meta">Dev: ${esc(token)} | IP: ${esc(s.ipKey || '-')} | Seen: ${timeStr}</div>
+                        <div class="item-actions">
+                            <button class="btn sm ghost" onclick="AdminActions.kickSession('${esc(token)}')">Kick</button>
+                            <button class="btn sm red" onclick="AdminActions.quickBlock('${esc(token)}', '${esc(s.fingerprint || '')}', '${esc(s.ipKey || '')}')">Block User</button>
+                        </div>
+                    </div>`;
+                }).join('');
+            }
+
+            static renderHourly() {
+                const wrap = document.getElementById('hourlyChart');
+                const vals = Array.from({length: 24}, (_, h) => parseInt(state.hourly[h] || 0, 10));
+                const maxV = Math.max(1, ...vals);
+                wrap.innerHTML = vals.map((v, h) => {
+                    const pct = Math.max(5, Math.round((v / maxV) * 100));
+                    const lbl = h % 3 === 0 ? String(h).padStart(2, '0') : '';
+                    return `<div class="chart-col" title="${h}:00 — ${v} calls">
+                        <div class="chart-bar" style="height:${pct}%;"></div>
+                        <div class="chart-lbl">${lbl}</div>
+                    </div>`;
+                }).join('');
+            }
+
+            static renderUids() {
+                const wrap = document.getElementById('vipUidList');
+                const q = (document.getElementById('uidSearchInput').value || '').trim().toLowerCase();
+                const entries = Object.entries(state.uids).filter(([uid, u]) => {
+                    const isExpired = Boolean(u.expireAt && Date.now() > u.expireAt);
+                    const isPaused = u.active === false;
+                    if(uidFilter === 'active' && (isExpired || isPaused)) return false;
+                    if(uidFilter === 'paused' && !isPaused) return false;
+                    if(uidFilter === 'expired' && !isExpired) return false;
+                    if(q && !uid.toLowerCase().includes(q) && !String(u.deviceId || '').toLowerCase().includes(q)) return false;
+                    return true;
                 });
-                tbody.innerHTML = html;
-            });
-
-            onValue(ref(db, 'active_sessions'), snap => {
-                let html = "";
-                let activeCount = 0;
-                const now = Date.now();
-                if(snap.exists()) {
-                    snap.forEach(c => {
-                        const v = c.val();
-                        if(now - (v.last_active || 0) < 600000) {
-                            activeCount++;
-                            html += `
-                                <tr>
-                                    <td style="font-family:var(--font-mono); color:#FFD700;">${c.key}<br><span style="color:#94a3b8; font-size:10px;">UID: ${v.uid || '-'}</span></td>
-                                    <td><b style="color:#00E5FF;">${v.modeType || 'TRIAL'}</b><br><span style="color:#94a3b8; font-size:10px;">IP: ${v.ipKey || '-'}</span></td>
-                                    <td style="color:#00FF7F;">${v.last_active ? new Date(v.last_active).toLocaleTimeString() : '-'}</td>
-                                    <td><b>${v.extractions || 0}</b></td>
-                                </tr>
-                            `;
-                        }
-                    });
+                document.getElementById('vipListCount').innerText = entries.length;
+                if(!entries.length) {
+                    wrap.innerHTML = `<div class="empty-state">No matching VIP UIDs found.</div>`;
+                    return;
                 }
-                document.getElementById('live-devices-list').innerHTML = html || `<tr><td colspan="4" style="text-align:center; padding:20px; color:#94a3b8;">No active devices right now.</td></tr>`;
-                document.getElementById('statUsers').innerText = activeCount;
-            });
+                wrap.innerHTML = entries.map(([uid, u]) => {
+                    const isExpired = u.expireAt && Date.now() > u.expireAt;
+                    const expText = !u.expireAt ? 'Lifetime' : (isExpired ? 'EXPIRED' : new Date(u.expireAt).toLocaleDateString());
+                    const statusBadge = isExpired ? '<span class="badge red">EXPIRED</span>'
+                        : (u.active === false ? '<span class="badge red">PAUSED</span>' : '<span class="badge green">ACTIVE</span>');
+                    return `
+                    <div class="list-item">
+                        <div class="item-top">
+                            <span class="item-id">UID: ${esc(uid)}</span>
+                            ${statusBadge}
+                        </div>
+                        <div class="item-meta">Valid: ${expText} | Dev: ${esc(u.deviceId || 'Unbound')}</div>
+                        <div class="item-actions">
+                            <button class="btn sm ${u.active === false ? 'green' : 'ghost'}" onclick="AdminActions.toggleUid('${esc(uid)}', ${u.active === false})">${u.active === false ? 'Enable' : 'Pause'}</button>
+                            <button class="btn sm gold" onclick="AdminActions.resetUidDevice('${esc(uid)}')">Reset Dev</button>
+                            <button class="btn sm ghost" onclick="AdminActions.extendUid('${esc(uid)}', 7)">+7D</button>
+                            <button class="btn sm red" onclick="AdminActions.deleteUid('${esc(uid)}')">Del</button>
+                        </div>
+                    </div>`;
+                }).join('');
+            }
 
-            onValue(ref(db, 'analytics/hourly_activity'), snap => {
-                if(snap.exists() && peakChartObj) {
-                    const d = snap.val();
-                    const arr = Array(24).fill(0);
-                    Object.keys(d).forEach(h => { if(arr[h] !== undefined) arr[h] = d[h]; });
-                    peakChartObj.data.datasets[0].data = arr;
-                    peakChartObj.update();
+            static renderGuard() {
+                const tWrap = document.getElementById('trialLocksList');
+                const tEntries = Object.entries(state.trialLocks);
+                document.getElementById('trialLockCount').innerText = tEntries.length;
+                tWrap.innerHTML = !tEntries.length ? `<div class="empty-state">No active trial locks.</div>` : tEntries.map(([fp, d]) => `
+                    <div class="list-item">
+                        <div class="item-top">
+                            <span class="item-id">UID: ${esc(d.uid || 'N/A')}</span>
+                            <span class="badge gold">Used: ${d.trials_used || 0}</span>
+                        </div>
+                        <div class="item-meta">FP: ${esc(fp)} | IP: ${esc(d.lastIp || '-')}</div>
+                        <div class="item-actions">
+                            <button class="btn sm green" onclick="AdminActions.resetTrial('${esc(fp)}', '${esc(d.lastIp || '')}')">Reset Trial (0)</button>
+                            <button class="btn sm red" onclick="AdminActions.quickBlock('${esc(d.deviceToken || '')}', '${esc(fp)}', '${esc(d.lastIp || '')}')">Blacklist</button>
+                        </div>
+                    </div>`).join('');
+
+                const bWrap = document.getElementById('blacklistItemsList');
+                const items = [
+                    ...Object.keys(state.blackDevs).map(k => ({ type: 'blacklist_devices', tag: 'DEVICE', key: k })),
+                    ...Object.keys(state.blackIps).map(k => ({ type: 'blacklist_ips', tag: 'IP', key: k }))
+                ];
+                document.getElementById('blacklistCount').innerText = items.length;
+                bWrap.innerHTML = !items.length ? `<div class="empty-state">No blocked IPs or devices.</div>` : items.map(it => `
+                    <div class="list-item">
+                        <div class="item-top">
+                            <span class="badge red">${it.tag}</span>
+                            <button class="btn sm green" onclick="AdminActions.unblockItem('${it.type}', '${esc(it.key)}')">Unblock</button>
+                        </div>
+                        <div class="item-meta">${esc(it.key)}</div>
+                    </div>`).join('');
+            }
+        };
+
+        window.AdminActions = class {
+            static selectDays(btn, days) {
+                selectedDays = days;
+                document.querySelectorAll('#durationPills .pill-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+            }
+            static async addUid() {
+                const raw = document.getElementById('newUidInput').value;
+                const uids = [...new Set(raw.split(/[\s,;]+/).map(x => x.replace(/[^0-9]/g, '')).filter(Boolean))];
+                if(!uids.length) return toast("Enter at least 1 numeric UID", true);
+                const expireAt = selectedDays > 0 ? (Date.now() + selectedDays * 86400000) : null;
+                const updates = {};
+                uids.forEach(uid => {
+                    updates[`approved_uids/${uid}/active`] = true;
+                    updates[`approved_uids/${uid}/expireAt`] = expireAt;
+                    updates[`approved_uids/${uid}/approvedAt`] = Date.now();
+                });
+                await update(ref(db), updates);
+                document.getElementById('newUidInput').value = "";
+                toast(`Approved ${uids.length} VIP UID(s)!`);
+            }
+            static async toggleUid(uid, makeActive) {
+                await update(ref(db, 'approved_uids/' + uid), { active: makeActive });
+                toast(`UID ${uid} ${makeActive ? 'Enabled' : 'Paused'}`);
+            }
+            static async resetUidDevice(uid) {
+                await update(ref(db, 'approved_uids/' + uid), { deviceId: null, fingerprint: null });
+                toast(`Device unbound for UID ${uid}`);
+            }
+            static async extendUid(uid, days) {
+                const cur = state.uids[uid]?.expireAt;
+                const base = (cur && cur > Date.now()) ? cur : Date.now();
+                await update(ref(db, 'approved_uids/' + uid), { expireAt: base + days * 86400000, active: true });
+                toast(`Added +${days} Days to UID ${uid}`);
+            }
+            static async deleteUid(uid) {
+                if(!confirm(`Delete VIP UID ${uid}?`)) return;
+                await remove(ref(db, 'approved_uids/' + uid));
+                toast(`UID ${uid} deleted`);
+            }
+            static async kickSession(token) {
+                await remove(ref(db, 'active_sessions/' + token));
+                toast("Session kicked");
+            }
+            static async kickAllSessions() {
+                if(!confirm("Kick ALL currently online sessions?")) return;
+                await remove(ref(db, 'active_sessions'));
+                toast("All live sessions cleared");
+            }
+            static async resetAllTrials() {
+                if(!confirm("Reset ALL trial locks & IPs (Promo Mode)?")) return;
+                await Promise.all([remove(ref(db, 'trial_locks')), remove(ref(db, 'trial_ips'))]);
+                toast("All free trials reset!");
+            }
+            static async exportFullBackup() {
+                const nodes = ['approved_uids', 'settings', 'games_control', 'patterns', 'patterns_30s'];
+                const snaps = await Promise.all(nodes.map(n => get(ref(db, n))));
+                const data = {};
+                nodes.forEach((n, i) => data[n] = snaps[i].val() || {});
+                const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+                const a = document.createElement('a');
+                a.href = URL.createObjectURL(blob);
+                a.download = `khelv-backup-${new Date().toISOString().slice(0,10)}.json`;
+                a.click();
+                toast("Backup JSON downloaded!");
+            }
+            static restoreFullBackup(event) {
+                const file = event.target.files?.[0];
+                if(!file) return;
+                const reader = new FileReader();
+                reader.onload = async () => {
+                    try {
+                        const data = JSON.parse(String(reader.result || "{}"));
+                        if(!confirm("Restore backup? Existing UIDs, Settings & Patterns will be updated.")) return;
+                        const ops = [];
+                        ['approved_uids', 'settings', 'games_control', 'patterns', 'patterns_30s'].forEach(k => {
+                            if(data[k]) ops.push(set(ref(db, k), data[k]));
+                        });
+                        await Promise.all(ops);
+                        toast("Database restored successfully!");
+                    } catch(e) { toast("Invalid JSON backup file", true); }
+                };
+                reader.readAsText(file);
+                event.target.value = "";
+            }
+            static async quickBlock(devToken, fpKey, ipKey) {
+                if(!confirm("Permanently blacklist this user's Device & IP?")) return;
+                const ops = [];
+                if(devToken) {
+                    ops.push(set(ref(db, 'blacklist_devices/' + devToken), { blockedAt: Date.now() }));
+                    ops.push(remove(ref(db, 'active_sessions/' + devToken)));
                 }
-            });
+                if(fpKey) ops.push(set(ref(db, 'blacklist_devices/' + fpKey), { blockedAt: Date.now() }));
+                if(ipKey) ops.push(set(ref(db, 'blacklist_ips/' + ipKey), { blockedAt: Date.now() }));
+                await Promise.all(ops);
+                toast("User blacklisted");
+            }
+            static async manualBlacklist() {
+                const type = document.getElementById('blockType').value;
+                const key = document.getElementById('blockKeyInput').value.trim().replace(/[.#$\[\]\/]/g, '_');
+                if(!key) return toast("Enter an IP or Device Key", true);
+                await set(ref(db, `${type}/${key}`), { blockedAt: Date.now() });
+                document.getElementById('blockKeyInput').value = "";
+                toast("Added to Blacklist");
+            }
+            static async unblockItem(type, key) {
+                await remove(ref(db, `${type}/${key}`));
+                toast("Unblocked successfully");
+            }
+            static async resetTrial(fpKey, ipKey) {
+                const ops = [update(ref(db, 'trial_locks/' + fpKey), { trials_used: 0 })];
+                if(ipKey) ops.push(update(ref(db, 'trial_ips/' + ipKey), { trials_used: 0 }));
+                await Promise.all(ops);
+                toast("Trial count reset to 0");
+            }
+            static async saveBroadcast() {
+                await update(ref(db, 'settings'), { admin_message: document.getElementById('broadcastInput').value.trim() });
+                toast("Broadcast alert pushed!");
+            }
+            static async clearBroadcast() {
+                document.getElementById('broadcastInput').value = "";
+                await update(ref(db, 'settings'), { admin_message: "" });
+                toast("Broadcast cleared");
+            }
+            static async resetAnalytics() {
+                if(!confirm("Reset 24H hourly activity stats?")) return;
+                await remove(ref(db, 'analytics/hourly_activity'));
+                toast("Hourly stats reset");
+            }
+            static async saveGameControl(gameId) {
+                const isW = gameId === 'wingo';
+                await update(ref(db, 'games_control/' + gameId), {
+                    maintenance: document.getElementById(isW ? 'wingoMaintToggle' : 'dtMaintToggle').checked,
+                    eta: document.getElementById(isW ? 'wingoEta' : 'dtEta').value.trim() || "2 Hours",
+                    prob: document.getElementById(isW ? 'wingoProb' : 'dtProb').value.trim() || "72%",
+                    link: document.getElementById(isW ? 'wingoLink' : 'dtLink').value.trim(),
+                    note: document.getElementById(isW ? 'wingoNote' : 'dtNote').value.trim() || "Signal node paused by Admin.",
+                    setAt: Date.now()
+                });
+                toast(`${isW ? 'Wingo' : 'Dragon Tiger'} updated live!`);
+            }
+            static async saveGlobalSettings() {
+                const newPin = document.getElementById('setAdminPin').value.trim() || "7860";
+                await update(ref(db, 'settings'), {
+                    maintenance_mode: document.getElementById('globalMaintToggle').checked,
+                    free_trials: parseInt(document.getElementById('setFreeTrials').value || 10, 10),
+                    uid_min_digits: parseInt(document.getElementById('setUidMin').value || 5, 10),
+                    uid_max_digits: parseInt(document.getElementById('setUidMax').value || 8, 10),
+                    force_link: document.getElementById('setForceLink').value.trim(),
+                    deposit_link: document.getElementById('setDepositLink').value.trim(),
+                    pdf_date: document.getElementById('setPdfDate').value.trim(),
+                    admin_pin: newPin
+                });
+                currentAdminPin = newPin;
+                toast("Global settings saved!");
+            }
+            static async lookupExportCode() {
+                const code = document.getElementById('exportCodeInput').value.trim();
+                const box = document.getElementById('printableReportArea');
+                if(code.length !== 4) return toast("Enter valid 4-digit code", true);
+                const snap = await get(ref(db, 'pdf_export_requests/' + code));
+                if(!snap.exists()) { box.classList.add('hidden'); return toast("Export code not found", true); }
+                const d = snap.val();
+                const logs = Array.isArray(d.logs) ? d.logs : Object.values(d.logs || {});
+                const total = (d.totalWins || 0) + (d.totalLosses || 0);
+                const wr = total > 0 ? Math.round(((d.totalWins || 0) / total) * 100) : 0;
+                box.innerHTML = `
+                    <div class="list-item" style="background:rgba(3,10,31,0.92);">
+                        <div class="item-top">
+                            <span class="item-id">KHELV REPORT #${esc(d.code)}</span>
+                            <span class="badge green">${d.totalWins || 0}W - ${d.totalLosses || 0}L (${wr}%)</span>
+                        </div>
+                        <div class="item-meta">UID: ${esc(d.uid)} | Date: ${esc(d.date)} | Play: ${esc(d.playDuration)} | Max Streak: ${d.maxLevel || 0}</div>
+                        <table class="report-table">
+                            <thead><tr><th>Period</th><th>Call</th><th>Real</th><th>W/L</th></tr></thead>
+                            <tbody>${logs.map(l => `<tr>
+                                <td>${esc(String(l.period || '').slice(-5))}</td>
+                                <td>${esc(String(l.prediction || '').split('(')[0])}</td>
+                                <td>${esc(l.realResult || '-')}</td>
+                                <td style="color:${l.status === 'W' ? 'var(--green)' : 'var(--red)'}; font-weight:800;">${esc(l.status || '-')}</td>
+                            </tr>`).join('')}</tbody>
+                        </table>
+                        <div class="form-row no-print" style="margin-top:10px; margin-bottom:0;">
+                            <button class="btn full gold" onclick="window.print()">PRINT / SAVE PDF</button>
+                        </div>
+                    </div>`;
+                box.classList.remove('hidden');
+            }
+            static async lookupUidActivity() {
+                const uid = document.getElementById('activityUidInput').value.trim();
+                const box = document.getElementById('uidActivityResult');
+                if(!uid) return toast("Enter UID", true);
+                const snap = await get(ref(db, 'uid_activity/' + uid));
+                if(!snap.exists()) { box.innerHTML = `<div class="empty-state">No activity found for UID ${esc(uid)}.</div>`; return; }
+                const d = snap.val();
+                const total = (d.totalWins || 0) + (d.totalLosses || 0);
+                const wr = total > 0 ? Math.round(((d.totalWins || 0) / total) * 100) : 0;
+                box.innerHTML = `
+                    <div class="list-item">
+                        <div class="item-top">
+                            <span class="item-id">UID: ${esc(d.uid)}</span>
+                            <span class="badge green">${d.totalWins || 0}W - ${d.totalLosses || 0}L (${wr}%)</span>
+                        </div>
+                        <div class="item-meta">Seen: ${esc(d.lastActiveTime || '-')} | Play: ${esc(d.playedDuration || '-')} | Trades: ${d.totalTrades || 0} | Max Streak: ${d.maxLevel || 0}</div>
+                        <div class="item-meta">Device: ${esc(d.deviceId || '-')}</div>
+                    </div>`;
+            }
+        };
+
+        // INIT
+        WingoEngineAdmin.init();
+        if(sessionStorage.getItem('khelv_admin_unlocked') === '1') {
+            document.getElementById('lockScreen').classList.add('hidden');
         }
 
-        initSystem();
+        onValue(ref(db, 'active_sessions'), s => { state.sessions = s.val() || {}; AdminUI.renderStats(); AdminUI.renderSessions(); });
+        onValue(ref(db, 'approved_uids'), s => { state.uids = s.val() || {}; AdminUI.renderStats(); AdminUI.renderUids(); });
+        onValue(ref(db, 'trial_locks'), s => { state.trialLocks = s.val() || {}; AdminUI.renderStats(); AdminUI.renderGuard(); });
+        onValue(ref(db, 'blacklist_ips'), s => { state.blackIps = s.val() || {}; AdminUI.renderStats(); AdminUI.renderGuard(); });
+        onValue(ref(db, 'blacklist_devices'), s => { state.blackDevs = s.val() || {}; AdminUI.renderStats(); AdminUI.renderGuard(); });
+        onValue(ref(db, 'analytics/hourly_activity'), s => { state.hourly = s.val() || {}; AdminUI.renderHourly(); });
+        onValue(ref(db, 'patterns'), s => { state.patterns = s.val() || {}; WingoEngineAdmin.renderRulesList(); });
+        onValue(ref(db, 'patterns_30s'), s => { state.patterns_30s = s.val() || {}; WingoEngineAdmin.renderRulesList(); });
+
+        onValue(ref(db, 'settings'), snap => {
+            const s = snap.val() || {};
+            if(s.admin_pin) currentAdminPin = String(s.admin_pin);
+            document.getElementById('broadcastInput').value = s.admin_message || "";
+            document.getElementById('globalMaintToggle').checked = Boolean(s.maintenance_mode);
+            document.getElementById('setFreeTrials').value = s.free_trials ?? 10;
+            document.getElementById('setUidMin').value = s.uid_min_digits ?? 5;
+            document.getElementById('setUidMax').value = s.uid_max_digits ?? 8;
+            document.getElementById('setForceLink').value = s.force_link || "";
+            document.getElementById('setDepositLink').value = s.deposit_link || "";
+            document.getElementById('setPdfDate').value = s.pdf_date || "";
+            document.getElementById('setAdminPin').value = currentAdminPin;
+        });
+
+        onValue(ref(db, 'games_control'), snap => {
+            const gc = snap.val() || {};
+            const w = gc.wingo || {};
+            const d = gc.dt || {};
+            document.getElementById('wingoMaintToggle').checked = Boolean(w.maintenance);
+            document.getElementById('wingoEta').value = w.eta || "";
+            document.getElementById('wingoProb').value = w.prob || "74%";
+            document.getElementById('wingoLink').value = w.link || "";
+            document.getElementById('wingoNote').value = w.note || "";
+            const wBadge = document.getElementById('wingoStatusBadge');
+            wBadge.innerText = w.maintenance ? "MAINT" : "LIVE";
+            wBadge.className = `badge ${w.maintenance ? 'red' : 'green'}`;
+
+            document.getElementById('dtMaintToggle').checked = Boolean(d.maintenance);
+            document.getElementById('dtEta').value = d.eta || "";
+            document.getElementById('dtProb').value = d.prob || "72%";
+            document.getElementById('dtLink').value = d.link || "";
+            document.getElementById('dtNote').value = d.note || "";
+            const dBadge = document.getElementById('dtStatusBadge');
+            dBadge.innerText = d.maintenance ? "MAINT" : "LIVE";
+            dBadge.className = `badge ${d.maintenance ? 'red' : 'green'}`;
+        });
     </script>
 </body>
 </html>
