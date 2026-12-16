@@ -3,382 +3,669 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Khelv WIN | AI CORE ENGINE</title>
+    <title>Khelv • V2 PANEL</title>
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Teko:wght@500;700&family=Orbitron:wght@700;900&family=Inter:wght@700;900&family=Fira+Code:wght@700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Inter:wght@500;600;700;800;900&family=Fira+Code:wght@600;700;900&display=swap" rel="stylesheet">
     
     <style>
         :root { 
-            --primary: #FFD700; 
-            --primary-dark: #B8860B; 
-            --primary-glow: rgba(255, 215, 0, 0.85); 
-            --accent-blue: #00E5FF; 
-            --accent-blue-dark: #0088CC;
-            --accent-blue-glow: rgba(0, 229, 255, 0.85);
-            --silver: #E0E0E0;
-            --gold: #FFD700;
-            --bg-dark: #02050A; 
-            --bg-panel: rgba(5, 10, 15, 0.96); 
-            --green: #00FF7F; --green-glow: rgba(0, 255, 127, 0.8);
-            --red: #FF3333; --red-glow: rgba(255, 51, 51, 0.85); 
-            --font-massive: 'Black Ops One', system-ui; 
-            --font-tall: 'Teko', sans-serif;
-            --font-ui: 'Inter', sans-serif; 
+            --primary: #38BDF8; 
+            --primary-dark: #0A2E7A; 
+            --primary-glow: rgba(56, 189, 248, 0.45); 
+            --accent-blue: #60A5FA; 
+            --accent-blue-dark: #0B2878;
+            --accent-blue-glow: rgba(37, 99, 235, 0.5);
+            --gold: #FBBF24;
+            --bg-dark: #040E2C; 
+            --bg-panel: linear-gradient(180deg, #0D2D7A 0%, #071A4D 58%, #040E2C 100%); 
+            --green: #34D399; --green-glow: rgba(52, 211, 153, 0.45);
+            --red: #F87171; --red-glow: rgba(248, 113, 113, 0.5); 
+            --font-display: 'Rajdhani', 'Inter', sans-serif;
+            --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; 
             --font-mono: 'Fira Code', monospace; 
-            --font-zombie: 'Orbitron', sans-serif; 
         }
 
-        * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent;}
-        body, html { height: 100vh; height: 100dvh; width: 100vw; font-family: var(--font-ui); color: #f8fafc; overflow: hidden; display: flex; flex-direction: column; background: var(--bg-dark); }
-        
-        body::after { 
-            content: ""; position: absolute; top: 0; left: 0; width: 100vw; height: 100vh; 
-            background: linear-gradient(rgba(255, 215, 0, 0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 229, 255, 0.025) 1px, transparent 1px), radial-gradient(circle, transparent 45%, rgba(0,0,0,0.9) 150%); 
-            background-size: 20px 20px, 20px 20px, 100% 100%; z-index: 99999999; pointer-events: none; opacity: 0.65;
+        body.theme-dt {
+            --primary: #38BDF8;
+            --primary-dark: #092666;
+            --primary-glow: rgba(56, 189, 248, 0.48);
+            --accent-blue: #93C5FD;
+            --accent-blue-dark: #0B2878;
+            --accent-blue-glow: rgba(59, 130, 246, 0.5);
+            --bg-panel: linear-gradient(180deg, #0F3285 0%, #071B52 56%, #040E2C 100%);
         }
 
-        .app-fade-in { animation: appFadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-        .stagger-1 { animation: slideUpFade 0.45s 0.06s cubic-bezier(0.16, 1, 0.3, 1) forwards; opacity: 0; }
-        .stagger-2 { animation: slideUpFade 0.45s 0.1s cubic-bezier(0.16, 1, 0.3, 1) forwards; opacity: 0; }
-        .stagger-3 { animation: slideUpFade 0.45s 0.14s cubic-bezier(0.16, 1, 0.3, 1) forwards; opacity: 0; }
-        
-        @keyframes appFadeIn { 0% { opacity: 0; transform: translateY(10px) scale(0.99); filter: blur(4px); } 100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); } }
-        @keyframes appFadeOut { 0% { opacity: 1; transform: scale(1); filter: blur(0); } 100% { opacity: 0; transform: scale(1.02); filter: blur(6px); } }
-        @keyframes slideUpFade { 0% { opacity: 0; transform: translateY(6px); } 100% { opacity: 1; transform: translateY(0); } }
+        * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
+        body, html { height: 100vh; height: 100dvh; width: 100vw; font-family: var(--font-ui); color: #F8FAFC; overflow: hidden; display: flex; flex-direction: column; background: var(--bg-dark); transition: background 0.35s ease; }
 
-        .shake-screen { animation: shake 0.45s cubic-bezier(.36,.07,.19,.97) both; }
-        @keyframes shake { 10%, 90% { transform: translate3d(-1px, 0, 0); } 20%, 80% { transform: translate3d(2px, 0, 0); } 30%, 50%, 70% { transform: translate3d(-3px, 0, 0); filter: hue-rotate(4deg); } 40%, 60% { transform: translate3d(3px, 0, 0); } }
+        .app-fade-in { animation: appFadeIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+        @keyframes appFadeIn { 0% { opacity: 0; transform: translateY(8px) scale(0.992); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
 
-        #top-panel { flex: 0 0 auto; height: auto; width: 100%; z-index: 10; position: relative; padding: 4px 7px; background: var(--bg-panel); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border-bottom: 1.5px solid rgba(255, 215, 0, 0.35); box-shadow: 0 8px 20px rgba(0,0,0,0.95), inset 0 -1px 8px rgba(255, 215, 0, 0.15); display: flex; flex-direction: column; }
-        #bottom-panel { flex: 1; width: 100%; background: #000; position: relative; z-index: 1; }
-        iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; display: block; background: #000;}
-
-        .badge-247 { display: inline-flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #B8860B, #FFD700); color: #000; font-family: var(--font-zombie); font-size: 6.5px; font-weight: 900; padding: 1px 4px; border-radius: 3px; letter-spacing: 0.7px; box-shadow: 0 0 6px rgba(255, 215, 0, 0.5); animation: pulse247 2s cubic-bezier(0.4, 0, 0.2, 1) infinite alternate; border: 1px solid rgba(255, 255, 255, 0.35); margin-left: 3px;}
-        @keyframes pulse247 { 0% { transform: scale(1); brightness(1); } 100% { transform: scale(1.04); brightness(1.15); } }
-
-        .top-header { width: 100%; display: flex; justify-content: space-between; align-items: center; margin-bottom: 2px; padding-bottom: 3px; border-bottom: 1px solid rgba(255,215,0,0.14);}
-        .header-left { display: flex; flex-direction: column; justify-content: center; gap: 1.5px; width: 100%; }
-        .brand-row { display: flex; justify-content: space-between; align-items: center; width: 100%; position: relative;}
-        
-        .brand-container { display: flex; align-items: center; gap: 3px; position: relative; transform: skewX(-4deg);}
-        .brand-crown { position: absolute; top: -9px; left: -6px; font-size: 11px; filter: drop-shadow(0 0 4px var(--gold)); transform: rotate(-18deg); z-index: 2;}
-        
-        .brand-khelv { font-family: var(--font-massive); font-size: 17px; font-weight: 400; letter-spacing: 0.6px; color: transparent; 
-            background: linear-gradient(180deg, #FFE600 0%, #FFB300 45%, #FF8000 85%, #D2691E 100%); 
-            -webkit-background-clip: text; line-height: 1; 
-            filter: drop-shadow(0 1px 2px rgba(139,0,0,0.8)); font-style: italic;
+        .film-glide { animation: filmSmoothGlide 1.1s cubic-bezier(0.22, 1, 0.36, 1) both; }
+        @keyframes filmSmoothGlide {
+            0% { transform: scale(0.99) translateY(2px); filter: brightness(0.96); }
+            50% { transform: scale(1.01); filter: brightness(1.05); }
+            100% { transform: scale(1) translateY(0); filter: brightness(1); }
         }
-        
-        .brand-win { font-family: var(--font-massive); font-size: 17px; font-weight: 400; letter-spacing: 0.6px; color: transparent; 
-            background: linear-gradient(180deg, #E0FFFF 0%, #00E5FF 45%, #0088CC 85%, #00008B 100%); 
-            -webkit-background-clip: text; line-height: 1; 
-            filter: drop-shadow(0 1px 2px rgba(0,0,139,0.8)); font-style: italic; margin-left: 1px;
+
+        .full-shake { animation: fullLimitGlide 0.38s cubic-bezier(0.22, 1, 0.36, 1); }
+        @keyframes fullLimitGlide {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-3px); }
+            75% { transform: translateX(3px); }
         }
-        
-        .win-stamp { font-family: var(--font-massive); font-size: 8px; color: var(--green); border: 1px solid var(--green); padding: 0.5px 3px; background: rgba(0, 255, 127, 0.12); border-radius: 3px; transform: rotate(-8deg); text-shadow: 0 0 4px var(--green); display: none; letter-spacing: 0.8px; margin-left: 5px;}
-        .win-stamp.show { display: block; animation: winSmash 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;}
-        @keyframes winSmash { 0% { transform: scale(2) rotate(-25deg); opacity: 0; } 100% { transform: scale(1) rotate(-8deg); opacity: 1; } }
 
-        .controls-row { display: flex; align-items: center; gap: 4px; }
-        .noti-btn { background: rgba(0,0,0,0.85); border: 1px solid rgba(255,215,0,0.35); border-radius: 4px; padding: 1.5px 5px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 11px; position: relative; transition: 0.1s; }
-        .noti-btn:active { transform: scale(0.88); }
-        .noti-dot { position: absolute; top: -2px; right: -2px; width: 6px; height: 6px; background: var(--accent-blue); border-radius: 50%; box-shadow: 0 0 6px var(--accent-blue); animation: blinkBlue 1s infinite alternate; display: none;}
-        @keyframes blinkBlue { 0% { opacity: 1; transform: scale(1); } 100% { opacity: 0.6; transform: scale(1.15); } }
-        
-        .status-row { display: flex; align-items: center; gap: 5px;}
-        .server-status { display: inline-flex; align-items: center; gap: 3px; font-size: 7.5px; font-family: var(--font-mono); color: var(--green); font-weight: 900; letter-spacing: 0.4px;}
-        .live-dot { width: 4px; height: 4px; background: var(--green); border-radius: 50%; box-shadow: 0 0 5px var(--green); animation: blinkGreen 1.2s infinite alternate;}
-        @keyframes blinkGreen { 0% { opacity: 1; transform: scale(1.2);} 100% { opacity: 0.5; transform: scale(0.8);} }
-        .ping-meter { font-size: 7.5px; font-family: var(--font-mono); font-weight: 900; color: #94a3b8; display: flex; align-items: center; gap: 2px; margin-left: auto; letter-spacing: 0.4px;}
-        .ping-val { color: var(--accent-blue); }
+        .slot-pop { animation: slotItemPop 0.25s cubic-bezier(0.22, 1, 0.36, 1); }
+        @keyframes slotItemPop { 0% { transform: scale(0.84); opacity: 0.45; } 100% { transform: scale(1); opacity: 1; } }
 
-        .tabs { display: flex; background: rgba(5,10,15,0.95); border-radius: 4px; padding: 1.5px; border: 1px solid rgba(0,229,255,0.28); }
-        .tab-btn { padding: 2px 7px; font-size: 7.5px; font-weight: 900; color: #777; cursor: pointer; border-radius: 2.5px; border: none; background: transparent; font-family: var(--font-ui); transition: 0.25s; letter-spacing: 0.4px;}
-        .tab-btn.active { background: linear-gradient(180deg, var(--accent-blue), var(--accent-blue-dark)); color: #000; box-shadow: 0 1px 6px rgba(0,229,255,0.5); }
+        .offline-strip {
+            display: none; width: 100%; padding: 4px 9px;
+            background: rgba(11, 40, 120, 0.96); color: #FEF9C3;
+            font-size: 8px; font-weight: 700; align-items: center; justify-content: space-between;
+            border-bottom: 1px solid rgba(251, 191, 36, 0.45);
+        }
+        .offline-strip.show { display: flex; }
+        .offline-retry-link {
+            background: rgba(251, 191, 36, 0.2); border: 1px solid rgba(251, 191, 36, 0.5);
+            color: #FEF9C3; font-size: 7.5px; font-weight: 800; padding: 2px 7px; border-radius: 5px; cursor: pointer;
+        }
 
-        .btn-sleek { position: relative; overflow: hidden; height: 27px; padding: 0 10px; font-size: 11px; letter-spacing: 1px; font-family: var(--font-tall); font-weight: 900; cursor: pointer; border-radius: 4px; border: 1px solid rgba(255,215,0,0.45); background: linear-gradient(135deg, var(--primary), #FFF8DC, var(--primary)); background-size: 200% 200%; color: #000; display: flex; align-items: center; justify-content: center; text-transform: uppercase; box-shadow: 0 3px 8px rgba(0,0,0,0.85); flex-shrink: 0; animation: gradientShine 3s ease infinite, breathBtn 2.2s infinite alternate; transition: 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);}
-        .btn-sleek:active { transform: translateY(2px) scale(0.96); }
-        .btn-sleek:disabled { background: #262626; color: #777; cursor: not-allowed; animation: none; box-shadow: none; border-color: #1f1f1f;}
-        @keyframes gradientShine { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
-        @keyframes breathBtn { 0% { box-shadow: 0 3px 8px rgba(0,0,0,0.85), 0 0 6px rgba(255,215,0,0.25); } 100% { box-shadow: 0 3px 12px rgba(0,0,0,0.95), 0 0 14px rgba(255,215,0,0.65); } }
+        .cyber-hud-header {
+            width: 100%; height: 42px; border-radius: 11px; padding: 0 11px; margin-bottom: 4px;
+            border: 1px solid rgba(96, 165, 250, 0.45);
+            background: linear-gradient(90deg, rgba(11, 40, 120, 0.96), rgba(7, 25, 77, 0.97), rgba(11, 40, 120, 0.96));
+            box-shadow: 0 4px 16px rgba(2, 10, 36, 0.65), inset 0 0 14px rgba(56, 189, 248, 0.18);
+            display: flex; align-items: center; justify-content: space-between;
+            position: relative; overflow: hidden;
+        }
+        .cyber-hud-header::after {
+            content: ""; position: absolute; top: 0; left: -120%; width: 46%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(147, 197, 253, 0.2), transparent);
+            animation: hudSweep 3.2s infinite;
+        }
+        @keyframes hudSweep { 0% { left: -120%; } 65%, 100% { left: 150%; } }
 
-        .auth-container, .tool-container { width: 100%; display: flex; flex-direction: column; flex: 1; margin-top: 2px;}
+        .hud-brand-group { display: flex; align-items: center; gap: 8px; z-index: 2; }
+        .khelv-logo-img {
+            height: 28px; max-width: 122px; object-fit: contain; display: block;
+            filter: drop-shadow(0 0 9px rgba(56, 189, 248, 0.5)); transition: transform 0.2s ease;
+        }
+        .khelv-inline-img {
+            height: 17px; max-width: 74px; object-fit: contain; vertical-align: middle; display: inline-block;
+        }
+        .hud-title-text { font-family: var(--font-display); font-size: 13px; font-weight: 700; letter-spacing: 0.7px; color: var(--gold); display: inline-flex; align-items: center; gap: 5px; }
+
+        .hud-right-group { display: flex; align-items: center; gap: 6px; z-index: 2; }
+        .hud-engine-pill {
+            font-family: var(--font-mono); font-size: 7.5px; font-weight: 800;
+            padding: 2.5px 8px; border-radius: 999px;
+            background: rgba(11, 40, 120, 0.78); border: 1px solid rgba(147, 197, 253, 0.45); color: #E0F2FE;
+        }
+
+        .anim-radar-icon {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 17px; height: 17px; border-radius: 50%; border: 1px solid rgba(96, 165, 250, 0.65);
+            color: var(--primary); font-size: 9px; box-shadow: 0 0 8px var(--primary-glow);
+            animation: radarOrbit 1.8s linear infinite; flex-shrink: 0;
+        }
+        @keyframes radarOrbit {
+            0% { transform: rotate(0deg) scale(0.96); }
+            50% { transform: rotate(180deg) scale(1.08); }
+            100% { transform: rotate(360deg) scale(0.96); }
+        }
+
+        #top-panel { flex: 0 0 auto; width: 100%; z-index: 10; position: relative; padding: 5px 8px 6px 8px; background: var(--bg-panel); border-bottom: 1px solid rgba(96, 165, 250, 0.36); box-shadow: 0 8px 22px rgba(2, 10, 36, 0.85); display: flex; flex-direction: column; transition: all 0.3s ease; }
+        #bottom-panel { flex: 1; width: 100%; background: #040E2C; position: relative; z-index: 1; }
+        iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; display: block; background: #040E2C; }
+
+        .maint-card {
+            position: relative;
+            background: linear-gradient(125deg, rgba(13, 45, 122, 0.92), rgba(7, 25, 77, 0.96));
+            border: 1px solid rgba(251, 191, 36, 0.55);
+            border-radius: 9px; padding: 8px 11px; margin-top: 2px;
+            display: flex; flex-direction: column; gap: 4px; overflow: hidden;
+            box-shadow: 0 6px 18px rgba(2, 10, 36, 0.55), inset 0 0 12px rgba(56, 189, 248, 0.16);
+            animation: maintBreath 2.2s ease-in-out infinite alternate;
+        }
+        .maint-card::after {
+            content: ""; position: absolute; top: 0; left: -120%; width: 55%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(251, 191, 36, 0.16), transparent);
+            animation: maintSweep 2.8s infinite;
+        }
+        @keyframes maintBreath { 0% { border-color: rgba(251, 191, 36, 0.42); } 100% { border-color: rgba(56, 189, 248, 0.72); } }
+        @keyframes maintSweep { 0% { left: -120%; } 70%, 100% { left: 150%; } }
+        .maint-head {
+            position: relative; z-index: 2;
+            display: flex; align-items: center; justify-content: space-between; gap: 6px;
+            font-family: var(--font-display); font-size: 11px; font-weight: 700; letter-spacing: 0.4px;
+            color: #FEF9C3;
+        }
+        .maint-eta {
+            font-family: var(--font-mono); font-size: 7.5px; font-weight: 800;
+            color: #040E2C; background: linear-gradient(180deg, #FDE68A, #FBBF24);
+            padding: 2px 7px; border-radius: 999px; white-space: nowrap;
+        }
+        .maint-note {
+            position: relative; z-index: 2;
+            font-family: var(--font-ui); font-size: 9px; font-weight: 500;
+            color: #E0F2FE; line-height: 1.3;
+        }
+
+        .full-result-stage {
+            position: fixed; inset: 0; z-index: 999990; display: none;
+            align-items: center; justify-content: center; flex-direction: column;
+            background: radial-gradient(circle at center, rgba(13, 45, 122, 0.92), rgba(4, 14, 44, 0.97));
+            backdrop-filter: blur(10px); padding: 20px;
+        }
+        .full-result-stage.active { display: flex; animation: filmStageFadeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+        @keyframes filmStageFadeIn { 0% { opacity: 0; transform: scale(0.94); } 100% { opacity: 1; transform: scale(1); } }
+        .full-result-ring {
+            position: relative; min-width: 236px; max-width: 92vw; padding: 20px 24px;
+            border-radius: 18px; border: 1.5px solid var(--primary);
+            background: linear-gradient(160deg, rgba(16, 49, 130, 0.98), rgba(5, 16, 48, 0.99));
+            box-shadow: 0 12px 34px rgba(2, 10, 36, 0.75), 0 0 28px var(--primary-glow);
+            display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px;
+            overflow: hidden; animation: filmBreathZoom 1.45s ease-in-out infinite alternate;
+        }
+        @keyframes filmBreathZoom { 0% { transform: scale(0.985); } 100% { transform: scale(1.035); } }
+        .full-result-sub { font-family: var(--font-mono); font-size: 9px; font-weight: 800; letter-spacing: 0.6px; color: #BAE6FD; text-align: center; }
+        .full-result-main { font-family: var(--font-display); font-size: 32px; font-weight: 700; line-height: 1.1; letter-spacing: 1px; display: flex; align-items: center; justify-content: center; gap: 8px; text-align: center; }
+        .full-result-main img { height: 30px; }
+        .full-result-conf { font-family: var(--font-mono); font-size: 8.5px; font-weight: 800; color: var(--gold); background: rgba(251, 191, 36, 0.14); border: 1px solid rgba(251, 191, 36, 0.38); padding: 2px 9px; border-radius: 999px; }
+        .full-result-bar-wrap { width: 236px; height: 4px; border-radius: 999px; background: rgba(255, 255, 255, 0.14); overflow: hidden; margin-top: 14px; }
+        .full-result-bar-fill { height: 100%; width: 100%; background: linear-gradient(90deg, var(--primary), var(--gold), #93C5FD); transform-origin: left center; animation: threeSecShrink 3s linear forwards; }
+        @keyframes threeSecShrink { 0% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+
+        .dt-round-btn {
+            width: 24px; height: 24px; border-radius: 7px;
+            border: 1px solid rgba(147, 197, 253, 0.38); background: rgba(11, 40, 120, 0.82);
+            color: #F8FAFC; font-size: 10.5px; font-weight: 800;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; position: relative; text-decoration: none;
+            transition: transform 0.14s ease;
+        }
+        .dt-round-btn:active { transform: scale(0.9); }
+        .noti-dot { position: absolute; top: -2px; right: -2px; width: 6px; height: 6px; background: var(--gold); border-radius: 50%; display: none; }
+
+        .win-stamp { font-family: var(--font-display); font-size: 9px; font-weight: 700; color: var(--green); border: 1px solid rgba(52, 211, 153, 0.55); padding: 0.5px 7px; background: rgba(52, 211, 153, 0.14); border-radius: 999px; display: none; margin-left: 4px; }
+        .win-stamp.show { display: inline-block; animation: winGlideIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+        @keyframes winGlideIn { 0% { transform: scale(0.9); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+
+        .tabs { display: flex; background: rgba(6, 20, 62, 0.92); border-radius: 6px; padding: 1.5px; border: 1px solid rgba(96, 165, 250, 0.38); }
+        .tab-btn { padding: 2px 7px; font-size: 7.5px; font-weight: 800; color: #93C5FD; cursor: pointer; border-radius: 4px; border: none; background: transparent; font-family: var(--font-ui); transition: 0.2s; }
+        .tab-btn.active { background: linear-gradient(180deg, #38BDF8, #1D4ED8); color: #fff; }
+
+        .status-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 1px 2px 4px 2px; }
+        .server-status { display: inline-flex; align-items: center; gap: 4px; font-size: 7.5px; font-family: var(--font-mono); color: var(--primary); font-weight: 800; }
+        .live-dot { width: 5px; height: 5px; background: var(--primary); border-radius: 50%; box-shadow: 0 0 6px var(--primary-glow); animation: dotBlink 1.3s infinite alternate; }
+        @keyframes dotBlink { 0% { opacity: 1; } 100% { opacity: 0.45; } }
+        .status-divider { color: rgba(147, 197, 253, 0.32); font-size: 8px; }
+        .badge-247 { display: inline-flex; align-items: center; justify-content: center; background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(96, 165, 250, 0.42); color: #E0F2FE; font-family: var(--font-mono); font-size: 7px; font-weight: 800; padding: 0.5px 7px; border-radius: 999px; }
+        .ping-meter { font-size: 7.5px; font-family: var(--font-mono); font-weight: 700; color: #BAE6FD; display: flex; align-items: center; gap: 3px; margin-left: auto; }
+        .ping-val { color: var(--gold); }
+
+        .dt-deck-row { display: grid; grid-template-columns: repeat(4, 1fr) 1.35fr; gap: 5px; width: 100%; align-items: stretch; }
+        .dt-tile-btn { height: 40px; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; cursor: pointer; transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease; position: relative; overflow: hidden; }
+        .dt-tile-btn:active { transform: scale(0.95); }
+        .dt-tile-icon { font-size: 12px; line-height: 1; font-weight: 900; }
+        .dt-tile-lbl { font-family: var(--font-display); font-size: 10px; font-weight: 700; letter-spacing: 0.5px; line-height: 1; }
+
+        .tile-d { border: 1px solid rgba(56, 189, 248, 0.68); background: linear-gradient(180deg, rgba(37, 99, 235, 0.42), rgba(11, 40, 120, 0.94)); color: #E0F2FE; }
+        .tile-tie { border: 1px solid rgba(52, 211, 153, 0.65); background: linear-gradient(180deg, rgba(16, 185, 129, 0.28), rgba(6, 54, 68, 0.94)); color: #D1FAE5; }
+        .tile-t { border: 1px solid rgba(251, 191, 36, 0.68); background: linear-gradient(180deg, rgba(29, 78, 216, 0.38), rgba(10, 32, 92, 0.95)); color: #FEF9C3; }
+        .tile-clr { border: 1px solid rgba(147, 197, 253, 0.35); background: rgba(11, 34, 94, 0.78); color: #E2E8F0; }
+        .tile-extract { border: 1px solid #BAE6FD; background: linear-gradient(180deg, #38BDF8 0%, #1D4ED8 100%); color: #fff; box-shadow: 0 4px 14px var(--primary-glow); }
+        .tile-extract .dt-tile-lbl { font-family: var(--font-display); font-weight: 700; font-size: 10px; color: #fff; }
+        .tile-extract:disabled { background: #0B2056; color: #64748B; border-color: #1E3A8A; box-shadow: none; }
+
+        .dt-slots-strip { display: grid; grid-template-columns: auto repeat(5, 1fr) auto; gap: 4px; align-items: center; margin-top: 4px; }
+        .dt-slots-strip.hidden-area { display: none; }
+        .dt-slot-pill { height: 20px; border-radius: 5px; border: 1px solid rgba(96, 165, 250, 0.3); background: rgba(6, 20, 62, 0.88); display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 8px; font-weight: 800; color: #93C5FD; cursor: pointer; transition: transform 0.15s ease; }
+        .dt-slot-pill.d { border-color: rgba(56, 189, 248, 0.8); background: rgba(37, 99, 235, 0.34); color: #E0F2FE; }
+        .dt-slot-pill.tie { border-color: rgba(52, 211, 153, 0.75); background: rgba(16, 185, 129, 0.25); color: #A7F3D0; }
+        .dt-slot-pill.t { border-color: rgba(251, 191, 36, 0.75); background: rgba(29, 78, 216, 0.34); color: #FEF08A; }
+        .dt-calls-pill { font-family: var(--font-mono); font-size: 7px; font-weight: 800; color: var(--gold); background: rgba(11, 40, 120, 0.75); border: 1px solid rgba(251, 191, 36, 0.35); padding: 2px 5px; border-radius: 5px; white-space: nowrap; }
+
+        .dt-result-box { margin-top: 4px; height: 22px; padding: 0 10px; border-radius: 6px; border: 1px solid rgba(96, 165, 250, 0.62); background: rgba(7, 25, 77, 0.95); display: none; align-items: center; justify-content: space-between; font-family: var(--font-display); font-size: 12px; font-weight: 700; }
+        .dt-result-box.show { display: flex; animation: resultPopIn 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+        @keyframes resultPopIn { 0% { transform: scale(0.95); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+
+        .dt-log-strip {
+            display: flex; align-items: center; gap: 4px; margin-top: 4px; padding: 2.5px 7px;
+            background: rgba(7, 25, 77, 0.88); border: 1px solid rgba(96, 165, 250, 0.3);
+            border-radius: 6px; min-height: 24px;
+        }
+        .dt-wl-btn {
+            height: 17px; padding: 0 6px; border-radius: 4px; font-family: var(--font-mono);
+            font-size: 7.5px; font-weight: 800; cursor: pointer; border: 1px solid transparent;
+        }
+        .dt-wl-btn.w { background: rgba(52, 211, 153, 0.2); border-color: var(--green); color: #A7F3D0; }
+        .dt-wl-btn.l { background: rgba(248, 113, 113, 0.2); border-color: var(--red); color: #FECACA; }
+        .dt-log-dots { display: flex; gap: 3px; overflow-x: auto; align-items: center; flex: 1; }
+        .dt-log-badge {
+            width: 15px; height: 15px; border-radius: 50%; font-family: var(--font-mono);
+            font-size: 7.5px; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+        }
+        .dt-log-badge.w { background: rgba(52, 211, 153, 0.22); border: 1px solid var(--green); color: #A7F3D0; }
+        .dt-log-badge.l { background: rgba(248, 113, 113, 0.24); border: 1px solid var(--red); color: #FECACA; }
+
+        .auth-container, .tool-container { width: 100%; display: flex; flex-direction: column; margin-top: 1px; }
         .hidden { display: none !important; }
-        
-        .uid-label { text-align:center; font-size:10px; font-family:var(--font-tall); color:var(--primary); letter-spacing:1.4px; margin-bottom: 2px; font-weight: 700;}
-        .uid-auth-row { display: flex; gap: 6px; align-items: center; justify-content: center; width: 100%; max-width: 280px; margin: 2px auto 4px auto; }
-        .uid-input {
-            width: 100%; height: 28px; padding: 0 8px;
-            border-radius: 4px;
-            border: 1px solid rgba(0, 229, 255, 0.35);
-            border-bottom: 2px solid var(--accent-blue-dark);
-            background: linear-gradient(180deg, #05101A, #02050A);
-            text-align: center; color: var(--primary); font-size: 13px; font-weight: 900;
-            font-family: var(--font-mono); letter-spacing: 2px; outline: none;
-        }
-        .uid-input:focus {
-            border-color: var(--primary);
-            border-bottom-color: var(--primary);
-            box-shadow: 0 0 8px rgba(255, 215, 0, 0.25);
-        }
+        .uid-label { text-align:center; font-size:10px; font-family:var(--font-ui); color:#E0F2FE; margin-bottom: 3px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 5px; flex-wrap: wrap; }
+        .uid-auth-row { display: flex; gap: 6px; align-items: center; justify-content: center; width: 100%; max-width: 290px; margin: 1px auto 4px auto; }
+        .uid-input { width: 100%; height: 28px; padding: 0 10px; border-radius: 6px; border: 1px solid rgba(96, 165, 250, 0.45); background: rgba(6, 20, 62, 0.94); text-align: center; color: var(--gold); font-size: 12.5px; font-weight: 800; font-family: var(--font-mono); letter-spacing: 2px; outline: none; }
+        .uid-input:focus { border-color: var(--primary); }
+        .btn-sleek { height: 28px; padding: 0 11px; font-size: 9.5px; letter-spacing: 0.5px; font-family: var(--font-display); font-weight: 700; cursor: pointer; border-radius: 6px; border: 1px solid #BAE6FD; background: linear-gradient(180deg, #38BDF8 0%, #1D4ED8 100%); color: #fff; display: flex; align-items: center; justify-content: center; text-transform: uppercase; flex-shrink: 0; transition: transform 0.14s ease; }
+        .btn-sleek:active { transform: scale(0.95); }
+        .btn-sleek:disabled { background: #0B2056; color: #64748B; cursor: not-allowed; border-color: #1E3A8A; }
 
-        .deposit-box {
-            background: rgba(8, 15, 24, 0.92);
-            border: 1px solid rgba(255, 215, 0, 0.35);
-            padding: 6px 8px;
-            border-radius: 5px;
-            text-align: center;
-            margin-top: 2px;
-        }
-        .dep-title { color: var(--primary); font-family: var(--font-tall); font-weight: 700; font-size: 12px; letter-spacing: 0.8px; line-height: 1.1; margin-bottom: 2px; }
-        .dep-sub { color: #cbd5e1; font-size: 8.5px; font-family: var(--font-ui); font-weight: 600; line-height: 1.25; margin-bottom: 3px; }
-        .dep-note { color: var(--accent-blue); font-size: 8px; font-family: var(--font-mono); font-weight: 800; letter-spacing: 0.4px; margin-bottom: 5px; }
-        .dep-btn-row { display: flex; gap: 5px; justify-content: center; align-items: center; flex-wrap: wrap; }
+        .contact-admin { margin-top: 2px; text-align: center; display: flex; gap: 6px; align-items: center; justify-content: center; flex-wrap: wrap; }
+        .contact-admin span { font-size: 8.5px; color: #93C5FD; font-family: var(--font-ui); font-weight: 500; }
+        .tg-btn { display: inline-flex; align-items: center; gap: 4px; background: #1D4ED8; border: 1px solid rgba(147, 197, 253, 0.45); color: #fff; padding: 2.5px 9px; border-radius: 999px; font-size: 8px; font-weight: 700; text-decoration: none; }
 
-        .contact-admin { margin-top: 4px; text-align: center; display: flex; flex-direction: row; gap: 6px; align-items: center; justify-content: center; flex-wrap: wrap;}
-        .contact-admin span { font-size: 8px; color: #888; font-family: var(--font-mono); letter-spacing: 0.5px; font-weight: 800;}
-        .tg-btn { display: inline-flex; align-items: center; gap: 4px; background: linear-gradient(135deg, #0088cc, #005580); color: #fff; padding: 3px 9px; border-radius: 12px; font-family: var(--font-ui); font-size: 8.5px; font-weight: 800; text-decoration: none; box-shadow: 0 2px 6px rgba(0, 136, 204, 0.4); transition: 0.15s; border: 1px solid rgba(255,255,255,0.18); letter-spacing: 0.5px;}
-        .tg-btn:active { transform: scale(0.94); }
+        .omnitrix-box { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2px 6px; }
+        .omni-hint { font-family: var(--font-ui); font-size: 8.5px; color: #BAE6FD; font-weight: 600; margin-bottom: 4px; }
+        .omni-stage { display: flex; align-items: center; justify-content: center; gap: 10px; }
+        .omni-arrow { width: 24px; height: 24px; border-radius: 50%; border: 1px solid rgba(96, 165, 250, 0.45); background: rgba(11, 40, 120, 0.85); color: #F8FAFC; font-size: 10px; font-weight: 800; cursor: pointer; }
+        .omni-core-ring { width: 184px; height: 38px; border-radius: 19px; border: 1.5px solid var(--primary); background: rgba(7, 25, 77, 0.96); display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 0 16px var(--primary-glow); transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1); }
+        .omni-core-label { font-family: var(--font-display); font-size: 11.5px; font-weight: 700; color: #F8FAFC; text-align: center; line-height: 1.15; }
+        .omni-core-sub { display: block; font-family: var(--font-ui); font-size: 7.5px; font-weight: 600; color: var(--gold); }
 
-        .tool-info-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; margin-top: 1px; font-family: var(--font-mono); font-size: 8px; color: #cbd5e1; font-weight: 800; background: linear-gradient(90deg, rgba(5,15,25,0.95), rgba(2,5,10,1)); padding: 3px 7px; border-radius: 4px; border: 1px solid rgba(0,229,255,0.25); }
-        .info-col { flex: 1; }
+        .deposit-box { background: rgba(7, 25, 77, 0.94); border: 1px solid rgba(96, 165, 250, 0.45); padding: 6px 10px; border-radius: 7px; text-align: center; }
+        .dep-title { color: var(--gold); font-family: var(--font-display); font-weight: 700; font-size: 11.5px; margin-bottom: 2px; }
+        .dep-sub { color: #E0F2FE; font-family: var(--font-ui); font-size: 8.5px; font-weight: 500; margin-bottom: 5px; }
+        .dep-btn-row { display: flex; gap: 5px; justify-content: center; flex-wrap: wrap; }
 
-        .trial-banner {
-            display: none;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 4px;
-            padding: 2px 7px;
-            border-radius: 4px;
-            background: rgba(255, 215, 0, 0.08);
-            border: 1px solid rgba(255, 215, 0, 0.25);
-            font-family: var(--font-mono);
-            font-size: 7.5px;
-            font-weight: 800;
-            color: var(--primary);
-        }
+        .trial-banner { display: none; justify-content: space-between; align-items: center; margin-bottom: 3px; padding: 2px 8px; border-radius: 5px; background: rgba(11, 40, 120, 0.72); border: 1px solid rgba(96, 165, 250, 0.35); font-family: var(--font-ui); font-size: 7.5px; font-weight: 700; color: #E0F2FE; }
         .trial-banner.show { display: flex; }
-        
-        .circular-timer { position: relative; width: 15px; height: 15px; display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; margin-left: 4px; transition: all 0.25s;}
-        .timer-danger { animation: dangerBeat 0.4s infinite alternate; }
-        @keyframes dangerBeat { 0% { transform: scale(1); filter: drop-shadow(0 0 3px var(--red)); } 100% { transform: scale(1.15); filter: drop-shadow(0 0 10px var(--red)); } }
-        .circular-timer svg { position: absolute; top: 0; left: 0; transform: rotate(-90deg); width: 100%; height: 100%; }
-        .timer-bg { fill: none; stroke: rgba(255,255,255,0.1); stroke-width: 3; }
-        .timer-progress { fill: none; stroke: var(--accent-blue); stroke-width: 3; stroke-dasharray: 100; stroke-dashoffset: 0; transition: stroke-dashoffset 1s linear; stroke-linecap: round; }
-        #displayTimer { font-family: var(--font-mono); font-size: 7.5px; font-weight: 900; color: #fff; z-index: 2;}
 
-        .action-row { display: flex; gap: 6px; position: relative; width: 100%; align-items: center; justify-content: space-between; min-height: 34px;}
-        .input-group { display: flex; gap: 8px; flex: 1; justify-content: center; align-items: center; }
-        
-        .vault-wrapper { position: relative; display: flex; justify-content: center; align-items: center; width: 28px; height: 28px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #0A152A 0%, #02050A 80%); box-shadow: inset 0 2px 5px rgba(0,0,0,1), 0 2px 6px rgba(0,0,0,0.85); animation: floatIdle 3s ease-in-out infinite alternate; }
-        .vault-wrapper::before { content: ''; position: absolute; width: 114%; height: 114%; border-radius: 50%; border: 1.2px solid transparent; border-top: 1.2px solid var(--primary); border-bottom: 1.2px solid var(--accent-blue); animation: spinRight 2.5s infinite linear; }
-        .vault-wrapper img { position: relative; z-index: 2; height: 14px; }
-        
-        @keyframes floatIdle { 0% { transform: translateY(0); } 100% { transform: translateY(-2px); } }
-        @keyframes spinRight { 100% { transform: rotate(360deg); } }
+        .tool-info-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px; font-family: var(--font-mono); font-size: 7.5px; color: #BAE6FD; font-weight: 800; background: rgba(7, 25, 77, 0.92); padding: 3px 8px; border-radius: 5px; border: 1px solid rgba(96, 165, 250, 0.32); }
+        .info-col { flex: 1; }
+        .circular-timer { position: relative; width: 14px; height: 14px; display: inline-flex; align-items: center; justify-content: center; margin-left: 4px; }
+        .circular-timer svg { position: absolute; top: 0; left: 0; transform: rotate(-90deg); width: 100%; height: 100%; }
+        .timer-bg { fill: none; stroke: rgba(255,255,255,0.12); stroke-width: 3; }
+        .timer-progress { fill: none; stroke: var(--primary); stroke-width: 3; stroke-dasharray: 100; stroke-dashoffset: 0; transition: stroke-dashoffset 1s linear; stroke-linecap: round; }
+        #displayTimer { font-family: var(--font-mono); font-size: 7px; font-weight: 900; color: #fff; z-index: 2; }
+
+        .action-row { display: flex; gap: 6px; position: relative; width: 100%; align-items: center; justify-content: space-between; min-height: 34px; }
+        .input-group { display: flex; gap: 7px; flex: 1; justify-content: center; align-items: center; }
+        .vault-wrapper { position: relative; display: flex; justify-content: center; align-items: center; width: 27px; height: 27px; border-radius: 50%; background: radial-gradient(circle, rgba(56, 189, 248, 0.28), #040E2C); border: 1.5px solid var(--primary); box-shadow: 0 0 10px var(--primary-glow); }
+        .vault-wrapper img { height: 14px; }
+
+        .logic-badge {
+            font-family: var(--font-mono); font-size: 7px; font-weight: 800; color: var(--gold);
+            background: rgba(11, 40, 120, 0.78); border: 1px solid rgba(251, 191, 36, 0.38);
+            padding: 2px 6px; border-radius: 999px; white-space: nowrap;
+        }
 
         .result-display { flex: 1; height: 100%; display: none; align-items: center; justify-content: center; flex-direction: column; z-index: 5; margin: 0; }
-        .result-display.show { display: flex; animation: resultSnap 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
-        @keyframes resultSnap { 0% { transform: scale(0.3) translateY(10px); opacity: 0; } 65% { transform: scale(1.06) translateY(-3px); opacity: 1; } 100% { transform: scale(1) translateY(0); opacity: 1; } }
+        .result-display.show { display: flex; animation: resultSnap 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+        @keyframes resultSnap { 0% { transform: scale(0.94); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
 
-        .slot-container { width: 100%; max-width: 155px; height: 32px; overflow: hidden; position: relative; display: flex; justify-content: center; align-items: center; margin: 0 auto; border-radius: 4px; border: 1px solid rgba(255,215,0,0.35); background: rgba(5,10,20,0.9); }
-        .slot-container::before, .slot-container::after { content: ''; position: absolute; left: 0; width: 100%; height: 6px; z-index: 5; }
-        .slot-container::before { top: 0; background: linear-gradient(180deg, var(--bg-panel), transparent); }
-        .slot-container::after { bottom: 0; background: linear-gradient(0deg, var(--bg-panel), transparent); }
-
+        .slot-container { width: 100%; max-width: 158px; height: 32px; overflow: hidden; position: relative; display: flex; justify-content: center; align-items: center; margin: 0 auto; border-radius: 6px; border: 1px solid rgba(96, 165, 250, 0.48); background: rgba(6, 20, 62, 0.95); }
         .slot-scroll { display: flex; flex-direction: column; align-items: center; animation: scrollFast 0.2s linear infinite; }
         .slot-scroll.stop { animation: none; transform: translateY(0); }
-        .slot-item { height: 32px; display: flex; align-items: center; justify-content: center; gap: 5px; font-family: var(--font-massive); font-size: 14px; color: #fff; white-space: nowrap; }
-        .slot-item img { height: 15px; margin-left: 2px;}
-        .slot-item .big-text { color: var(--primary); text-shadow: 0 0 8px var(--primary-glow); letter-spacing: 0.8px;}
-        .slot-item .small-text { color: var(--accent-blue); text-shadow: 0 0 8px var(--accent-blue-glow); letter-spacing: 0.8px;}
-
+        .slot-item { height: 32px; display: flex; align-items: center; justify-content: center; gap: 5px; font-family: var(--font-display); font-size: 13px; font-weight: 700; color: #fff; white-space: nowrap; }
+        .slot-item img { height: 14px; margin-left: 2px; }
+        .slot-item .big-text { color: var(--gold); }
+        .slot-item .small-text { color: var(--primary); }
         @keyframes scrollFast { 0% { transform: translateY(0); } 100% { transform: translateY(-224px); } }
 
-        .shockwave { position: absolute; width: 32px; height: 32px; border: 2.5px solid var(--primary); border-radius: 50%; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0); opacity: 0; }
-        .shockwave.explode { animation: shock 0.6s ease-out forwards; }
-        @keyframes shock { 0% { transform: translate(-50%, -50%) scale(0); opacity: 1; border-width: 8px;} 100% { transform: translate(-50%, -50%) scale(2.8); opacity: 0; border-width: 0px;} }
+        .hack-anim-box { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; }
+        .hack-text { font-family: var(--font-mono); font-size: 7.5px; color: #E0F2FE; font-weight: 700; margin-top: 2px; text-align: center; }
 
-        .hack-anim-box { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; position: relative; z-index: 2;}
-        .hack-text { font-family: var(--font-mono); font-size: 7.5px; color: #fff; text-shadow: 0 0 6px var(--primary); letter-spacing: 1px; font-weight: 800; margin-top: 2px; text-align: center; }
-        .glitch-text { animation: glitchText 0.3s infinite; }
-        @keyframes glitchText { 0% { opacity:1; } 50% { opacity:0.8; color:var(--primary); } 100% { opacity:1; } }
-        
-        .spinner { display: inline-block; width: 11px; height: 11px; border: 2px solid rgba(0,0,0,0.45); border-top-color: #000; border-radius: 50%; animation: spin 0.7s linear infinite; margin-right: 4px; }
+        .history-box { display: flex; align-items: center; gap: 5px; margin-top: 4px; padding: 3px 8px; background: rgba(7, 25, 77, 0.9); border: 1px solid rgba(96, 165, 250, 0.32); border-radius: 6px; overflow-x: auto; min-height: 28px; }
+        .history-label { font-family: var(--font-display); font-size: 9px; font-weight: 700; color: var(--gold); white-space: nowrap; margin-right: 2px; }
+        .telemetry-pill { margin-left: auto; font-family: var(--font-mono); font-size: 7px; font-weight: 800; color: #E0F2FE; background: rgba(11, 40, 120, 0.78); border: 1px solid rgba(96, 165, 250, 0.36); border-radius: 999px; padding: 1px 6px; white-space: nowrap; flex-shrink: 0; }
+        .hist-num-img { width: 19px; height: 19px; border-radius: 50%; padding: 1.5px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; animation: slotItemPop 0.25s ease; }
+        .hist-num-img img { width: 100%; height: 100%; object-fit: contain; }
+        .hist-w-img { background: rgba(52, 211, 153, 0.2); border: 1px solid var(--green); }
+        .hist-l-img { background: rgba(248, 113, 113, 0.24); border: 1px solid var(--red); }
+
+        #toast { position: fixed; top: 10px; left: 50%; transform: translateX(-50%) translateY(-16px); background: #0B2878; color: #F8FAFC; border: 1px solid rgba(96, 165, 250, 0.6); padding: 6px 13px; border-radius: 8px; font-weight: 700; font-size: 8.5px; z-index: 999999; transition: 0.28s ease; font-family: var(--font-ui); opacity: 0; width: max-content; max-width: 92vw; text-align: center; box-shadow: 0 8px 20px rgba(2, 10, 36, 0.75); }
+        #toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+        .noti-modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(2, 10, 36, 0.84); z-index: 999999; display: none; justify-content: center; align-items: center; backdrop-filter: blur(6px); }
+        .noti-modal { background: #07194D; border: 1px solid rgba(96, 165, 250, 0.48); width: 86%; max-width: 290px; border-radius: 10px; padding: 13px; }
+        .noti-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(96, 165, 250, 0.28); padding-bottom: 6px; margin-bottom: 8px; }
+        .noti-title { color: var(--gold); font-family: var(--font-display); font-size: 12.5px; font-weight: 700; display: inline-flex; align-items: center; gap: 5px; }
+        .close-noti { color: #93C5FD; font-size: 15px; cursor: pointer; }
+        .noti-body { color: #E0F2FE; font-family: var(--font-ui); font-size: 10px; line-height: 1.45; }
+        .req-code-box { margin-top: 8px; padding: 7px; border-radius: 6px; background: rgba(4, 14, 44, 0.85); border: 1px dashed rgba(251, 191, 36, 0.5); text-align: center; font-family: var(--font-mono); font-size: 8.5px; display: none; }
+        .req-code-num { font-size: 15px; font-weight: 900; color: var(--green); letter-spacing: 2.5px; margin: 3px 0; }
+        .spinner { display: inline-block; width: 10px; height: 10px; border: 2px solid rgba(255, 255, 255, 0.35); border-top-color: #fff; border-radius: 50%; animation: spin 0.7s linear infinite; margin-right: 4px; }
         @keyframes spin { 100% { transform: rotate(360deg); } }
 
-        #toast { position: fixed; top: 8px; left: 50%; transform: translateX(-50%) translateY(-16px) scale(0.95); background: rgba(5, 10, 20, 0.98); color: #fff; padding: 5px 12px; border-radius: 4px; font-weight: 900; font-size: 9px; border: 1px solid var(--accent-blue); z-index: 999999; transition: 0.3s ease; font-family: var(--font-mono); opacity: 0; box-shadow: 0 6px 18px rgba(0,0,0,1); letter-spacing: 0.8px; width: max-content; max-width: 92vw; text-align: center; }
-        #toast.show { transform: translateX(-50%) translateY(0) scale(1); opacity: 1; }
-        
-        .noti-modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 999999; display: none; justify-content: center; align-items: center; backdrop-filter: blur(6px); }
-        .noti-modal { background: linear-gradient(180deg, rgba(10,20,35,0.98), rgba(2,5,10,1)); border: 1.5px solid var(--primary); width: 86%; max-width: 280px; border-radius: 8px; padding: 12px; box-shadow: 0 15px 40px rgba(0,0,0,1); }
-        .noti-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(0,229,255,0.3); padding-bottom: 5px; margin-bottom: 8px; }
-        .noti-title { color: var(--primary); font-family: var(--font-tall); font-size: 14px; font-weight: 700; letter-spacing: 0.8px;}
-        .close-noti { color: #888; font-size: 16px; font-weight: 900; cursor: pointer; line-height: 1;}
-        .noti-body { color: #e2e8f0; font-family: var(--font-ui); font-size: 10.5px; line-height: 1.45; font-weight: 600; max-height: 140px; overflow-y: auto;}
-
-        .req-code-box {
-            margin-top: 8px; padding: 6px; border-radius: 5px;
-            background: rgba(0,0,0,0.75); border: 1px dashed var(--primary);
-            text-align: center; font-family: var(--font-mono); font-size: 9px; color: #cbd5e1;
-            display: none;
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
         }
-        .req-code-num {
-            font-size: 15px; font-weight: 900; color: var(--green);
-            letter-spacing: 2.5px; margin: 3px 0;
-        }
-
-        .history-box { display: flex; align-items: center; gap: 5px; margin-top: 5px; padding: 4px 8px; background: rgba(5,10,15,0.85); border: 1px solid rgba(0,229,255,0.2); border-radius: 5px; overflow-x: auto; min-height: 30px; }
-        .history-label { font-family: var(--font-massive); font-size: 9.5px; color: var(--primary); letter-spacing: 0.8px; white-space: nowrap; margin-right: 3px; }
-        
-        .hist-num-img {
-            width: 20px; height: 20px; border-radius: 50%; padding: 1.5px;
-            flex-shrink: 0; display: flex; align-items: center; justify-content: center;
-            animation: popInHDR 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-        .hist-num-img img { width: 100%; height: 100%; object-fit: contain; }
-
-        .hist-w-img {
-            background: radial-gradient(circle, rgba(0,255,127,0.25), rgba(0,60,30,0.85));
-            border: 1px solid var(--green); box-shadow: 0 0 6px var(--green-glow);
-        }
-        .hist-w-img img { filter: drop-shadow(0 0 3px var(--green-glow)); }
-
-        .hist-l-img {
-            background: radial-gradient(circle, rgba(255,51,51,0.3), rgba(90,0,0,0.9));
-            border: 1px solid var(--red); box-shadow: 0 0 6px var(--red-glow);
-        }
-        .hist-l-img img { filter: drop-shadow(0 0 3px var(--red-glow)) hue-rotate(-10deg) saturate(1.4); }
-
-        @keyframes popInHDR { 0% { transform: scale(0) rotate(12deg); opacity: 0; } 100% { transform: scale(1) rotate(0); opacity: 1; } }
     </style>
 </head>
 <body class="app-fade-in">
 
+    <div id="fullResultStage" class="full-result-stage" onclick="dismissFullResultNow()">
+        <div class="full-result-ring" id="fullResultRing">
+            <div class="full-result-sub" id="fullResultSub">[SIGNAL] MARKET CALL</div>
+            <div class="full-result-main" id="fullResultMain">🐉 DRAGON</div>
+            <div class="full-result-conf" id="fullResultConf">PROBABILITY • 74%</div>
+        </div>
+        <div class="full-result-bar-wrap">
+            <div class="full-result-bar-fill" id="fullResultBarFill"></div>
+        </div>
+    </div>
+
     <div id="notiModal" class="noti-modal-overlay">
         <div class="noti-modal">
             <div class="noti-header">
-                <div class="noti-title">SYSTEM ALERT</div>
+                <div class="noti-title"><img src="khelv.png" alt="Khelv" class="khelv-inline-img" onerror="this.style.display='none'"> V2 PANEL FEED</div>
                 <div class="close-noti" onclick="closeNoti()">✕</div>
             </div>
-            <div class="noti-body" id="notiMessageText">No new messages from Admin.</div>
-            
-            <div style="margin-top: 10px; padding-top: 8px; border-top: 1px solid rgba(0,229,255,0.25);">
-                <button class="btn-sleek" style="width: 100%; height: 26px; font-size: 10px;" onclick="Engine.requestExportHistory()">REQUEST TO EXPORT MY HISTORY</button>
+            <div class="noti-body" id="notiMessageText">No new signal note from Admin right now.</div>
+            <div style="margin-top: 10px; padding-top: 8px; border-top: 1px solid rgba(96, 165, 250, 0.28);">
+                <button class="btn-sleek" style="width: 100%;" onclick="SoundFX.click(); Engine.requestExportHistory()">REQUEST EXPORT CODE</button>
                 <div id="reqCodeBox" class="req-code-box">
-                    <div>4-DIGIT REQUEST CODE:</div>
+                    <div>4-Digit Export Code:</div>
                     <div id="reqCodeDisplay" class="req-code-num">----</div>
-                    <div style="font-size:8px; color:#94a3b8;">Send this code to Admin to get your PDF.</div>
+                    <div style="font-size:8px; color:#93C5FD;">Share this code with Admin to get your PDF report.</div>
                 </div>
             </div>
         </div>
     </div>
 
     <div id="top-panel">
-        <div class="top-header stagger-1">
-            <div class="header-left">
-                <div class="brand-row">
-                    <div class="brand-container">
-                        <div class="brand-crown">👑</div>
-                        <div class="brand-khelv">Khelv</div>
-                        <div class="brand-win">WIN</div>
-                        <div id="winStamp" class="win-stamp">WIN</div>
+        <div class="offline-strip" id="offlineStrip">
+            <span id="offlineMsgText">[NET] Connection lost. Retrying automatically...</span>
+            <button class="offline-retry-link" onclick="SoundFX.click(); retryConnectionNow()">Retry Now</button>
+        </div>
+
+        <div class="cyber-hud-header">
+            <div class="hud-brand-group">
+                <img src="khelv.png" alt="Khelv" class="khelv-logo-img" id="topKhelvLogo" onerror="this.style.display='none'; document.getElementById('khelvFallbackText').style.display='inline';">
+                <span id="khelvFallbackText" style="display:none; font-family:var(--font-display); font-weight:700; color:var(--gold); font-size:14px;">Khelv</span>
+                <span class="hud-title-text" id="hudScreenTitle">• V2 PANEL</span>
+            </div>
+            <div class="hud-right-group">
+                <span class="hud-engine-pill" id="hudEngineTag">PROB: 72%</span>
+                <button class="dt-round-btn hidden" id="hudBackBtn" title="Switch Game Mode" onclick="SoundFX.slide(-1); Omnitrix.reopenSelector()">↩</button>
+                <button class="dt-round-btn" title="Signal Alerts" onclick="SoundFX.click(); openNoti()">🔔<span class="noti-dot" id="notiDot"></span></button>
+            </div>
+        </div>
+
+        <div class="status-row">
+            <div class="server-status"><div class="live-dot"></div> <span id="connStatusLabel">[LIVE] Market Node</span></div>
+            <span class="status-divider">|</span>
+            <div class="badge-247">24/7 Active</div>
+            <div class="ping-meter">Ping: <span class="ping-val" id="pingValue">21ms</span></div>
+        </div>
+
+        <!-- 1. UID AUTH -->
+        <div id="authScreen" class="auth-container">
+            <div class="uid-label" id="uidPromptLabel">
+                <span>Connect your</span>
+                <img src="khelv.png" alt="Khelv" class="khelv-inline-img" onerror="this.style.display='none'">
+                <span>Game UID (5–8 digits)</span>
+            </div>
+            <div class="uid-auth-row">
+                <input type="text" inputmode="numeric" maxlength="10" id="uidInput" class="uid-input" placeholder="GAME UID"
+                    onkeydown="if(event.key === 'Enter'){ SoundFX.click(); Auth.verify(); } else if(event.key && event.key.length === 1 && /[0-9]/.test(event.key)) SoundFX.type(event.key);"
+                    oninput="this.value = this.value.replace(/[^0-9]/g, '');">
+                <button id="authBtn" class="btn-sleek" style="width: 84px;" onclick="SoundFX.click(); Auth.verify()">CONNECT</button>
+            </div>
+            <div class="contact-admin">
+                <span>Need UID approval or help?</span>
+                <a href="https://t.me/nse_dev" target="_blank" class="tg-btn" onclick="SoundFX.click()">Message @nse_dev</a>
+            </div>
+        </div>
+
+        <!-- 2. GAME SELECT -->
+        <div id="omnitrixScreen" class="auth-container hidden">
+            <div class="omnitrix-box">
+                <div class="omni-hint">Select game mode to load game link inside frame</div>
+                <div class="omni-stage">
+                    <button class="omni-arrow" onclick="SoundFX.slide(-1); Omnitrix.slide(-1)">◀</button>
+                    <div class="omni-core-ring" id="omniCoreRing" onclick="SoundFX.click(); Omnitrix.activateSelected()">
+                        <div class="omni-core-label" id="omniCoreText">⚡ WINGO SMART ⚡<span class="omni-core-sub">Tap to select mode</span></div>
                     </div>
-                    
-                    <div class="controls-row">
-                        <div class="noti-btn" onclick="openNoti()">🔔 <div class="noti-dot" id="notiDot"></div></div>
-                        <div class="tabs" id="timeframeTabs">
-                            <button class="tab-btn" id="btn-30s" onclick="Engine.switchMode('30s')">30S</button>
-                            <button class="tab-btn active" id="btn-1m" onclick="Engine.switchMode('1m')">1M</button>
+                    <button class="omni-arrow" onclick="SoundFX.slide(1); Omnitrix.slide(1)">▶</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. DEPOSIT SCREEN -->
+        <div id="depositScreen" class="auth-container hidden">
+            <div class="deposit-box">
+                <div class="dep-title">FREE TRIAL COMPLETED</div>
+                <div class="dep-sub" id="depSubText">Aapka free trial khatam ho gaya hai. Deposit karke screenshot <b>@nse_dev</b> ko bhejein.</div>
+                <div class="dep-btn-row">
+                    <button class="btn-sleek" style="height:22px;font-size:8px;" onclick="SoundFX.click(); Auth.openDepositFrame()">DEPOSIT</button>
+                    <a href="https://t.me/nse_dev" target="_blank" class="tg-btn" onclick="SoundFX.click()">Send Proof @nse_dev</a>
+                    <button class="btn-sleek" style="height:22px;font-size:8px;" onclick="SoundFX.click(); location.reload()">RETRY</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. DRAGON TIGER CONSOLE -->
+        <div id="dtScreen" class="tool-container hidden">
+            <div id="dtMaintBox" class="maint-card hidden">
+                <div class="maint-head">
+                    <span>⏳ DRAGON TIGER MAINTENANCE</span>
+                    <span class="maint-eta" id="dtMaintEta">ETA: Soon</span>
+                </div>
+                <div class="maint-note" id="dtMaintNote">Signal node paused by Admin.</div>
+            </div>
+
+            <div id="dtActiveControls">
+                <div class="trial-banner" id="dtTrialBanner">
+                    <span>Free Trial Active</span>
+                    <span id="dtTrialLeftText" style="color: var(--gold);">10 Left</span>
+                </div>
+
+                <div class="dt-deck-row">
+                    <button class="dt-tile-btn tile-d" onclick="SoundFX.type('D'); DtPattern.pushResult('D')">
+                        <span class="dt-tile-icon">🐉</span>
+                        <span class="dt-tile-lbl">D</span>
+                    </button>
+                    <button class="dt-tile-btn tile-tie" onclick="SoundFX.type('T'); DtPattern.pushResult('TIE')">
+                        <span class="dt-tile-icon">🤝</span>
+                        <span class="dt-tile-lbl">TIE</span>
+                    </button>
+                    <button class="dt-tile-btn tile-t" onclick="SoundFX.type('G'); DtPattern.pushResult('T')">
+                        <span class="dt-tile-icon">🐅</span>
+                        <span class="dt-tile-lbl">T</span>
+                    </button>
+                    <button class="dt-tile-btn tile-clr" onclick="SoundFX.slide(-1); DtPattern.clearAll()">
+                        <span class="dt-tile-icon">↺</span>
+                        <span class="dt-tile-lbl">CLR</span>
+                    </button>
+                    <button class="dt-tile-btn tile-extract" id="btnDtExtract" onclick="SoundFX.click(); DtPattern.runExtract()">
+                        <span class="dt-tile-icon">✦</span>
+                        <span class="dt-tile-lbl" id="btnDtExtractLbl">EXTRACT</span>
+                    </button>
+                </div>
+
+                <div class="dt-slots-strip" id="dtSlotsStrip">
+                    <span class="anim-radar-icon">🐉</span>
+                    <div id="dtSlotsGrid" style="display:contents;"></div>
+                    <span class="dt-calls-pill" id="dtCallsBadge">Calls: 0</span>
+                </div>
+
+                <div class="dt-result-box" id="dtResultBox">
+                    <span id="dtResultText">🐉 DRAGON</span>
+                    <span style="font-family:var(--font-mono);font-size:7.5px;color:#E0F2FE;" id="dtResultMeta">PROB: 72%</span>
+                </div>
+
+                <div class="dt-log-strip">
+                    <button class="dt-wl-btn w" onclick="SoundFX.click(); DtPattern.logOutcome('W')">+W</button>
+                    <button class="dt-wl-btn l" onclick="SoundFX.click(); DtPattern.logOutcome('L')">+L</button>
+                    <div class="dt-log-dots" id="dtLogDots"></div>
+                    <span class="telemetry-pill" id="dtTelemetry">0W-0L (0%)</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. WINGO CONSOLE -->
+        <div id="wingoScreen" class="tool-container hidden">
+            <div id="wingoMaintBox" class="maint-card hidden">
+                <div class="maint-head">
+                    <span>⏳ WINGO MAINTENANCE</span>
+                    <span class="maint-eta" id="wingoMaintEta">ETA: Soon</span>
+                </div>
+                <div class="maint-note" id="wingoMaintNote">Signal node paused by Admin.</div>
+            </div>
+
+            <div id="wingoActiveControls">
+                <div class="tool-info-row">
+                    <div class="info-col" style="text-align:left;">ID: <span id="displayPeriod" style="color:#fff;">Sync...</span></div>
+                    <div class="info-col" style="text-align:center;"><span id="trialsDisplay" style="color:var(--gold);">Wingo AI</span></div>
+                    <div class="info-col" style="text-align:right;display:flex;justify-content:flex-end;align-items:center;">
+                        <div class="tabs" id="timeframeTabs" style="margin-right:5px;">
+                            <button class="tab-btn" id="btn-30s" onclick="SoundFX.click(); Engine.switchMode('30s')">30S</button>
+                            <button class="tab-btn active" id="btn-1m" onclick="SoundFX.click(); Engine.switchMode('1m')">1M</button>
+                        </div>
+                        <div id="winStamp" class="win-stamp">WIN</div>
+                        TMR:
+                        <div class="circular-timer" id="timerWrapper">
+                            <svg viewBox="0 0 36 36">
+                                <path class="timer-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                <path class="timer-progress" id="timerCircle" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                            </svg>
+                            <span id="displayTimer">00</span>
                         </div>
                     </div>
                 </div>
-                <div class="status-row">
-                    <div class="server-status"><div class="live-dot"></div> <span id="serverStatusText">SERVER ONLINE</span></div>
-                    <div class="badge-247">24/7 ACTIVE</div>
-                    <div class="ping-meter">PING: <span class="ping-val" id="pingValue">42ms</span></div>
+
+                <div class="trial-banner" id="trialBanner">
+                    <span id="trialModeText">Free Trial Active</span>
+                    <span id="trialLeftText" style="color: var(--gold);">10 Left</span>
                 </div>
-            </div>
-        </div>
 
-        <div id="authScreen" class="auth-container stagger-2">
-            <div class="uid-label" id="uidPromptLabel">ENTER GAME UID (5-8 DIGITS)</div>
-            <div class="uid-auth-row">
-                <input type="text" inputmode="numeric" maxlength="10" id="uidInput" class="uid-input" placeholder="GAME UID" oninput="this.value = this.value.replace(/[^0-9]/g, '');">
-                <button id="authBtn" class="btn-sleek" style="width: 82px; animation: none;" onclick="Auth.verify()">CONNECT</button>
-            </div>
-
-            <div class="contact-admin">
-                <span>NEED APPROVAL?</span>
-                <a href="https://t.me/nse_dev" target="_blank" class="tg-btn">
-                    <svg viewBox="0 0 24 24" width="11" height="11" fill="#fff"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.14.18-.357.295-.6.295-.002 0-.003 0-.005 0l.213-3.054 5.56-5.022c.24-.213-.054-.334-.373-.121l-6.869 4.326-2.96-.924c-.64-.203-.658-.64.135-.954l11.566-4.458c.538-.196 1.006.128.832.94z"/></svg>
-                    @nse_dev
-                </a>
-            </div>
-        </div>
-
-        <div id="depositScreen" class="auth-container hidden">
-            <div class="deposit-box">
-                <div class="dep-title" id="depTitleText">I HOPE YOUR TRIAL WAS GOOD!</div>
-                <div class="dep-sub" id="depSubText">Aapka free trial complete ho gaya. Aage khelne ke liye deposit karein aur screenshot <b>@nse_dev</b> ko bhejein.</div>
-                <div class="dep-note">SEND DEPOSIT SCREENSHOT TO @nse_dev</div>
-                <div class="dep-btn-row">
-                    <button class="btn-sleek" style="height: 22px; padding: 0 8px; font-size: 9.5px; animation: none;" onclick="Auth.openDepositFrame()">DEPOSIT</button>
-                    <a href="https://t.me/nse_dev" target="_blank" class="tg-btn" style="padding: 2.5px 8px; font-size: 8px;">SCREENSHOT @nse_dev</a>
-                    <button class="btn-sleek" style="height: 22px; padding: 0 8px; font-size: 9.5px; animation: none;" onclick="location.reload()">RETRY</button>
-                </div>
-            </div>
-        </div>
-        
-        <div id="toolScreen" class="tool-container hidden">
-            <div class="tool-info-row stagger-2">
-                <div class="info-col" style="text-align: left; font-family: var(--font-massive); font-size: 9.5px; font-weight: 400; letter-spacing: 0.6px;">ID: <span id="displayPeriod" style="font-family: var(--font-mono); font-size: 10px; font-weight: 900; color: #fff;">SYNC...</span></div>
-                
-                <div class="info-col" style="text-align: center;"><span id="trialsDisplay" style="color:var(--primary); font-family: var(--font-tall); font-size: 11.5px; letter-spacing: 0.8px;">PDF FILE</span></div>
-                
-                <div class="info-col" style="text-align: right; display: flex; justify-content: flex-end; align-items: center; font-family: var(--font-massive); font-size: 9.5px; font-weight: 400; letter-spacing: 0.6px;">
-                    TMR: 
-                    <div class="circular-timer" id="timerWrapper">
-                        <svg viewBox="0 0 36 36"><path class="timer-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" /><path class="timer-progress" id="timerCircle" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" /></svg>
-                        <span id="displayTimer">00</span>
+                <div class="action-row">
+                    <div class="input-group" id="input-group">
+                        <span class="anim-radar-icon">✦</span>
+                        <input type="hidden" id="in-n1"><input type="hidden" id="in-n2">
+                        <div class="vault-wrapper"><img id="disp-n1" src="" style="display:none;"></div>
+                        <span style="color:var(--gold);font-weight:900;font-size:13px;">+</span>
+                        <div class="vault-wrapper"><img id="disp-n2" src="" style="display:none;"></div>
+                        <span class="logic-badge" id="wingoLogicHint">PROB: 70%</span>
                     </div>
+                    <div id="out-size" class="result-display"></div>
+                    <button class="btn-sleek" id="btnAnalyze" style="width:74px;" onclick="SoundFX.click(); Engine.analyze()">EXTRACT</button>
                 </div>
-            </div>
-
-            <div class="trial-banner" id="trialBanner">
-                <span id="trialModeText">TRIAL MODE ACTIVE</span>
-                <span id="trialLeftText" style="color: var(--accent-blue);">10 LEFT</span>
-            </div>
-            
-            <div class="action-row stagger-3">
-                <div class="input-group" id="input-group">
-                    <input type="hidden" id="in-n1"><input type="hidden" id="in-n2">
-                    <div class="vault-wrapper"><img id="disp-n1" src="" style="display: none;"></div>
-                    <span style="color: var(--primary); font-weight: 900; font-size: 15px; font-family: var(--font-massive);">+</span>
-                    <div class="vault-wrapper"><img id="disp-n2" src="" style="display: none;"></div>
+                <div class="history-box" id="history-container">
+                    <div class="history-label">LOGS:</div>
                 </div>
-                
-                <div id="out-size" class="result-display"></div>
-                <button class="btn-sleek" id="btnAnalyze" style="width: 72px;" onclick="Engine.analyze()">EXTRACT</button>
-            </div>
-
-            <div class="history-box stagger-3" id="history-container">
-                <div class="history-label">LOGS:</div>
             </div>
         </div>
     </div>
 
     <div id="bottom-panel">
-        <iframe id="main-frame" src="" sandbox="allow-scripts allow-same-origin allow-forms allow-popups" referrerpolicy="no-referrer"></iframe>
+        <iframe id="main-frame" src="" loading="eager" allow="autoplay; fullscreen; clipboard-write; encrypted-media"></iframe>
     </div>
 
     <div id="toast">Message</div>
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
-        import { getDatabase, ref, get, set, update, increment, onValue, push } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-database.js";
+        import { getDatabase, ref, get, set, update, increment, onValue, push, remove, onDisconnect } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-database.js";
+
+        window.SoundFX = class {
+            static ctx = null;
+
+            static getCtx() {
+                if(!this.ctx) {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    if(AudioCtx) this.ctx = new AudioCtx();
+                }
+                if(this.ctx && this.ctx.state === "suspended") {
+                    this.ctx.resume().catch(() => {});
+                }
+                return this.ctx;
+            }
+
+            static click() {
+                try {
+                    const ctx = this.getCtx();
+                    if(!ctx) return;
+                    const now = ctx.currentTime;
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = "triangle";
+                    osc.frequency.setValueAtTime(560, now);
+                    osc.frequency.exponentialRampToValueAtTime(880, now + 0.045);
+                    gain.gain.setValueAtTime(0.08, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.055);
+                } catch(e) {}
+            }
+
+            static slide(dir = 1) {
+                try {
+                    const ctx = this.getCtx();
+                    if(!ctx) return;
+                    const now = ctx.currentTime;
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = "sine";
+                    const startFreq = dir >= 0 ? 340 : 620;
+                    const endFreq = dir >= 0 ? 640 : 320;
+                    osc.frequency.setValueAtTime(startFreq, now);
+                    osc.frequency.exponentialRampToValueAtTime(endFreq, now + 0.09);
+                    gain.gain.setValueAtTime(0.075, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.095);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.1);
+                } catch(e) {}
+            }
+
+            static type(ch = "") {
+                try {
+                    const ctx = this.getCtx();
+                    if(!ctx) return;
+                    const now = ctx.currentTime;
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    const code = String(ch).charCodeAt(0) || 53;
+                    const pitch = 420 + ((code % 12) * 32);
+                    osc.type = "sine";
+                    osc.frequency.setValueAtTime(pitch, now);
+                    osc.frequency.exponentialRampToValueAtTime(pitch * 1.15, now + 0.032);
+                    gain.gain.setValueAtTime(0.06, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.036);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.04);
+                } catch(e) {}
+            }
+
+            static signal() {
+                try {
+                    const ctx = this.getCtx();
+                    if(!ctx) return;
+                    const now = ctx.currentTime;
+                    [523.25, 659.25, 783.99].forEach((freq, idx) => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.type = "triangle";
+                        const t0 = now + idx * 0.065;
+                        osc.frequency.setValueAtTime(freq, t0);
+                        gain.gain.setValueAtTime(0.075, t0);
+                        gain.gain.exponentialRampToValueAtTime(0.001, t0 + 0.14);
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        osc.start(t0);
+                        osc.stop(t0 + 0.15);
+                    });
+                } catch(e) {}
+            }
+        };
 
         const B64 = {
             cfg: "eyJhcGlLZXkiOiJBSXphU3lBSmszRTVJdGN6N0RVLW9wX2Jxd2dxU29ibUQ4cmZOcTgiLCJhdXRoRG9tYWluIjoic2lra2ltYWl0b29sLmZpcmViYXNlYXBwLmNvbSIsImRhdGFiYXNlVVJMIjoiaHR0cHM6Ly9zaWtraW1haXRvb2wtZGVmYXVsdC1ydGRiLmFzaWEtc291dGhlYXN0MS5maXJlYmFzZWRhdGFiYXNlLmFwcCIsInByb2plY3RJZCI6InNpa2tpbWFpdG9vbCJ9",
@@ -387,9 +674,12 @@
             ipApi: "aHR0cHM6Ly9hcGkuaXBpZnkub3JnP2Zvcm1hdD1qc29u",
             g1m: "aHR0cHM6Ly9kcmF3LmFyLWxvdHRlcnkwMS5jb20vV2luR28vV2luR29fMU0vR2V0SGlzdG9yeUlzc3VlUGFnZS5qc29u",
             g30s: "aHR0cHM6Ly9kcmF3LmFyLWxvdHRlcnkwMS5jb20vV2luR28vV2luR29fMzBTL0dldEhpc3RvcnlJc3N1ZVBhZ2UuanNvbg==",
-            defGame: "aHR0cHM6Ly93d3cucmF4aS5pbmZvLyMvcmVnaXN0ZXI/aW52aXRhdGlvbkNvZGU9ODg5ODgxMDE0NDY=",
-            defDep: "aHR0cHM6Ly93d3cucmF4aXdpbi5jbHViLyMvd2FsbGV0L1JlY2hhcmdl"
+            defDep: "aHR0cHM6Ly93d3cua2hlbHYxOC5jb20vIy93YWxsZXQvUmVjaGFyZ2U="
         };
+
+        const REGISTER_OPEN_URL = "https://www.khelv18.com/#/register?invitationCode=92849422661";
+        const DEFAULT_DT_URL = "https://www.khelv18.com/#/home";
+        const DEFAULT_WINGO_URL = "https://www.khelv18.com/#/saasLottery/WinGo?gameCode=WinGo_1M&lottery=WinGo";
 
         function dec(s) { return atob(s); }
 
@@ -398,33 +688,310 @@
         const db = getDatabase(app);
         const DB_PATHS = { '30s': dec(B64.p30s), '1m': dec(B64.p1m) };
 
-        document.getElementById('main-frame').src = dec(B64.defGame);
+        const OMNITRIX_GAMES = [
+            { id: "wingo", name: "⚡ WINGO SMART ⚡" },
+            { id: "dt", name: "🐉 DRAGON • TIGER 🐅" }
+        ];
 
+        let omniIndex = 0;
         let currentPrediction = "";
         let currentPeriod = "";
-        let globalPdfDate = "PDF FILE";
+        let globalPdfDate = "Wingo AI";
         let globalDepositLink = dec(B64.defDep);
+        let globalOpenLink = REGISTER_OPEN_URL;
+        let selectedGameId = null;
         let uidMinDigits = 5;
         let uidMaxDigits = 8;
         let currentUid = "";
         let isTrialSession = false;
         let currentIpKey = "";
         let currentFpKey = "";
+        let uidVerifiedFlag = false;
+        let dtSlots = ["", "", "", "", ""];
+        let dtNextState = false;
+        let dtCallsCount = 0;
+        let dtLogs = [];
+        let dtStats = { W: 0, L: 0 };
+        let fullResultTimer = null;
+
+        let gamesControl = {
+            wingo: { maintenance: false, eta: "2 Days", prob: "74%", link: DEFAULT_WINGO_URL, note: "Wingo signal node active.", setAt: 0 },
+            dt: { maintenance: false, eta: "2 Days", prob: "72%", link: DEFAULT_DT_URL, note: "Dragon Tiger signal node active.", setAt: 0 }
+        };
+
+        function setFrameSrcIfChanged(url) {
+            const frame = document.getElementById('main-frame');
+            if(!frame || !url) return;
+            if(frame.src !== url) {
+                frame.src = url;
+            }
+        }
+
+        setFrameSrcIfChanged(globalOpenLink);
+
+        function parseEtaDurationMs(etaStr) {
+            const raw = String(etaStr || "").trim().toLowerCase();
+            if(!raw) return 0;
+
+            let totalMs = 0;
+            const dayMatch = raw.match(/(\d+(?:\.\d+)?)\s*(?:d|day|days|din)/);
+            const hrMatch = raw.match(/(\d+(?:\.\d+)?)\s*(?:h|hr|hrs|hour|hours|ghanta|ghante)/);
+            const minMatch = raw.match(/(\d+(?:\.\d+)?)\s*(?:m|min|mins|minute|minutes)/);
+            const secMatch = raw.match(/(\d+(?:\.\d+)?)\s*(?:s|sec|secs|second|seconds)/);
+
+            if(dayMatch) totalMs += parseFloat(dayMatch[1]) * 86400000;
+            if(hrMatch) totalMs += parseFloat(hrMatch[1]) * 3600000;
+            if(minMatch) totalMs += parseFloat(minMatch[1]) * 60000;
+            if(secMatch) totalMs += parseFloat(secMatch[1]) * 1000;
+
+            if(totalMs === 0 && /^\d+(?:\.\d+)?$/.test(raw)) {
+                totalMs = parseFloat(raw) * 86400000;
+            }
+            return totalMs;
+        }
+
+        function formatLiveCountdown(remainingMs) {
+            const safeMs = Math.max(0, remainingMs);
+            const totalSec = Math.floor(safeMs / 1000);
+            const days = Math.floor(totalSec / 86400);
+            const hrs = Math.floor((totalSec % 86400) / 3600);
+            const mins = Math.floor((totalSec % 3600) / 60);
+            const secs = totalSec % 60;
+
+            const hStr = String(hrs).padStart(2, '0');
+            const mStr = String(mins).padStart(2, '0');
+            const sStr = String(secs).padStart(2, '0');
+
+            if(days > 0) return `${days}d ${hStr}:${mStr}:${sStr}`;
+            return `${hStr}:${mStr}:${sStr}`;
+        }
+
+        function getFormattedEtaText(cfg) {
+            if(!cfg || !cfg.eta) return "ETA: Soon";
+            const durMs = parseEtaDurationMs(cfg.eta);
+            if(durMs > 0) {
+                const startTs = parseInt(cfg.setAt || cfg.updatedAt || Date.now(), 10);
+                const endTs = startTs + durMs;
+                const remMs = endTs - Date.now();
+                if(remMs <= 0) return "ETA: Live Soon";
+                return `LIVE IN ${formatLiveCountdown(remMs)}`;
+            }
+            return `ETA: ${cfg.eta}`;
+        }
+
+        function loadSelectedGameLink(gameId) {
+            if(gameId === "dt") {
+                const u = (gamesControl.dt?.link && gamesControl.dt.link.trim()) ? gamesControl.dt.link.trim() : DEFAULT_DT_URL;
+                setFrameSrcIfChanged(u);
+            } else if(gameId === "wingo") {
+                let u = (gamesControl.wingo?.link && gamesControl.wingo.link.trim()) ? gamesControl.wingo.link.trim() : DEFAULT_WINGO_URL;
+                if(u.includes("WinGo_")) {
+                    u = u.replace(/WinGo_(?:30S|1M)/i, Engine.activeMode === '30s' ? 'WinGo_30S' : 'WinGo_1M');
+                }
+                setFrameSrcIfChanged(u);
+            } else {
+                setFrameSrcIfChanged(globalOpenLink || REGISTER_OPEN_URL);
+            }
+        }
+
+        function applyGameMaintenanceUI(gameId) {
+            const cfg = gamesControl[gameId] || {};
+            const isMaint = Boolean(cfg.maintenance);
+            const etaLabel = getFormattedEtaText(cfg);
+            const probLabel = cfg.prob ? `PROB: ${cfg.prob}` : "PROB: 72%";
+            const tagEl = document.getElementById('hudEngineTag');
+            if(tagEl) {
+                tagEl.innerText = isMaint ? etaLabel : probLabel;
+                tagEl.style.color = isMaint ? "#FDE68A" : "#E0F2FE";
+            }
+
+            if(gameId === "dt") {
+                document.getElementById('dtMaintBox').classList.toggle('hidden', !isMaint);
+                document.getElementById('dtActiveControls').classList.toggle('hidden', isMaint);
+                document.getElementById('dtMaintEta').innerText = etaLabel;
+                document.getElementById('dtMaintNote').innerText = cfg.note || "Under maintenance by Admin.";
+            } else if(gameId === "wingo") {
+                document.getElementById('wingoMaintBox').classList.toggle('hidden', !isMaint);
+                document.getElementById('wingoActiveControls').classList.toggle('hidden', isMaint);
+                document.getElementById('wingoMaintEta').innerText = etaLabel;
+                document.getElementById('wingoMaintNote').innerText = cfg.note || "Under maintenance by Admin.";
+            }
+        }
+
+        function setHudHeader(htmlTitle, tag, showBack = false) {
+            const tEl = document.getElementById('hudScreenTitle');
+            const gEl = document.getElementById('hudEngineTag');
+            const bEl = document.getElementById('hudBackBtn');
+            if(tEl) tEl.innerHTML = htmlTitle || "• V2 PANEL";
+            if(gEl && tag) gEl.innerText = tag;
+            if(bEl) bEl.classList.toggle('hidden', !showBack);
+        }
+
+        function triggerFilmGlide() {
+            document.body.classList.remove('film-glide');
+            void document.body.offsetWidth;
+            document.body.classList.add('film-glide');
+            setTimeout(() => document.body.classList.remove('film-glide'), 1100);
+        }
+
+        function setOfflineBanner(isOffline, msg = "[NET] Connection lost. Check your network.") {
+            const strip = document.getElementById('offlineStrip');
+            const msgEl = document.getElementById('offlineMsgText');
+            const connLabel = document.getElementById('connStatusLabel');
+            if(strip && msgEl) {
+                msgEl.innerText = msg;
+                strip.classList.toggle('show', isOffline);
+            }
+            if(connLabel) {
+                connLabel.innerText = isOffline ? "[OFFLINE] Node" : "[LIVE] Market Node";
+                connLabel.style.color = isOffline ? "var(--red)" : "var(--primary)";
+            }
+        }
+
+        window.retryConnectionNow = function() {
+            if(!navigator.onLine) return Util.toast("[NET] Internet connection is off.");
+            setOfflineBanner(false);
+            Engine.syncPeriodFromAPI();
+            Util.toast("[SYNC] Connection refreshed.");
+        };
+
+        window.addEventListener("offline", () => setOfflineBanner(true, "[NET] Offline mode. Reconnect when ready."));
+        window.addEventListener("online", () => {
+            setOfflineBanner(false);
+            Engine.syncPeriodFromAPI();
+            Util.toast("[NET] Back online.");
+        });
+
+        window.showThreeSecFullResult = function(subLabel, mainHtml, confText = "PROBABILITY • 74%", accentHex = "#38BDF8") {
+            SoundFX.signal();
+            const stage = document.getElementById('fullResultStage');
+            const ring = document.getElementById('fullResultRing');
+            const subEl = document.getElementById('fullResultSub');
+            const mainEl = document.getElementById('fullResultMain');
+            const confEl = document.getElementById('fullResultConf');
+            const barEl = document.getElementById('fullResultBarFill');
+
+            if(!stage || !ring || !subEl || !mainEl || !barEl) return;
+            if(fullResultTimer) clearTimeout(fullResultTimer);
+
+            ring.style.borderColor = accentHex;
+            ring.style.boxShadow = `0 12px 34px rgba(2, 10, 36, 0.75), 0 0 28px ${accentHex}`;
+            subEl.innerText = subLabel || "[SIGNAL] MARKET CALL";
+            mainEl.innerHTML = mainHtml;
+            if(confEl) confEl.innerText = confText;
+
+            barEl.style.animation = "none";
+            void barEl.offsetWidth;
+            barEl.style.animation = "threeSecShrink 3s linear forwards";
+
+            stage.classList.remove("active");
+            void stage.offsetWidth;
+            stage.classList.add("active");
+
+            fullResultTimer = setTimeout(() => {
+                stage.classList.remove("active");
+            }, 3000);
+        };
+
+        window.dismissFullResultNow = function() {
+            if(fullResultTimer) clearTimeout(fullResultTimer);
+            const stage = document.getElementById('fullResultStage');
+            if(stage) stage.classList.remove("active");
+        };
+
+        window.WingoSmartLogic = class {
+            static predict(n1Val, n2Val, dbRawVal = null) {
+                const n1 = parseInt(n1Val, 10);
+                const n2 = parseInt(n2Val, 10);
+                const sum = n1 + n2;
+                const diff = Math.abs(n1 - n2);
+                const bothEven = (n1 % 2 === 0) && (n2 % 2 === 0);
+                const bothOdd = (n1 % 2 !== 0) && (n2 % 2 !== 0);
+
+                const adminProb = parseInt(String(gamesControl.wingo?.prob || "72").replace(/[^0-9]/g, ""), 10) || 72;
+                let weightedBig = 50;
+                let trendReason = "MARKET FLOW";
+                let confScore = adminProb;
+
+                if(dbRawVal && !String(dbRawVal).includes("UNSET")) {
+                    const upper = String(dbRawVal).toUpperCase();
+                    weightedBig += upper.includes("BIG") ? 17 : -17;
+                    trendReason = "PATTERN + VECTOR";
+                    confScore += 4;
+                }
+
+                if(sum >= 11) {
+                    weightedBig += 15;
+                    trendReason = "HIGH-SUM BREAKOUT";
+                    confScore += 3;
+                } else if(sum <= 6) {
+                    weightedBig -= 15;
+                    trendReason = "LOW-SUM PULLBACK";
+                    confScore += 3;
+                }
+
+                if(bothEven) {
+                    weightedBig += 7;
+                    if(trendReason === "MARKET FLOW") trendReason = "EVEN-PAIR SURGE";
+                } else if(bothOdd) {
+                    weightedBig -= 7;
+                    if(trendReason === "MARKET FLOW") trendReason = "ODD-PAIR SHIFT";
+                }
+
+                if(diff >= 5) {
+                    weightedBig = weightedBig >= 50 ? weightedBig - 5 : weightedBig + 5;
+                    trendReason = "DELTA REVERSAL";
+                }
+
+                const isBig = weightedBig >= 50;
+                const baseSize = isBig ? "BIG" : "SMALL";
+                const pool = isBig ? [5, 6, 7, 8, 9] : [0, 1, 2, 3, 4];
+                const conf = `PROB: ${Math.min(84, Math.max(63, confScore))}%`;
+
+                let selectedNums = [];
+                if(dbRawVal) {
+                    const numMatches = [...String(dbRawVal).matchAll(/\[(\d+)\]/g)].map(m => parseInt(m[1], 10));
+                    if(numMatches.length >= 2) {
+                        selectedNums = [numMatches[0], numMatches[1]];
+                    } else if(numMatches.length === 1) {
+                        const firstNum = numMatches[0];
+                        const rem = pool.filter(x => x !== firstNum);
+                        selectedNums = [firstNum, rem[Math.floor(Math.random() * rem.length)]];
+                    }
+                }
+                if(selectedNums.length < 2) {
+                    const idxA = (sum + diff) % pool.length;
+                    const idxB = (idxA + 2) % pool.length;
+                    selectedNums = [pool[idxA], pool[idxB]];
+                }
+
+                return { isBig, baseSize, nums: selectedNums, conf, ruleTag: trendReason };
+            }
+        };
 
         function setCleanPdfDateLabel() {
             document.getElementById('trialsDisplay').innerText = globalPdfDate;
         }
 
         function updateTrialBanner(usedCount, maxTrials) {
-            const banner = document.getElementById('trialBanner');
+            const left = Math.max(0, maxTrials - usedCount);
+            const wingoBanner = document.getElementById('trialBanner');
+            const dtBanner = document.getElementById('dtTrialBanner');
+
             if(!isTrialSession) {
-                banner.classList.remove('show');
+                if(wingoBanner) wingoBanner.classList.remove('show');
+                if(dtBanner) dtBanner.classList.remove('show');
                 return;
             }
-            const left = Math.max(0, maxTrials - usedCount);
-            document.getElementById('trialModeText').innerText = "TRIAL MODE ACTIVE";
-            document.getElementById('trialLeftText').innerText = `${left} TRIALS LEFT`;
-            banner.classList.add('show');
+            if(wingoBanner) {
+                document.getElementById('trialModeText').innerText = "Free Trial Active";
+                document.getElementById('trialLeftText').innerText = `${left} Left`;
+                wingoBanner.classList.add('show');
+            }
+            if(dtBanner) {
+                document.getElementById('dtTrialLeftText').innerText = `${left} Left`;
+                dtBanner.classList.add('show');
+            }
         }
 
         function hashString(str) {
@@ -448,9 +1015,7 @@
                 ctx.fillStyle = '#069';
                 ctx.fillText('KV-FP-9', 6, 4);
                 return c.toDataURL().slice(-32);
-            } catch(e) {
-                return 'nocanvas';
-            }
+            } catch(e) { return 'nocanvas'; }
         }
 
         function getDeviceToken() {
@@ -481,9 +1046,7 @@
             try {
                 const res = await fetch(dec(B64.ipApi));
                 const data = await res.json();
-                if(data && data.ip) {
-                    return data.ip.replace(/[^a-zA-Z0-9]/g, '_');
-                }
+                if(data && data.ip) return data.ip.replace(/[^a-zA-Z0-9]/g, '_');
             } catch(e) {}
             return "IP_" + getDeviceFingerprint();
         }
@@ -492,282 +1055,493 @@
             const devToken = getDeviceToken();
             const fpKey = getDeviceFingerprint();
             const ipKey = await getClientIpKey();
-
             const [ipSnap, fpSnap, devSnap] = await Promise.all([
                 get(ref(db, 'blacklist_ips/' + ipKey)),
                 get(ref(db, 'blacklist_devices/' + fpKey)),
                 get(ref(db, 'blacklist_devices/' + devToken))
             ]);
-
             if (ipSnap.exists() || fpSnap.exists() || devSnap.exists()) {
-                document.body.innerHTML = `
-                    <div style="height:100vh;width:100vw;background:#02050A;color:#FF3333;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;font-family:'Fira Code',monospace;">
-                        <div style="font-size:22px;font-weight:900;letter-spacing:1.5px;margin-bottom:8px;">ACCESS BLACKLISTED</div>
-                        <div style="font-size:11px;color:#cbd5e1;max-width:340px;line-height:1.5;margin-bottom:12px;">
-                            Your IP or Device has been blacklisted by Admin. You cannot open or use this tool.
-                        </div>
-                        <div style="font-size:9px;color:#94a3b8;">REF: ${fpKey} | ${ipKey}</div>
-                    </div>
-                `;
+                document.body.innerHTML = `<div style="height:100vh;width:100vw;background:#040E2C;color:#F87171;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;font-family:'Inter',sans-serif;"><div style="font-size:18px;font-weight:900;margin-bottom:6px;">[BLOCKED] Access Restricted</div><div style="font-size:11px;color:#E0F2FE;">This device or IP has been blacklisted by Admin.</div></div>`;
                 throw new Error("BLACKLISTED");
             }
         }
 
-        window.openNoti = function() { document.getElementById('notiModal').style.display = 'flex'; document.getElementById('notiDot').style.display = 'none'; }
-        window.closeNoti = function() { document.getElementById('notiModal').style.display = 'none'; }
-        
+        function renderDtSlots(popIdx = -1) {
+            const wrap = document.getElementById('dtSlotsGrid');
+            const badge = document.getElementById('dtCallsBadge');
+            if(badge) badge.innerText = `Calls: ${dtCallsCount}`;
+            if(!wrap) return;
+            wrap.innerHTML = dtSlots.map((v, i) => {
+                const cls = v === 'D' ? 'd' : (v === 'TIE' ? 'tie' : (v === 'T' ? 't' : ''));
+                const label = v === 'D' ? '🐉 D' : (v === 'T' ? '🐅 T' : (v || (i + 1)));
+                const popCls = i === popIdx ? 'slot-pop' : '';
+                return `<div class="dt-slot-pill ${cls} ${popCls}" onclick="SoundFX.type('X'); DtPattern.clearSlot(${i})">${label}</div>`;
+            }).join('');
+        }
+
+        function setDtResultMode(showResult) {
+            const slotsEl = document.getElementById('dtSlotsStrip');
+            const resBox = document.getElementById('dtResultBox');
+            if(showResult) {
+                slotsEl.classList.add('hidden-area');
+                resBox.classList.add('show');
+            } else {
+                resBox.classList.remove('show');
+                slotsEl.classList.remove('hidden-area');
+            }
+        }
+
+        window.DtPattern = class {
+            static pushResult(code) {
+                if(gamesControl.dt?.maintenance) return Util.toast("[MAINT] Dragon Tiger is under maintenance.");
+                if(dtNextState) return Util.toast("[LOCKED] Tap NEXT or CLR first for new sequence.");
+                const idx = dtSlots.findIndex(x => x === "");
+                if(idx === -1) {
+                    const strip = document.getElementById('dtSlotsStrip');
+                    if(strip) {
+                        strip.classList.remove('full-shake');
+                        void strip.offsetWidth;
+                        strip.classList.add('full-shake');
+                    }
+                    return Util.toast("[ERR] 5 slots full! Press CLR or EXTRACT.");
+                }
+                dtSlots[idx] = code;
+                renderDtSlots(idx);
+            }
+            static clearSlot(i) {
+                dtSlots[i] = "";
+                renderDtSlots();
+            }
+            static clearAll() {
+                dtSlots = ["", "", "", "", ""];
+                dtNextState = false;
+                document.getElementById('btnDtExtractLbl').innerText = "EXTRACT";
+                setDtResultMode(false);
+                renderDtSlots();
+            }
+            static logOutcome(type) {
+                if(type === 'W') dtStats.W++;
+                else dtStats.L++;
+                dtLogs.push(type);
+                if(dtLogs.length > 14) dtLogs.shift();
+                this.renderDtLogs();
+            }
+            static renderDtLogs() {
+                const dots = document.getElementById('dtLogDots');
+                const tel = document.getElementById('dtTelemetry');
+                if(dots) {
+                    dots.innerHTML = dtLogs.map(t => `<span class="dt-log-badge ${t === 'W' ? 'w' : 'l'}">${t}</span>`).join('');
+                    dots.scrollLeft = dots.scrollWidth;
+                }
+                if(tel) {
+                    const total = dtStats.W + dtStats.L;
+                    const wr = total > 0 ? Math.round((dtStats.W / total) * 100) : 0;
+                    tel.innerText = `${dtStats.W}W-${dtStats.L}L (${wr}%)`;
+                }
+            }
+            static predictFrom5(arr) {
+                const seq = arr.filter(Boolean).map(x => String(x).toUpperCase());
+                const last = seq[seq.length - 1] || "D";
+                const prev = seq[seq.length - 2] || last;
+                const l3 = seq.slice(-3).join("");
+                const l4 = seq.slice(-4).join("");
+                const baseProb = parseInt(String(gamesControl.dt?.prob || "72").replace(/[^0-9]/g, ""), 10) || 72;
+
+                if(l3 === "DDD") return { pick: "DRAGON", emoji: "🐉", rule: "3x D BREAKOUT", conf: `PROB: ${Math.min(84, baseProb + 5)}%` };
+                if(l3 === "TTT") return { pick: "TIGER", emoji: "🐅", rule: "3x T BREAKOUT", conf: `PROB: ${Math.min(84, baseProb + 5)}%` };
+                if(l4 === "DTDT") return { pick: "DRAGON", emoji: "🐉", rule: "CHOP SIGNAL", conf: `PROB: ${Math.min(81, baseProb + 2)}%` };
+                if(l4 === "TDTD") return { pick: "TIGER", emoji: "🐅", rule: "CHOP SIGNAL", conf: `PROB: ${Math.min(81, baseProb + 2)}%` };
+                if(last === "D" && prev === "T") return { pick: "DRAGON", emoji: "🐉", rule: "TREND SHIFT", conf: `PROB: ${baseProb}%` };
+                if(last === "T" && prev === "D") return { pick: "TIGER", emoji: "🐅", rule: "TREND SHIFT", conf: `PROB: ${baseProb}%` };
+                const dCnt = seq.filter(x => x === "D").length;
+                const tCnt = seq.filter(x => x === "T").length;
+                return dCnt >= tCnt
+                    ? { pick: "DRAGON", emoji: "🐉", rule: `D LEAD (${dCnt}/${tCnt})`, conf: `PROB: ${Math.max(63, baseProb - 2)}%` }
+                    : { pick: "TIGER", emoji: "🐅", rule: `T LEAD (${tCnt}/${dCnt})`, conf: `PROB: ${Math.max(63, baseProb - 2)}%` };
+            }
+            static async runExtract() {
+                if(gamesControl.dt?.maintenance) return Util.toast("[MAINT] Dragon Tiger is under maintenance.");
+                await enforceBlacklist();
+                if(dtNextState) {
+                    this.clearAll();
+                    return;
+                }
+                if(dtSlots.filter(Boolean).length < 5) {
+                    return Util.toast("[INPUT] Fill all 5 slots with D, TIE, or T.");
+                }
+
+                let maxTrials = 10;
+                if(isTrialSession) {
+                    const setSnap = await get(ref(db, 'settings/free_trials'));
+                    maxTrials = parseInt(setSnap.val() || 10);
+                    const fpKey = currentFpKey || getDeviceFingerprint();
+                    const ipKey = currentIpKey || await getClientIpKey();
+                    const [fpSnap, ipSnap] = await Promise.all([
+                        get(ref(db, 'trial_locks/' + fpKey)),
+                        get(ref(db, 'trial_ips/' + ipKey))
+                    ]);
+                    const maxUsed = Math.max(
+                        parseInt(fpSnap.val()?.trials_used || 0),
+                        parseInt(ipSnap.val()?.trials_used || 0)
+                    );
+                    if(maxUsed >= maxTrials) {
+                        Auth.showTrialOverScreen("Aapka free trial complete ho chuka hai. Deposit karke screenshot <b>@nse_dev</b> ko bhejein.");
+                        return;
+                    }
+                }
+
+                const btn = document.getElementById('btnDtExtract');
+                btn.disabled = true;
+                document.getElementById('btnDtExtractLbl').innerText = "SCAN...";
+
+                setTimeout(async () => {
+                    const res = this.predictFrom5(dtSlots);
+                    dtCallsCount++;
+                    const rText = document.getElementById('dtResultText');
+                    const rMeta = document.getElementById('dtResultMeta');
+                    const colorHex = res.pick === "DRAGON" ? "#38BDF8" : "#FBBF24";
+
+                    rText.innerText = `${res.emoji} ${res.pick}`;
+                    rText.style.color = colorHex;
+                    rMeta.innerText = `${res.rule} • ${res.conf}`;
+                    setDtResultMode(true);
+
+                    triggerFilmGlide();
+
+                    showThreeSecFullResult(
+                        `[DT SIGNAL] ${res.rule} (${dtSlots.join("-")})`,
+                        `<span style="color:${colorHex};">${res.emoji} ${res.pick}</span>`,
+                        res.conf,
+                        colorHex
+                    );
+
+                    if(isTrialSession) {
+                        const fpKey = currentFpKey || getDeviceFingerprint();
+                        const ipKey = currentIpKey || await getClientIpKey();
+                        const [fpSnap, ipSnap] = await Promise.all([
+                            get(ref(db, 'trial_locks/' + fpKey)),
+                            get(ref(db, 'trial_ips/' + ipKey))
+                        ]);
+                        const nextCount = Math.max(
+                            parseInt(fpSnap.val()?.trials_used || 0),
+                            parseInt(ipSnap.val()?.trials_used || 0)
+                        ) + 1;
+                        await Promise.all([
+                            update(ref(db, 'trial_locks/' + fpKey), { trials_used: nextCount, uid: currentUid, lastIp: ipKey, last_active: Date.now() }),
+                            update(ref(db, 'trial_ips/' + ipKey), { trials_used: nextCount, uid: currentUid, fingerprint: fpKey, last_active: Date.now() })
+                        ]);
+                        updateTrialBanner(nextCount, maxTrials);
+                    }
+
+                    dtNextState = true;
+                    btn.disabled = false;
+                    document.getElementById('btnDtExtractLbl').innerText = "NEXT";
+                }, 750);
+            }
+        };
+
+        window.Omnitrix = class {
+            static renderDial() {
+                const g = OMNITRIX_GAMES[omniIndex];
+                const cfg = gamesControl[g.id] || {};
+                const statusSub = cfg.maintenance
+                    ? `${getFormattedEtaText(cfg)}`
+                    : `PROB: ${cfg.prob || "72%"} • Tap to launch`;
+                document.getElementById('omniCoreText').innerHTML = `${g.name}<span class="omni-core-sub">${statusSub}</span>`;
+            }
+            static slide(dir) {
+                omniIndex = (omniIndex + dir + OMNITRIX_GAMES.length) % OMNITRIX_GAMES.length;
+                this.renderDial();
+            }
+            static reopenSelector() {
+                if(!uidVerifiedFlag) return;
+                selectedGameId = null;
+                document.body.classList.remove("theme-dt");
+                document.getElementById('dtScreen').classList.add('hidden');
+                document.getElementById('wingoScreen').classList.add('hidden');
+                document.getElementById('omnitrixScreen').classList.remove('hidden');
+                setHudHeader(`• V2 PANEL`, "Game Dial", false);
+                this.renderDial();
+            }
+            static activateSelected() {
+                const g = OMNITRIX_GAMES[omniIndex];
+                selectedGameId = g.id;
+                const isDt = g.id === "dt";
+                document.body.classList.toggle("theme-dt", isDt);
+                document.getElementById('omnitrixScreen').classList.add('hidden');
+
+                loadSelectedGameLink(g.id);
+
+                if(isDt) {
+                    setHudHeader(`• V2 PANEL`, null, true);
+                    document.getElementById('wingoScreen').classList.add('hidden');
+                    document.getElementById('dtScreen').classList.remove('hidden');
+                    applyGameMaintenanceUI("dt");
+                    DtPattern.clearAll();
+                    DtPattern.renderDtLogs();
+                } else {
+                    setHudHeader(`• V2 PANEL`, null, true);
+                    document.getElementById('dtScreen').classList.add('hidden');
+                    document.getElementById('wingoScreen').classList.remove('hidden');
+                    applyGameMaintenanceUI("wingo");
+                    setCleanPdfDateLabel();
+                    Engine.switchMode('1m');
+                    Engine.startTimer();
+                }
+                triggerFilmGlide();
+                Util.toast(`[SYNC] ${g.name} loaded.`);
+            }
+        };
+
+        window.openNoti = function() { document.getElementById('notiModal').style.display = 'flex'; const d = document.getElementById('notiDot'); if(d) d.style.display = 'none'; }
+        window.closeNoti = function() { SoundFX.click(); document.getElementById('notiModal').style.display = 'none'; }
+
         document.addEventListener("DOMContentLoaded", async () => {
+            if(!navigator.onLine) setOfflineBanner(true);
             await enforceBlacklist();
-            onValue(ref(db, 'settings'), snap => { 
+            selectedGameId = null;
+            setFrameSrcIfChanged(globalOpenLink);
+            setHudHeader(`• V2 PANEL`, "UID Access", false);
+
+            onValue(ref(db, 'games_control'), snap => {
                 if(snap.exists()) {
-                    let settings = snap.val();
-                    if(settings.force_link) document.getElementById('main-frame').src = settings.force_link; 
-                    if(settings.deposit_link) globalDepositLink = settings.deposit_link;
-                    if(settings.uid_min_digits) uidMinDigits = Math.max(1, parseInt(settings.uid_min_digits));
-                    if(settings.uid_max_digits) uidMaxDigits = Math.max(uidMinDigits, parseInt(settings.uid_max_digits));
-                    document.getElementById('uidPromptLabel').innerText = `ENTER GAME UID (${uidMinDigits}-${uidMaxDigits} DIGITS)`;
-                    document.getElementById('uidInput').maxLength = uidMaxDigits;
-                    if(settings.admin_message) {
-                        let currentMsg = document.getElementById('notiMessageText').innerText;
-                        if(currentMsg !== settings.admin_message) {
-                            document.getElementById('notiMessageText').innerText = settings.admin_message;
-                            document.getElementById('notiDot').style.display = 'block'; 
-                        }
+                    const gc = snap.val();
+                    if(gc.wingo) gamesControl.wingo = { ...gamesControl.wingo, ...gc.wingo };
+                    if(gc.dt) gamesControl.dt = { ...gamesControl.dt, ...gc.dt };
+                    if(selectedGameId === 'dt') {
+                        applyGameMaintenanceUI("dt");
+                    } else if(selectedGameId === 'wingo') {
+                        applyGameMaintenanceUI("wingo");
+                    } else if(!document.getElementById('omnitrixScreen').classList.contains('hidden')) {
+                        Omnitrix.renderDial();
                     }
-                    if(settings.pdf_date) {
-                        globalPdfDate = "PDF FILE " + settings.pdf_date.toUpperCase();
-                        setCleanPdfDateLabel();
+                }
+            });
+
+            onValue(ref(db, 'settings'), snap => {
+                if(!snap.exists()) return;
+                const s = snap.val();
+                if(s.force_link && String(s.force_link).trim()) {
+                    globalOpenLink = String(s.force_link).trim();
+                    if(!selectedGameId) {
+                        setFrameSrcIfChanged(globalOpenLink);
                     }
+                }
+                if(s.deposit_link) globalDepositLink = s.deposit_link;
+                if(s.uid_min_digits) uidMinDigits = Math.max(1, parseInt(s.uid_min_digits));
+                if(s.uid_max_digits) uidMaxDigits = Math.max(uidMinDigits, parseInt(s.uid_max_digits));
+                document.getElementById('uidPromptLabel').innerHTML = `<span>Connect your</span> <img src="khelv.png" alt="Khelv" class="khelv-inline-img" onerror="this.style.display='none'"> <span>Game UID (${uidMinDigits}–${uidMaxDigits} digits)</span>`;
+                document.getElementById('uidInput').maxLength = uidMaxDigits;
+                if(s.admin_message) {
+                    document.getElementById('notiMessageText').innerText = s.admin_message;
+                    const d = document.getElementById('notiDot'); if(d) d.style.display = 'block';
+                }
+                if(s.pdf_date) {
+                    globalPdfDate = "Pattern " + String(s.pdf_date).toUpperCase();
+                    setCleanPdfDateLabel();
                 }
             });
         });
 
         setInterval(() => {
-            const pElement = document.getElementById('pingValue');
-            if(pElement) pElement.innerText = (Math.floor(Math.random() * (45 - 15 + 1)) + 15) + "ms";
-        }, 3000);
+            if(selectedGameId === 'dt') {
+                applyGameMaintenanceUI("dt");
+            } else if(selectedGameId === 'wingo') {
+                applyGameMaintenanceUI("wingo");
+            } else if(!document.getElementById('omnitrixScreen').classList.contains('hidden')) {
+                Omnitrix.renderDial();
+            }
+        }, 1000);
+
+        setInterval(() => {
+            const p = document.getElementById('pingValue');
+            if(p) p.innerText = (Math.floor(Math.random() * 25) + 15) + "ms";
+            if(uidVerifiedFlag) {
+                update(ref(db, 'active_sessions/' + getDeviceToken()), { last_active: Date.now() }).catch(() => {});
+            }
+        }, 15000);
 
         window.Util = class {
-            static toast(msg) { 
-                const t = document.getElementById("toast"); t.innerText = msg; 
-                if(msg.includes("ERROR") || msg.includes("INVALID") || msg.includes("OFFLINE") || msg.includes("WAITING") || msg.includes("MAINTENANCE") || msg.includes("FAILED") || msg.includes("CREATE NEW") || msg.includes("BOUND") || msg.includes("EXPIRED")) {
-                    t.style.borderColor = "var(--red)"; t.style.color = "#fff"; t.style.background = "linear-gradient(135deg, rgba(200,0,0,0.95), rgba(50,0,0,1))";
+            static toast(msg) {
+                const t = document.getElementById("toast");
+                t.innerText = msg;
+                if(msg.includes("[ERR]") || msg.includes("[MAINT]") || msg.includes("[LOCKED]") || msg.includes("[NET]") || msg.includes("disabled") || msg.includes("expired") || msg.includes("bound")) {
+                    t.style.background = "rgba(127, 29, 29, 0.96)";
+                    t.style.borderColor = "rgba(248, 113, 113, 0.6)";
+                    t.style.color = "#FEF2F2";
                 } else {
-                    t.style.borderColor = "var(--primary-dark)"; t.style.color = "#000"; t.style.background = "linear-gradient(135deg, #FFD700, #B8860B)";
+                    t.style.background = "#0B2878";
+                    t.style.borderColor = "rgba(96, 165, 250, 0.6)";
+                    t.style.color = "#FEF9C3";
                 }
-                t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 3000); 
+                t.classList.add("show");
+                setTimeout(() => t.classList.remove("show"), 2600);
             }
         };
 
         window.Auth = class {
-            static openDepositFrame() {
-                document.getElementById('main-frame').src = globalDepositLink;
-            }
-
-            static showTrialOverScreen(customMsg = "") {
+            static openDepositFrame() { setFrameSrcIfChanged(globalDepositLink); }
+            static showTrialOverScreen(msg) {
+                selectedGameId = null;
                 document.getElementById('authScreen').classList.add('hidden');
-                document.getElementById('toolScreen').classList.add('hidden');
+                document.getElementById('omnitrixScreen').classList.add('hidden');
+                document.getElementById('dtScreen').classList.add('hidden');
+                document.getElementById('wingoScreen').classList.add('hidden');
                 document.getElementById('depositScreen').classList.remove('hidden');
-                if(customMsg) {
-                    document.getElementById('depSubText').innerHTML = customMsg;
-                }
-                document.getElementById('main-frame').src = globalDepositLink;
+                setHudHeader(`• V2 PANEL`, "Trial Ended", false);
+                if(msg) document.getElementById('depSubText').innerHTML = msg;
+                setFrameSrcIfChanged(globalDepositLink);
             }
-
             static async verify() {
+                if(!navigator.onLine) {
+                    setOfflineBanner(true);
+                    return Util.toast("[NET] Internet connection check karein.");
+                }
                 await enforceBlacklist();
                 const uid = document.getElementById('uidInput').value.trim();
-                const minD = uidMinDigits;
-                const maxD = uidMaxDigits;
-                const uidRegex = new RegExp(`^\\d{${minD},${maxD}}$`);
-
-                if(!uidRegex.test(uid)) {
-                    return Util.toast(`ENTER VALID UID (${minD} TO ${maxD} DIGITS)`);
-                }
+                const re = new RegExp(`^\\d{${uidMinDigits},${uidMaxDigits}}$`);
+                if(!re.test(uid)) return Util.toast(`[INPUT] Enter a valid ${uidMinDigits}–${uidMaxDigits} digit UID.`);
 
                 const btn = document.getElementById('authBtn');
                 btn.innerHTML = '<span class="spinner"></span>';
                 btn.disabled = true;
 
                 try {
-                    const settingsSnap = await get(ref(db, 'settings'));
-                    const settings = settingsSnap.val() || {};
-                    if(settings.maintenance_mode === true) {
+                    const sSnap = await get(ref(db, 'settings'));
+                    const s = sSnap.val() || {};
+                    if(s.maintenance_mode === true) {
                         btn.innerText = "CONNECT"; btn.disabled = false;
-                        return Util.toast("SYSTEM MAINTENANCE. TRY LATER!");
+                        return Util.toast("[MAINT] System is under maintenance.");
                     }
-
-                    const maxTrials = parseInt(settings.free_trials || 10);
+                    const maxTrials = parseInt(s.free_trials || 10);
                     const myDevice = getDeviceToken();
                     const fpKey = getDeviceFingerprint();
                     const ipKey = await getClientIpKey();
-                    currentIpKey = ipKey;
-                    currentFpKey = fpKey;
-                    currentUid = uid;
+                    currentIpKey = ipKey; currentFpKey = fpKey; currentUid = uid;
 
                     const uidSnap = await get(ref(db, 'approved_uids/' + uid));
                     if(uidSnap.exists()) {
                         const uData = uidSnap.val();
-                        if(uData.active === false) {
-                            btn.innerText = "CONNECT"; btn.disabled = false;
-                            return Util.toast("UID DISABLED BY ADMIN");
-                        }
+                        if(uData.active === false) { btn.innerText = "CONNECT"; btn.disabled = false; return Util.toast("[ERR] This UID is disabled."); }
                         if(uData.expireAt && Date.now() > uData.expireAt) {
                             btn.innerText = "CONNECT"; btn.disabled = false;
-                            this.showTrialOverScreen("Aapki UID validity expire ho chuki hai. Renew karne ke liye deposit karein aur screenshot <b>@nse_dev</b> ko bhejein.");
-                            return;
+                            await remove(ref(db, 'active_sessions/' + myDevice)).catch(() => {});
+                            return this.showTrialOverScreen("Aapki UID validity expire ho chuki hai. Renew ke liye <b>@nse_dev</b> se sampark karein.");
                         }
-                        if(!uData.deviceId) {
-                            await update(ref(db, 'approved_uids/' + uid), { deviceId: myDevice, fingerprint: fpKey, lastLoginIp: ipKey });
-                        } else if(uData.deviceId !== myDevice) {
-                            btn.innerText = "CONNECT"; btn.disabled = false;
-                            return Util.toast("UID ALREADY BOUND TO ANOTHER DEVICE");
-                        }
-
+                        if(!uData.deviceId) await update(ref(db, 'approved_uids/' + uid), { deviceId: myDevice, fingerprint: fpKey, lastLoginIp: ipKey });
+                        else if(uData.deviceId !== myDevice) { btn.innerText = "CONNECT"; btn.disabled = false; return Util.toast("[ERR] UID already bound to another device."); }
                         isTrialSession = false;
-                        this.grant(uid, 0, maxTrials);
+                        this.grant(0, maxTrials);
                         return;
                     }
 
-                    const [fpSnap, ipSnap] = await Promise.all([
-                        get(ref(db, 'trial_locks/' + fpKey)),
-                        get(ref(db, 'trial_ips/' + ipKey))
-                    ]);
-
-                    const fpData = fpSnap.exists() ? fpSnap.val() : null;
-                    const ipData = ipSnap.exists() ? ipSnap.val() : null;
-
-                    const fpUsed = fpData ? parseInt(fpData.trials_used || 0) : 0;
-                    const ipUsed = ipData ? parseInt(ipData.trials_used || 0) : 0;
-                    const maxUsed = Math.max(fpUsed, ipUsed);
-
+                    const [fpSnap, ipSnap] = await Promise.all([get(ref(db, 'trial_locks/' + fpKey)), get(ref(db, 'trial_ips/' + ipKey))]);
+                    const maxUsed = Math.max(parseInt(fpSnap.val()?.trials_used || 0), parseInt(ipSnap.val()?.trials_used || 0));
                     if(maxUsed >= maxTrials) {
                         btn.innerText = "CONNECT"; btn.disabled = false;
-                        await Promise.all([
-                            set(ref(db, 'trial_locks/' + fpKey), {
-                                uid: uid,
-                                deviceToken: myDevice,
-                                lastIp: ipKey,
-                                trials_used: maxUsed,
-                                created_at: fpData?.created_at || Date.now(),
-                                last_active: Date.now()
-                            }),
-                            set(ref(db, 'trial_ips/' + ipKey), {
-                                uid: uid,
-                                deviceToken: myDevice,
-                                fingerprint: fpKey,
-                                trials_used: maxUsed,
-                                created_at: ipData?.created_at || Date.now(),
-                                last_active: Date.now()
-                            })
-                        ]);
-                        this.showTrialOverScreen("I hope your trial was good! Aapka free trial complete ho chuka hai. Deposit karke screenshot <b>@nse_dev</b> ko bhejein.");
+                        this.showTrialOverScreen("Aapka free trial complete ho chuka hai. Deposit karke screenshot <b>@nse_dev</b> ko bhejein.");
                         return;
                     }
 
                     await Promise.all([
-                        set(ref(db, 'trial_locks/' + fpKey), {
-                            uid: uid,
-                            deviceToken: myDevice,
-                            lastIp: ipKey,
-                            trials_used: maxUsed,
-                            created_at: fpData?.created_at || Date.now(),
-                            last_active: Date.now()
-                        }),
-                        set(ref(db, 'trial_ips/' + ipKey), {
-                            uid: uid,
-                            deviceToken: myDevice,
-                            fingerprint: fpKey,
-                            trials_used: maxUsed,
-                            created_at: ipData?.created_at || Date.now(),
-                            last_active: Date.now()
-                        })
+                        set(ref(db, 'trial_locks/' + fpKey), { uid, deviceToken: myDevice, lastIp: ipKey, trials_used: maxUsed, last_active: Date.now() }),
+                        set(ref(db, 'trial_ips/' + ipKey), { uid, deviceToken: myDevice, fingerprint: fpKey, trials_used: maxUsed, last_active: Date.now() })
                     ]);
-
                     isTrialSession = true;
-                    this.grant(uid, maxUsed, maxTrials);
-
-                } catch (e) {
-                    if (e && e.message === "BLACKLISTED") return;
+                    this.grant(maxUsed, maxTrials);
+                } catch(e) {
+                    if(e && e.message === "BLACKLISTED") return;
                     btn.innerText = "CONNECT"; btn.disabled = false;
-                    Util.toast("NETWORK ERROR");
+                    setOfflineBanner(true, "[NET] Server error. Retry when ready.");
+                    Util.toast("[NET] Connection error. Please retry.");
                 }
             }
+            static grant(usedTrials = 0, maxTrials = 10) {
+                uidVerifiedFlag = true;
+                selectedGameId = null;
+                updateTrialBanner(usedTrials, maxTrials);
+                Engine.sessionStartTime = Date.now();
+                document.getElementById('authScreen').classList.add('hidden');
+                document.getElementById('omnitrixScreen').classList.remove('hidden');
+                setHudHeader(`• V2 PANEL`, "Game Dial", false);
+                Omnitrix.renderDial();
 
-            static grant(uid, usedTrials = 0, maxTrials = 10) { 
-                let authScreen = document.getElementById('authScreen');
-                let toolScreen = document.getElementById('toolScreen');
-                
-                authScreen.style.animation = "appFadeOut 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards";
-                
-                setTimeout(() => {
-                    authScreen.classList.add('hidden'); 
-                    toolScreen.classList.remove('hidden');
-                    
-                    Array.from(toolScreen.children).forEach((child, index) => {
-                        child.classList.add(`stagger-${index + 1}`);
-                    });
-                    
-                    setCleanPdfDateLabel();
-                    updateTrialBanner(usedTrials, maxTrials);
-                    let token = getDeviceToken();
-                    Engine.sessionStartTime = Date.now();
-                    set(ref(db, 'active_sessions/' + token), {
-                        uid: uid,
-                        fingerprint: currentFpKey,
-                        ipKey: currentIpKey,
-                        modeType: isTrialSession ? 'TRIAL' : 'VIP',
-                        login_time: Engine.sessionStartTime,
-                        last_active: Date.now(),
-                        game: 'KHELV.WIN'
-                    });
-                    
-                    Engine.switchMode('1m'); Engine.startTimer(); Util.toast(`UID ${uid} CONNECTED`); 
-                }, 400);
+                const sessionRef = ref(db, 'active_sessions/' + getDeviceToken());
+                set(sessionRef, {
+                    uid: currentUid, fingerprint: currentFpKey, ipKey: currentIpKey,
+                    modeType: isTrialSession ? 'TRIAL' : 'VIP', login_time: Engine.sessionStartTime, last_active: Date.now()
+                });
+                onDisconnect(sessionRef).remove();
+
+                Util.toast("[AUTH] UID verified! Select a game mode.");
             }
         };
 
         window.Engine = class {
-            static activeMode = '1m'; static state = "IDLE"; static apiPeriod = null; 
+            static activeMode = '1m'; static state = "IDLE"; static apiPeriod = null;
             static lastPrediction = null; static lastPredictedPeriod = null;
             static latestN1 = null; static latestN2 = null;
             static sessionStartTime = Date.now();
             static requestCode = null;
-            
             static historyItems = { '1m': [], '30s': [] };
             static detailedLogs = [];
             static stats = { W: 0, L: 0, currentStreak: 0, maxStreak: 0 };
             static pendingPrediction = null;
-            
-            static switchMode(m) { 
-                this.activeMode = m; this.apiPeriod = null; 
-                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active')); 
-                document.getElementById('btn-'+m).classList.add('active'); 
-                this.updateTimerUI(); this.syncPeriodFromAPI(); 
+            static timerStarted = false;
+
+            static switchMode(m) {
+                this.activeMode = m; this.apiPeriod = null;
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                const btn = document.getElementById('btn-' + m);
+                if(btn) btn.classList.add('active');
+                if(selectedGameId === 'wingo') {
+                    loadSelectedGameLink('wingo');
+                }
+                this.updateTimerUI();
+                this.syncPeriodFromAPI();
                 this.renderHistory();
             }
-            
-            static startTimer() { this.syncPeriodFromAPI(); setInterval(() => this.updateTimerUI(), 1000); }
+
+            static startTimer() {
+                this.syncPeriodFromAPI();
+                if(!this.timerStarted) {
+                    this.timerStarted = true;
+                    setInterval(() => this.updateTimerUI(), 1000);
+                }
+            }
 
             static updateN1N2Display() {
                 if(this.latestN1 !== null && this.latestN2 !== null) {
-                    document.getElementById('in-n1').value = this.latestN1; document.getElementById('in-n2').value = this.latestN2;
-                    let img1 = document.getElementById('disp-n1'); let img2 = document.getElementById('disp-n2');
-                    img1.src = `${this.latestN1}.png`; img2.src = `${this.latestN2}.png`;
-                    img1.style.display = 'block'; img2.style.display = 'block';
+                    document.getElementById('in-n1').value = this.latestN1;
+                    document.getElementById('in-n2').value = this.latestN2;
+                    const d1 = document.getElementById('disp-n1');
+                    const d2 = document.getElementById('disp-n2');
+                    d1.src = `${this.latestN1}.png`; d2.src = `${this.latestN2}.png`;
+                    d1.style.display = 'block'; d2.style.display = 'block';
+                    const sum = parseInt(this.latestN1, 10) + parseInt(this.latestN2, 10);
+                    const hint = document.getElementById('wingoLogicHint');
+                    if(hint) hint.innerText = `SUM:${sum} • ${sum >= 11 ? 'HI-BIAS' : (sum <= 6 ? 'LO-BIAS' : 'MIX')}`;
                 }
             }
 
             static renderHistory() {
                 const container = document.getElementById('history-container');
+                const total = this.stats.W + this.stats.L;
+                const wr = total > 0 ? Math.round((this.stats.W / total) * 100) : 0;
+                const telemetryText = `${this.stats.W}W-${this.stats.L}L (${wr}%) • S:${this.stats.currentStreak}`;
+
                 container.innerHTML = '<div class="history-label">LOGS:</div>';
-                
-                this.historyItems[this.activeMode].forEach(item => {
-                    const wrap = document.createElement('div');
-                    wrap.className = `hist-num-img ${item.type === 'W' ? 'hist-w-img' : 'hist-l-img'}`;
-                    wrap.innerHTML = `<img src="${item.num}.png" alt="${item.num}">`;
-                    container.appendChild(wrap);
+                (this.historyItems[this.activeMode] || []).forEach(it => {
+                    const div = document.createElement('div');
+                    div.className = `hist-num-img ${it.type === 'W' ? 'hist-w-img' : 'hist-l-img'}`;
+                    div.innerHTML = `<img src="${it.num}.png" alt="${it.num}">`;
+                    container.appendChild(div);
                 });
+
+                const tBadge = document.createElement('div');
+                tBadge.className = 'telemetry-pill';
+                tBadge.innerText = telemetryText;
+                container.appendChild(tBadge);
                 container.scrollLeft = container.scrollWidth;
             }
 
@@ -801,14 +1575,11 @@
             }
 
             static async requestExportHistory() {
-                if(this.detailedLogs.length === 0) return Util.toast("NO HISTORY TO REQUEST");
-                
+                if(!this.detailedLogs.length) return Util.toast("[LOGS] No trade logs to export yet.");
                 if(!this.requestCode) {
                     this.requestCode = String(Math.floor(1000 + Math.random() * 9000));
                 }
-
-                let playDuration = this.formatDuration(Date.now() - this.sessionStartTime);
-                let payload = {
+                const payload = {
                     code: this.requestCode,
                     uid: currentUid || 'N/A',
                     deviceId: getDeviceToken(),
@@ -816,123 +1587,151 @@
                     ipKey: currentIpKey || 'N/A',
                     date: new Date().toLocaleDateString(),
                     requestedAt: new Date().toLocaleTimeString(),
-                    playDuration: playDuration,
+                    playDuration: this.formatDuration(Date.now() - this.sessionStartTime),
                     totalWins: this.stats.W,
                     totalLosses: this.stats.L,
                     maxLevel: this.stats.maxStreak,
                     logs: this.detailedLogs
                 };
-
-                try {
-                    await set(ref(db, 'pdf_export_requests/' + this.requestCode), payload);
-                    document.getElementById('reqCodeBox').style.display = 'block';
-                    document.getElementById('reqCodeDisplay').innerText = this.requestCode;
-                    Util.toast(`CODE ${this.requestCode} SENT TO ADMIN!`);
-                } catch(e) {
-                    Util.toast("REQUEST FAILED!");
-                }
+                await set(ref(db, 'pdf_export_requests/' + this.requestCode), payload);
+                document.getElementById('reqCodeBox').style.display = 'block';
+                document.getElementById('reqCodeDisplay').innerText = this.requestCode;
+                Util.toast(`[EXPORT] Code ${this.requestCode} ready.`);
             }
 
             static async syncPeriodFromAPI() {
-                let url = this.activeMode === '1m' ? dec(B64.g1m) : dec(B64.g30s);
+                const url = this.activeMode === '1m' ? dec(B64.g1m) : dec(B64.g30s);
                 try {
-                    let res = await fetch(url); let json = await res.json();
-                    if(json && json.data && json.data.list && json.data.list.length > 1) { 
-                        let lastIssue = json.data.list[0].IssueNumber || json.data.list[0].issueNumber;
-                        let lastNumber = json.data.list[0].Number || json.data.list[0].number;
-                        let newPeriod = (BigInt(lastIssue) + 1n).toString();
-                        
-                        this.latestN1 = json.data.list[0].Number !== undefined ? json.data.list[0].Number : json.data.list[0].number;
-                        this.latestN2 = json.data.list[1].Number !== undefined ? json.data.list[1].Number : json.data.list[1].number;
-                        
-                        if (this.apiPeriod !== newPeriod) {
-                            if (this.lastPredictedPeriod === String(lastIssue) && this.pendingPrediction) {
-                                let num = parseInt(lastNumber);
-                                let realSize = num >= 5 ? "BIG" : "SMALL";
-                                let predSize = this.pendingPrediction.prediction.includes("BIG") ? "BIG" : "SMALL";
-                                
-                                let isWin = (realSize === predSize);
-                                let status = isWin ? 'W' : 'L';
+                    const res = await fetch(url);
+                    const json = await res.json();
+                    setOfflineBanner(false);
+                    const list = json?.data?.list;
+                    if(list && list.length > 1) {
+                        const lastIssue = list[0].IssueNumber || list[0].issueNumber;
+                        const lastNumber = list[0].Number ?? list[0].number;
+                        const newPeriod = (BigInt(lastIssue) + 1n).toString();
+                        this.latestN1 = list[0].Number ?? list[0].number;
+                        this.latestN2 = list[1].Number ?? list[1].number;
+
+                        if(this.apiPeriod !== newPeriod) {
+                            let justWon = false;
+                            if(this.lastPredictedPeriod === String(lastIssue) && this.pendingPrediction) {
+                                const num = parseInt(lastNumber, 10);
+                                const realSize = num >= 5 ? "BIG" : "SMALL";
+                                const predSize = this.pendingPrediction.prediction.includes("BIG") ? "BIG" : "SMALL";
+                                const isWin = (realSize === predSize);
+                                const status = isWin ? 'W' : 'L';
 
                                 this.historyItems[this.pendingPrediction.mode].push({ type: status, num: num });
-                                if(this.historyItems[this.pendingPrediction.mode].length > 16) { this.historyItems[this.pendingPrediction.mode].shift(); }
-                                
+                                if(this.historyItems[this.pendingPrediction.mode].length > 16) this.historyItems[this.pendingPrediction.mode].shift();
+
                                 this.pendingPrediction.realResult = `${realSize} [${num}]`;
                                 this.pendingPrediction.status = status;
                                 this.detailedLogs.push(this.pendingPrediction);
 
                                 if(isWin) {
+                                    justWon = true;
                                     this.stats.W++; this.stats.currentStreak++;
                                     if(this.stats.currentStreak > this.stats.maxStreak) this.stats.maxStreak = this.stats.currentStreak;
 
-                                    let slotRoller = document.getElementById('slotRoller');
-                                    let scanText = document.getElementById('scanText');
+                                    const slotRoller = document.getElementById('slotRoller');
+                                    const scanText = document.getElementById('scanText');
                                     if(slotRoller && this.state === "NEXT") {
-                                        let colorClass = realSize === 'BIG' ? 'big-text' : 'small-text';
-                                        slotRoller.innerHTML = `
-                                            <div style="position: relative; width: 100%; display: flex; justify-content: center; align-items: center;">
-                                                <div class="shockwave explode"></div>
-                                                <div class="slot-item" style="display: flex; align-items: center; justify-content: center;">
-                                                    <span class="${colorClass}">${realSize}</span>
-                                                    <div style="display:flex; gap:4px; margin-left:6px;"><img src="${num}.png"></div>
-                                                </div>
-                                            </div>
-                                        `;
+                                        const colorClass = realSize === 'BIG' ? 'big-text' : 'small-text';
+                                        slotRoller.innerHTML = `<div class="slot-item"><span class="${colorClass}">${realSize}</span> <img src="${num}.png"></div>`;
                                     }
                                     if(scanText && this.state === "NEXT") {
-                                        scanText.innerText = `WIN! RESULT: ${realSize} [${num}]`;
+                                        scanText.innerText = `[HIT] Result: ${realSize} [${num}]`;
                                         scanText.style.color = "var(--green)";
                                     }
 
-                                    let stamp = document.getElementById('winStamp'); stamp.classList.add('show'); document.body.classList.add('shake-screen');
-                                    setTimeout(() => document.body.classList.remove('shake-screen'), 500); setTimeout(() => stamp.classList.remove('show'), 15000); 
+                                    const stamp = document.getElementById('winStamp');
+                                    stamp.classList.add('show');
+                                    triggerFilmGlide();
+                                    setTimeout(() => stamp.classList.remove('show'), 15000);
                                 } else {
                                     this.stats.L++; this.stats.currentStreak = 0;
                                 }
 
-                                if(this.activeMode === this.pendingPrediction.mode) { this.renderHistory(); }
+                                if(this.activeMode === this.pendingPrediction.mode) this.renderHistory();
                                 this.syncUidReportToDB(this.pendingPrediction);
-                                
                                 this.lastPredictedPeriod = null; this.pendingPrediction = null;
                             }
-                            this.apiPeriod = newPeriod; if(this.state === "IDLE") this.updateN1N2Display();
+                            this.apiPeriod = newPeriod;
+                            if(this.state === "NEXT") {
+                                setTimeout(() => {
+                                    if(this.state === "NEXT") this.resetUI();
+                                }, justWon ? 3500 : 1200);
+                            } else {
+                                this.updateN1N2Display();
+                            }
                         }
                     }
-                } catch(e) {}
+                } catch(e) {
+                    if(!navigator.onLine) setOfflineBanner(true);
+                }
             }
 
             static updateTimerUI() {
-                const parts = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).formatToParts(new Date()); const t = {}; parts.forEach(p => t[p.type] = p.value);
-                let hour = parseInt(t.hour) === 24 ? 0 : parseInt(t.hour); let min = parseInt(t.minute); let sec = parseInt(t.second);
-                let totalMins = (hour * 60) + min; let remSec = 0; let fallbackPeriod = "";
+                const parts = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).formatToParts(new Date());
+                const t = {}; parts.forEach(p => t[p.type] = p.value);
+                const hour = parseInt(t.hour, 10) === 24 ? 0 : parseInt(t.hour, 10);
+                const min = parseInt(t.minute, 10); const sec = parseInt(t.second, 10);
+                const totalMins = hour * 60 + min;
+                let remSec = 0, fallback = "";
+                if(this.activeMode === '1m') {
+                    fallback = `${t.year}${t.month}${t.day}01${String(totalMins + 1).padStart(4, '0')}`;
+                    remSec = 60 - sec; if(remSec === 60) remSec = 0;
+                } else {
+                    fallback = `${t.year}${t.month}${t.day}30${String((totalMins * 2) + (sec >= 30 ? 2 : 1)).padStart(4, '0')}`;
+                    remSec = sec >= 30 ? 60 - sec : 30 - sec;
+                }
+                currentPeriod = this.apiPeriod || fallback;
+                if(remSec === 58 || remSec === 28) this.syncPeriodFromAPI();
+                if(remSec === 59 || remSec === 29) { this.apiPeriod = null; document.getElementById('winStamp').classList.remove('show'); }
 
-                if(this.activeMode === '1m') { fallbackPeriod = `${t.year}${t.month}${t.day}01${String(totalMins + 1).padStart(4, '0')}`; remSec = 60 - sec; if(remSec === 60) remSec = 0; } 
-                else { fallbackPeriod = `${t.year}${t.month}${t.day}30${String((totalMins * 2) + (sec >= 30 ? 2 : 1)).padStart(4, '0')}`; remSec = sec >= 30 ? 60 - sec : 30 - sec; }
-                
-                currentPeriod = this.apiPeriod ? this.apiPeriod : fallbackPeriod;
-                if (remSec === 58 || remSec === 28) this.syncPeriodFromAPI();
-                if (remSec === 59 || remSec === 29) { this.apiPeriod = null; document.getElementById('winStamp').classList.remove('show'); }
-                
-                document.getElementById('displayPeriod').innerText = currentPeriod.slice(-6); 
-                document.getElementById('displayTimer').innerText = String(remSec).padStart(2,'0');
-                
-                let timerCircle = document.getElementById('timerCircle'); let timerWrapper = document.getElementById('timerWrapper');
-                timerCircle.style.strokeDashoffset = 100 - ((remSec / (this.activeMode === '1m' ? 60 : 30)) * 100);
+                document.getElementById('displayPeriod').innerText = currentPeriod.slice(-6);
+                document.getElementById('displayTimer').innerText = String(remSec).padStart(2, '0');
+                const span = this.activeMode === '1m' ? 60 : 30;
+                const timerCircle = document.getElementById('timerCircle');
+                const timerWrapper = document.getElementById('timerWrapper');
+                timerCircle.style.strokeDashoffset = 100 - ((remSec / span) * 100);
 
-                if(remSec <= 5) { document.getElementById('displayTimer').style.color = "var(--red)"; timerCircle.style.stroke = "var(--red)"; timerWrapper.classList.add('timer-danger'); } 
-                else { document.getElementById('displayTimer').style.color = "#fff"; timerCircle.style.stroke = "var(--accent-blue)"; timerWrapper.classList.remove('timer-danger'); }
-                
-                let btn = document.getElementById('btnAnalyze');
-                if(this.state === "IDLE") { if(remSec <= 2) { btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>'; btn.style.animation = "none"; } else if (btn.disabled) { btn.disabled = false; btn.innerText = "EXTRACT"; btn.style.animation = "gradientShine 3s ease infinite, breathBtn 2s infinite alternate";} }
+                if(remSec <= 5) {
+                    document.getElementById('displayTimer').style.color = "var(--red)";
+                    timerCircle.style.stroke = "var(--red)";
+                    timerWrapper.classList.add('timer-danger');
+                } else {
+                    document.getElementById('displayTimer').style.color = "#fff";
+                    timerCircle.style.stroke = "var(--primary)";
+                    timerWrapper.classList.remove('timer-danger');
+                }
+
+                const btn = document.getElementById('btnAnalyze');
+                if(this.state === "IDLE") {
+                    if(remSec <= 2) {
+                        btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>';
+                    } else if(btn.disabled) {
+                        btn.disabled = false; btn.innerText = "EXTRACT";
+                    }
+                }
             }
 
             static async analyze() {
+                if(gamesControl.wingo?.maintenance) return Util.toast("[MAINT] Wingo is under maintenance.");
+                if(!navigator.onLine) {
+                    setOfflineBanner(true);
+                    return Util.toast("[NET] Internet connection check karein.");
+                }
                 await enforceBlacklist();
-                let n1 = document.getElementById('in-n1'); let n2 = document.getElementById('in-n2');
-                let btn = document.getElementById('btnAnalyze'); let resultBox = document.getElementById('out-size'); let inputGroup = document.getElementById('input-group');
+                const n1 = document.getElementById('in-n1').value;
+                const n2 = document.getElementById('in-n2').value;
+                const btn = document.getElementById('btnAnalyze');
+                const out = document.getElementById('out-size');
+                const inp = document.getElementById('input-group');
 
                 if(this.state === "IDLE") {
-                    if(!n1.value || !n2.value) return Util.toast("WAITING FOR SYNC...");
+                    if(n1 === "" || n2 === "") return Util.toast("[SYNC] Live round data syncing...");
 
                     const setSnap = await get(ref(db, 'settings/free_trials'));
                     const maxTrials = parseInt(setSnap.val() || 10);
@@ -944,22 +1743,22 @@
                             get(ref(db, 'trial_locks/' + fpKey)),
                             get(ref(db, 'trial_ips/' + ipKey))
                         ]);
-                        const fpUsed = fpSnap.exists() ? parseInt(fpSnap.val().trials_used || 0) : 0;
-                        const ipUsed = ipSnap.exists() ? parseInt(ipSnap.val().trials_used || 0) : 0;
-                        if(Math.max(fpUsed, ipUsed) >= maxTrials) {
-                            Auth.showTrialOverScreen("I hope your trial was good! Aapka free trial complete ho chuka hai. Deposit karke screenshot <b>@nse_dev</b> ko bhejein.");
+                        const maxUsed = Math.max(parseInt(fpSnap.val()?.trials_used || 0), parseInt(ipSnap.val()?.trials_used || 0));
+                        if(maxUsed >= maxTrials) {
+                            Auth.showTrialOverScreen("Aapka free trial complete ho chuka hai. Deposit karke screenshot <b>@nse_dev</b> ko bhejein.");
                             return;
                         }
                     }
 
-                    let token = getDeviceToken();
-                    let currentHour = new Date().getHours();
+                    const token = getDeviceToken();
+                    const currentHour = new Date().getHours();
                     update(ref(db, 'active_sessions/' + token), { last_active: Date.now(), extractions: increment(1) });
                     update(ref(db, 'analytics/hourly_activity'), { [currentHour]: increment(1) });
 
-                    btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>'; btn.style.animation = "none"; resultBox.classList.remove('show'); inputGroup.style.display = 'none';
-                    
-                    resultBox.innerHTML = `<div class="hack-anim-box"><div class="slot-container"><div class="slot-scroll" id="slotRoller">
+                    btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>';
+                    out.classList.remove('show'); inp.style.display = 'none';
+
+                    out.innerHTML = `<div class="hack-anim-box"><div class="slot-container"><div class="slot-scroll" id="slotRoller">
                         <div class="slot-item"><span class="big-text">BIG</span> <img src="5.png"></div>
                         <div class="slot-item"><span class="small-text">SMALL</span> <img src="0.png"></div>
                         <div class="slot-item"><span class="big-text">BIG</span> <img src="7.png"></div>
@@ -967,89 +1766,94 @@
                         <div class="slot-item"><span class="big-text">BIG</span> <img src="9.png"></div>
                         <div class="slot-item"><span class="small-text">SMALL</span> <img src="4.png"></div>
                         <div class="slot-item"><span class="big-text">BIG</span> <img src="5.png"></div>
-                    </div></div><div class="hack-text glitch-text" id="scanText">DECRYPTING SECURE PDF...</div></div>`;
-                    resultBox.classList.add('show');
+                    </div></div><div class="hack-text" id="scanText">[SCAN] Reading market vector...</div></div>`;
+                    out.classList.add('show');
 
                     try {
-                        let snap = await get(ref(db, `${DB_PATHS[this.activeMode]}/${n1.value}-${n2.value}`));
+                        const snap = await get(ref(db, `${DB_PATHS[this.activeMode]}/${n1}-${n2}`));
+                        const dbRaw = snap.exists() ? snap.val() : null;
+
                         setTimeout(async () => {
-                            if(snap.exists() && !String(snap.val()).includes("UNSET")) {
-                                let rawPrediction = String(snap.val());
-                                
-                                let isBig = rawPrediction.toUpperCase().includes("BIG");
-                                let baseSize = isBig ? "BIG" : "SMALL";
-                                let pool = isBig ? [5, 6, 7, 8, 9] : [0, 1, 2, 3, 4];
-                                
-                                let numMatches = [...rawPrediction.matchAll(/\[(\d+)\]/g)].map(m => parseInt(m[1]));
-                                let selectedNums = [];
-                                
-                                if (numMatches.length >= 2) {
-                                    selectedNums = [numMatches[0], numMatches[1]];
-                                } else if (numMatches.length === 1) {
-                                    let firstNum = numMatches[0];
-                                    let remaining = pool.filter(n => n !== firstNum);
-                                    let secondNum = remaining[Math.floor(Math.random() * remaining.length)];
-                                    selectedNums = [firstNum, secondNum];
-                                } else {
-                                    let shuffled = pool.sort(() => 0.5 - Math.random());
-                                    selectedNums = [shuffled[0], shuffled[1]];
-                                }
+                            const predObj = WingoSmartLogic.predict(n1, n2, dbRaw);
+                            const [numA, numB] = predObj.nums;
+                            const baseSize = predObj.baseSize;
 
-                                currentPrediction = `${baseSize} [${selectedNums[0]}] & [${selectedNums[1]}]`;
-                                let imgHtml = `<img src="${selectedNums[0]}.png"><img src="${selectedNums[1]}.png">`;
-                                let colorClass = isBig ? 'big-text' : 'small-text';
-                                let displayHtml = `<span class="${colorClass}">${baseSize}</span> <div style="display:flex; gap:3px; margin-left:4px;">${imgHtml}</div>`;
+                            currentPrediction = `${baseSize} [${numA}] & [${numB}] (${predObj.conf})`;
+                            const imgHtml = `<img src="${numA}.png"><img src="${numB}.png">`;
+                            const colorClass = predObj.isBig ? 'big-text' : 'small-text';
+                            const displayHtml = `<span class="${colorClass}">${baseSize}</span> <div style="display:flex; gap:3px; margin-left:4px;">${imgHtml}</div>`;
+                            const hexColor = predObj.isBig ? "#FBBF24" : "#38BDF8";
 
-                                this.lastPrediction = baseSize; 
-                                this.lastPredictedPeriod = currentPeriod;
-                                
-                                this.pendingPrediction = { 
-                                    mode: this.activeMode, period: currentPeriod, prediction: currentPrediction, 
-                                    time: new Date().toLocaleTimeString('en-US', {hour12:false}), 
-                                    realResult: 'PENDING', status: 'PENDING' 
-                                };
+                            this.lastPrediction = baseSize;
+                            this.lastPredictedPeriod = currentPeriod;
+                            this.pendingPrediction = {
+                                mode: this.activeMode, period: currentPeriod, prediction: currentPrediction,
+                                time: new Date().toLocaleTimeString('en-US', { hour12: false }),
+                                realResult: 'PENDING', status: 'PENDING'
+                            };
 
-                                if(isTrialSession) {
-                                    const fpKey = currentFpKey || getDeviceFingerprint();
-                                    const ipKey = currentIpKey || await getClientIpKey();
-                                    const [fpSnap, ipSnap] = await Promise.all([
-                                        get(ref(db, 'trial_locks/' + fpKey)),
-                                        get(ref(db, 'trial_ips/' + ipKey))
-                                    ]);
-                                    const nextCount = Math.max(
-                                        parseInt(fpSnap.val()?.trials_used || 0),
-                                        parseInt(ipSnap.val()?.trials_used || 0)
-                                    ) + 1;
+                            if(isTrialSession) {
+                                const fpKey = currentFpKey || getDeviceFingerprint();
+                                const ipKey = currentIpKey || await getClientIpKey();
+                                const [fpSnap, ipSnap] = await Promise.all([
+                                    get(ref(db, 'trial_locks/' + fpKey)),
+                                    get(ref(db, 'trial_ips/' + ipKey))
+                                ]);
+                                const nextCount = Math.max(
+                                    parseInt(fpSnap.val()?.trials_used || 0),
+                                    parseInt(ipSnap.val()?.trials_used || 0)
+                                ) + 1;
+                                await Promise.all([
+                                    update(ref(db, 'trial_locks/' + fpKey), { trials_used: nextCount, uid: currentUid, lastIp: ipKey, last_active: Date.now() }),
+                                    update(ref(db, 'trial_ips/' + ipKey), { trials_used: nextCount, uid: currentUid, fingerprint: fpKey, last_active: Date.now() })
+                                ]);
+                                updateTrialBanner(nextCount, maxTrials);
+                                setCleanPdfDateLabel();
+                            }
 
-                                    await Promise.all([
-                                        update(ref(db, 'trial_locks/' + fpKey), { trials_used: nextCount, uid: currentUid, lastIp: ipKey, last_active: Date.now() }),
-                                        update(ref(db, 'trial_ips/' + ipKey), { trials_used: nextCount, uid: currentUid, fingerprint: fpKey, last_active: Date.now() })
-                                    ]);
-                                    updateTrialBanner(nextCount, maxTrials);
-                                    setCleanPdfDateLabel();
-                                }
+                            this.syncUidReportToDB();
 
-                                this.syncUidReportToDB();
+                            document.getElementById('slotRoller').classList.add('stop');
+                            document.getElementById('slotRoller').innerHTML = `<div class="slot-item">${displayHtml}</div>`;
 
-                                document.getElementById('slotRoller').classList.add('stop');
-                                document.getElementById('slotRoller').innerHTML = `<div style="position: relative; width: 100%; display: flex; justify-content: center; align-items: center;"><div class="shockwave explode"></div><div class="slot-item" style="display: flex; align-items: center; justify-content: center;">${displayHtml}</div></div>`;
-                                
-                                let scanText = document.getElementById('scanText');
-                                scanText.innerText = "DATA EXTRACTED SUCCESSFULLY!"; 
-                                scanText.style.color = "#fff"; 
-                                scanText.classList.remove('glitch-text');
-                                
-                                this.state = "NEXT"; btn.disabled = false; btn.innerText = "NEXT";
-                            } else { Util.toast("DATA NOT FOUND IN PDF"); this.resetUI(); }
-                        }, 4000); 
-                    } catch(e) { if (e && e.message === "BLACKLISTED") return; Util.toast("SERVER ERROR"); this.resetUI(); }
-                } else { this.resetUI(); }
+                            const scanText = document.getElementById('scanText');
+                            scanText.innerText = `${predObj.ruleTag} • ${predObj.conf}`;
+                            scanText.style.color = "#F8FAFC";
+
+                            triggerFilmGlide();
+
+                            showThreeSecFullResult(
+                                `[WINGO ${this.activeMode.toUpperCase()}] ${predObj.ruleTag}`,
+                                `<span style="color:${hexColor};">${baseSize}</span> <img src="${numA}.png"><img src="${numB}.png">`,
+                                predObj.conf,
+                                hexColor
+                            );
+
+                            this.state = "NEXT"; btn.disabled = false; btn.innerText = "NEXT";
+                        }, 2400);
+                    } catch(e) {
+                        if(e && e.message === "BLACKLISTED") return;
+                        setOfflineBanner(true, "[NET] Server error. Retry when ready.");
+                        Util.toast("[NET] Unable to reach server right now.");
+                        this.resetUI();
+                    }
+                } else {
+                    this.resetUI();
+                }
             }
-            
+
             static resetUI() {
-                const btn = document.getElementById('btnAnalyze'), inputGroup = document.getElementById('input-group'), resultBox = document.getElementById('out-size');
-                resultBox.classList.remove('show'); inputGroup.style.display = 'flex'; btn.disabled = false; btn.innerText = "EXTRACT"; btn.style.animation = "gradientShine 3s ease infinite, breathBtn 2s infinite alternate"; this.state = "IDLE";
-                document.getElementById('winStamp').classList.remove('show'); this.updateN1N2Display();
+                dismissFullResultNow();
+                const btn = document.getElementById('btnAnalyze');
+                const inp = document.getElementById('input-group');
+                const out = document.getElementById('out-size');
+                out.classList.remove('show');
+                inp.style.display = 'flex';
+                btn.disabled = false;
+                btn.innerText = "EXTRACT";
+                this.state = "IDLE";
+                document.getElementById('winStamp').classList.remove('show');
+                this.updateN1N2Display();
             }
         };
     </script>
