@@ -4,285 +4,148 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Khelv • V2 ADMIN PRO+</title>
-
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@600;700&display=swap" rel="stylesheet">
-
     <style>
         :root {
-            --primary: #38BDF8;
-            --primary-glow: rgba(56, 189, 248, 0.35);
+            --primary: #A855F7;
+            --primary-glow: rgba(168, 85, 247, 0.35);
             --gold: #FBBF24;
-            --bg-dark: #030A1F;
-            --bg-card: linear-gradient(155deg, rgba(13, 38, 102, 0.85), rgba(6, 19, 58, 0.96));
-            --border: rgba(96, 165, 250, 0.28);
+            --bg-dark: #06030D;
+            --bg-card: linear-gradient(155deg, rgba(35, 14, 72, 0.85), rgba(13, 6, 28, 0.96));
+            --border: rgba(192, 132, 252, 0.28);
             --green: #34D399;
             --red: #F87171;
             --text: #F8FAFC;
-            --muted: #93C5FD;
+            --muted: #D8B4FE;
             --font-display: 'Rajdhani', sans-serif;
             --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             --font-mono: 'Fira Code', monospace;
         }
+        body.admin-theme-red    { --primary:#EF4444; --primary-glow:rgba(239,68,68,0.35); --border:rgba(248,113,113,0.3); --muted:#FECACA; }
+        body.admin-theme-green  { --primary:#22C55E; --primary-glow:rgba(34,197,94,0.35); --border:rgba(74,222,128,0.3); --muted:#BBF7D0; }
+        body.admin-theme-blue   { --primary:#38BDF8; --primary-glow:rgba(56,189,248,0.35); --border:rgba(96,165,250,0.3); --muted:#BAE6FD; }
+        body.admin-theme-cyan   { --primary:#06B6D4; --primary-glow:rgba(6,182,212,0.35); --border:rgba(34,211,238,0.3); --muted:#CFFAFE; }
+        body.admin-theme-gold   { --primary:#EAB308; --primary-glow:rgba(234,179,8,0.35); --border:rgba(250,204,21,0.3); --muted:#FEF08A; }
 
         * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-        body, html {
-            min-height: 100vh; min-height: 100dvh; width: 100%;
-            background: var(--bg-dark); color: var(--text);
-            font-family: var(--font-ui); overflow-x: hidden;
-        }
+        body, html { min-height: 100vh; min-height: 100dvh; width: 100%; background: var(--bg-dark); color: var(--text); font-family: var(--font-ui); overflow-x: hidden; }
+        .app-shell { max-width: 520px; margin: 0 auto; min-height: 100dvh; display: flex; flex-direction: column; background: radial-gradient(circle at top center, #1E0B42 0%, #06030D 55%); box-shadow: 0 0 50px rgba(0, 0, 0, 0.8); }
 
-        .app-shell {
-            max-width: 520px; margin: 0 auto; min-height: 100dvh;
-            display: flex; flex-direction: column; position: relative;
-            background: radial-gradient(circle at top center, #0C286E 0%, #030A1F 55%);
-            box-shadow: 0 0 50px rgba(0, 0, 0, 0.8);
-        }
-
-        /* LOCK SCREEN */
-        .lock-screen {
-            position: fixed; inset: 0; z-index: 9999;
-            background: radial-gradient(circle at top, #0D2D7A, #030A1F 72%);
-            display: flex; align-items: center; justify-content: center; padding: 20px;
-        }
-        .lock-card {
-            width: 100%; max-width: 320px; padding: 26px 20px; border-radius: 20px;
-            background: var(--bg-card); border: 1px solid rgba(96, 165, 250, 0.45);
-            box-shadow: 0 18px 42px rgba(2, 10, 36, 0.9), 0 0 28px var(--primary-glow);
-            text-align: center;
-        }
-        .lock-logo { height: 36px; margin-bottom: 8px; filter: drop-shadow(0 0 10px var(--primary-glow)); }
+        .lock-screen { position: fixed; inset: 0; z-index: 9999; background: radial-gradient(circle at top, #250E52, #06030D 72%); display: flex; align-items: center; justify-content: center; padding: 20px; }
+        .lock-card { width: 100%; max-width: 320px; padding: 26px 20px; border-radius: 20px; background: var(--bg-card); border: 1px solid var(--border); box-shadow: 0 18px 42px rgba(0,0,0,0.9), 0 0 28px var(--primary-glow); text-align: center; }
+        .lock-logo { height: 38px; margin-bottom: 8px; }
         .lock-title { font-family: var(--font-display); font-size: 22px; font-weight: 700; color: var(--gold); letter-spacing: 1px; }
         .lock-sub { font-size: 11px; color: var(--muted); margin: 4px 0 16px; }
 
-        /* TOP APP BAR */
-        .top-bar {
-            position: sticky; top: 0; z-index: 50;
-            padding: 11px 14px;
-            background: rgba(5, 16, 48, 0.9); backdrop-filter: blur(16px);
-            border-bottom: 1px solid var(--border);
-            display: flex; align-items: center; justify-content: space-between;
-        }
+        .top-bar { position: sticky; top: 0; z-index: 50; padding: 11px 14px; background: rgba(10, 5, 22, 0.92); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
         .brand-wrap { display: flex; align-items: center; gap: 8px; }
-        .brand-wrap img { height: 26px; object-fit: contain; }
+        .brand-wrap img { height: 26px; object-fit: contain; border-radius: 6px; }
         .brand-title { font-family: var(--font-display); font-size: 17px; font-weight: 700; color: var(--gold); letter-spacing: 0.7px; }
         .top-actions { display: flex; align-items: center; gap: 8px; }
-        .live-pill {
-            display: inline-flex; align-items: center; gap: 5px;
-            font-family: var(--font-mono); font-size: 10px; font-weight: 700;
-            padding: 4px 10px; border-radius: 999px;
-            background: rgba(52, 211, 153, 0.14); border: 1px solid rgba(52, 211, 153, 0.45); color: #A7F3D0;
-        }
+        .live-pill { display: inline-flex; align-items: center; gap: 5px; font-family: var(--font-mono); font-size: 10px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: rgba(52, 211, 153, 0.14); border: 1px solid rgba(52, 211, 153, 0.45); color: #A7F3D0; }
         .live-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); animation: pulse 1.4s infinite; }
         @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
-        .icon-btn {
-            width: 32px; height: 32px; border-radius: 10px; border: 1px solid var(--border);
-            background: rgba(11, 40, 120, 0.75); color: var(--text); font-size: 13px;
-            display: flex; align-items: center; justify-content: center; cursor: pointer;
-        }
-        .icon-btn:active { transform: scale(0.92); }
+        .icon-btn { width: 32px; height: 32px; border-radius: 10px; border: 1px solid var(--border); background: rgba(25, 10, 52, 0.8); color: var(--text); font-size: 13px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
 
-        /* MAIN CONTENT */
         .main-content { flex: 1; padding: 12px 12px 86px 12px; overflow-y: auto; }
-        .tab-view { display: none; animation: fadeUp 0.22s ease; }
+        .tab-view { display: none; animation: fadeUp 0.2s ease; }
         .tab-view.active { display: block; }
         @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
-        /* SUB-TABS */
-        .seg-tabs {
-            display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
-            padding: 4px; border-radius: 12px; background: rgba(4, 14, 44, 0.85);
-            border: 1px solid var(--border); margin-bottom: 12px;
-        }
-        .seg-btn {
-            height: 32px; border-radius: 9px; border: none; background: transparent;
-            color: var(--muted); font-family: var(--font-display); font-size: 13px; font-weight: 700;
-            letter-spacing: 0.5px; cursor: pointer; transition: 0.2s;
-        }
-        .seg-btn.active { background: linear-gradient(180deg, #38BDF8, #1D4ED8); color: #fff; box-shadow: 0 4px 12px rgba(29, 78, 216, 0.45); }
+        .seg-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 4px; border-radius: 12px; background: rgba(9, 4, 20, 0.85); border: 1px solid var(--border); margin-bottom: 12px; }
+        .seg-btn { height: 32px; border-radius: 9px; border: none; background: transparent; color: var(--muted); font-family: var(--font-display); font-size: 13px; font-weight: 700; cursor: pointer; }
+        .seg-btn.active { background: linear-gradient(180deg, var(--primary), #4C1D95); color: #fff; }
 
-        /* CARDS & STATS */
         .stat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
-        .stat-card {
-            padding: 13px; border-radius: 15px; background: var(--bg-card);
-            border: 1px solid var(--border); box-shadow: 0 6px 18px rgba(2, 10, 36, 0.4);
-        }
+        .stat-card { padding: 13px; border-radius: 15px; background: var(--bg-card); border: 1px solid var(--border); }
         .stat-label { font-size: 10px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
         .stat-val { font-family: var(--font-display); font-size: 28px; font-weight: 700; color: #fff; margin-top: 2px; line-height: 1.05; }
         .stat-sub { font-family: var(--font-mono); font-size: 9.5px; color: var(--gold); margin-top: 4px; }
 
         .power-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 12px; }
-        .power-tile {
-            padding: 10px 6px; border-radius: 12px; background: rgba(6, 20, 62, 0.9);
-            border: 1px solid var(--border); color: #E0F2FE; cursor: pointer;
-            display: flex; flex-direction: column; align-items: center; gap: 4px;
-            font-family: var(--font-display); font-size: 11px; font-weight: 700; text-align: center;
-        }
+        .power-tile { padding: 10px 6px; border-radius: 12px; background: rgba(16, 7, 34, 0.92); border: 1px solid var(--border); color: #F5F3FF; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; font-family: var(--font-display); font-size: 11px; font-weight: 700; }
         .power-tile:active { transform: scale(0.95); }
-        .power-tile .p-ico { font-size: 16px; }
 
-        .card {
-            background: var(--bg-card); border: 1px solid var(--border);
-            border-radius: 16px; padding: 14px; margin-bottom: 12px;
-            box-shadow: 0 8px 22px rgba(2, 10, 36, 0.48);
-        }
-        .card-head {
-            display: flex; align-items: center; justify-content: space-between; gap: 8px;
-            margin-bottom: 11px; padding-bottom: 8px; border-bottom: 1px solid rgba(96, 165, 250, 0.2);
-        }
-        .card-title { font-family: var(--font-display); font-size: 16px; font-weight: 700; color: var(--gold); letter-spacing: 0.5px; display: flex; align-items: center; gap: 6px; }
-        .badge {
-            font-family: var(--font-mono); font-size: 9px; font-weight: 700;
-            padding: 2.5px 8px; border-radius: 999px;
-            background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(56, 189, 248, 0.4); color: #E0F2FE;
-        }
-        .badge.green { background: rgba(52, 211, 153, 0.16); border-color: rgba(52, 211, 153, 0.45); color: #A7F3D0; }
-        .badge.red { background: rgba(248, 113, 113, 0.16); border-color: rgba(248, 113, 113, 0.45); color: #FECACA; }
-        .badge.gold { background: rgba(251, 191, 36, 0.16); border-color: rgba(251, 191, 36, 0.45); color: #FEF08A; }
+        .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 14px; margin-bottom: 12px; }
+        .card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 11px; padding-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,0.12); }
+        .card-title { font-family: var(--font-display); font-size: 16px; font-weight: 700; color: var(--gold); letter-spacing: 0.5px; }
+        .badge { font-family: var(--font-mono); font-size: 9px; font-weight: 700; padding: 2.5px 8px; border-radius: 999px; background: rgba(168,85,247,0.18); border: 1px solid var(--border); color: #F3E8FF; }
+        .badge.green { background: rgba(52,211,153,0.16); border-color: rgba(52,211,153,0.45); color: #A7F3D0; }
+        .badge.red { background: rgba(248,113,113,0.16); border-color: rgba(248,113,113,0.45); color: #FECACA; }
+        .badge.gold { background: rgba(251,191,36,0.16); border-color: rgba(251,191,36,0.45); color: #FEF08A; }
 
-        /* FORMS */
-        .form-row { display: flex; gap: 8px; margin-bottom: 9px; align-items: center; }
-        .form-group { margin-bottom: 9px; flex: 1; }
+        .form-row { display: flex; gap: 8px; margin-bottom: 9px; align-items: center; flex-wrap: wrap; }
+        .form-group { margin-bottom: 9px; flex: 1; min-width: 110px; }
         .form-label { display: block; font-size: 10px; font-weight: 700; color: var(--muted); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.4px; }
-        .input, .select, .textarea {
-            width: 100%; padding: 9px 11px; border-radius: 10px;
-            border: 1px solid rgba(96, 165, 250, 0.36); background: rgba(3, 10, 31, 0.88);
-            color: #fff; font-family: var(--font-ui); font-size: 12px; font-weight: 600; outline: none;
-        }
-        .input:focus, .select:focus, .textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.18); }
-        .textarea { resize: vertical; min-height: 60px; }
+        .input, .select, .textarea { width: 100%; padding: 9px 11px; border-radius: 10px; border: 1px solid var(--border); background: rgba(6, 3, 14, 0.9); color: #fff; font-family: var(--font-ui); font-size: 12px; font-weight: 600; outline: none; }
+        .input:focus, .select:focus, .textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary-glow); }
+        .textarea { resize: vertical; min-height: 58px; }
 
-        .btn {
-            height: 38px; padding: 0 14px; border-radius: 10px; border: 1px solid #BAE6FD;
-            background: linear-gradient(180deg, #38BDF8 0%, #1D4ED8 100%);
-            color: #fff; font-family: var(--font-display); font-size: 13.5px; font-weight: 700;
-            letter-spacing: 0.6px; text-transform: uppercase; cursor: pointer;
-            display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-            transition: transform 0.14s ease, opacity 0.2s;
-        }
+        .btn { height: 38px; padding: 0 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.45); background: linear-gradient(180deg, var(--primary), #4C1D95); color: #fff; font-family: var(--font-display); font-size: 13.5px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
         .btn:active { transform: scale(0.96); }
         .btn:disabled { opacity: 0.55; cursor: not-allowed; }
         .btn.full { width: 100%; }
         .btn.sm { height: 28px; padding: 0 10px; font-size: 10.5px; border-radius: 8px; }
-        .btn.gold { background: linear-gradient(180deg, #FBBF24, #D97706); border-color: #FDE68A; color: #040E2C; }
+        .btn.gold { background: linear-gradient(180deg, #FBBF24, #B45309); border-color: #FDE68A; color: #090414; }
         .btn.green { background: linear-gradient(180deg, #10B981, #047857); border-color: #6EE7B7; }
         .btn.red { background: linear-gradient(180deg, #EF4444, #991B1B); border-color: #FCA5A5; }
-        .btn.ghost { background: rgba(11, 40, 120, 0.65); border-color: var(--border); color: #E0F2FE; }
+        .btn.ghost { background: rgba(25, 10, 52, 0.72); border-color: var(--border); color: #F5F3FF; }
 
-        /* SCANNER & SIMULATOR BOX */
-        .scanner-box, .sim-result-box {
-            padding: 11px; border-radius: 12px; background: rgba(3, 10, 31, 0.85);
-            border: 1px solid rgba(56, 189, 248, 0.4); margin-bottom: 10px;
-        }
-        .scan-status-row {
-            display: flex; justify-content: space-between; align-items: center;
-            font-family: var(--font-mono); font-size: 10px; color: #E0F2FE; margin-bottom: 6px;
-        }
-        .progress-track { width: 100%; height: 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.1); overflow: hidden; }
-        .progress-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #38BDF8, #FBBF24, #34D399); transition: width 0.18s linear; }
+        .hash-box { padding: 9px 10px; border-radius: 10px; background: rgba(6,3,14,0.94); border: 1px dashed rgba(251,191,36,0.55); font-family: var(--font-mono); font-size: 10px; color: #FEF08A; word-break: break-all; margin-top: 8px; }
+        .scanner-box, .sim-result-box { padding: 11px; border-radius: 12px; background: rgba(6,3,14,0.88); border: 1px solid var(--border); margin-bottom: 10px; }
+        .scan-status-row { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 10px; margin-bottom: 6px; }
+        .progress-track { width: 100%; height: 8px; border-radius: 999px; background: rgba(255,255,255,0.1); overflow: hidden; }
+        .progress-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, var(--primary), #FBBF24, #34D399); transition: width 0.18s linear; }
         .scan-log-line { margin-top: 6px; font-family: var(--font-mono); font-size: 9.5px; color: var(--gold); }
 
-        /* PILLS & CHIPS */
         .pill-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
-        .pill-btn {
-            flex: 1; min-width: 62px; text-align: center;
-            padding: 6px 8px; border-radius: 9px; font-family: var(--font-mono); font-size: 10.5px; font-weight: 700;
-            background: rgba(4, 14, 44, 0.88); border: 1px solid var(--border); color: var(--muted); cursor: pointer;
-        }
-        .pill-btn.active { background: rgba(56, 189, 248, 0.22); border-color: var(--primary); color: #fff; }
+        .pill-btn { flex: 1; min-width: 62px; text-align: center; padding: 6px 8px; border-radius: 9px; font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; background: rgba(9,4,20,0.88); border: 1px solid var(--border); color: var(--muted); cursor: pointer; }
+        .pill-btn.active { background: rgba(168,85,247,0.28); border-color: var(--primary); color: #fff; }
 
         .num-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin-bottom: 9px; }
-        .num-chip {
-            height: 31px; border-radius: 8px; font-family: var(--font-mono); font-size: 12px; font-weight: 800;
-            background: rgba(4, 14, 44, 0.85); border: 1px solid var(--border); color: #E0F2FE; cursor: pointer;
-            display: flex; align-items: center; justify-content: center;
-        }
-        .num-chip.selected { background: linear-gradient(180deg, #FBBF24, #D97706); color: #040E2C; border-color: #FDE68A; }
+        .num-chip { height: 31px; border-radius: 8px; font-family: var(--font-mono); font-size: 12px; font-weight: 800; background: rgba(9,4,20,0.85); border: 1px solid var(--border); color: #F5F3FF; cursor: pointer; }
+        .num-chip.selected { background: linear-gradient(180deg, #FBBF24, #D97706); color: #090414; border-color: #FDE68A; }
         .size-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 9px; }
-        .size-chip {
-            height: 33px; border-radius: 9px; font-family: var(--font-display); font-size: 14px; font-weight: 700;
-            background: rgba(4, 14, 44, 0.85); border: 1px solid var(--border); color: var(--muted); cursor: pointer;
-        }
-        .size-chip.active-big { background: rgba(251, 191, 36, 0.22); border-color: var(--gold); color: var(--gold); }
-        .size-chip.active-small { background: rgba(56, 189, 248, 0.22); border-color: var(--primary); color: var(--primary); }
-        .rules-scroll { max-height: 230px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; margin-top: 8px; padding-right: 2px; }
+        .size-chip { height: 33px; border-radius: 9px; font-family: var(--font-display); font-size: 14px; font-weight: 700; background: rgba(9,4,20,0.85); border: 1px solid var(--border); color: var(--muted); cursor: pointer; }
+        .size-chip.active-big { background: rgba(251,191,36,0.22); border-color: var(--gold); color: var(--gold); }
+        .size-chip.active-small { background: rgba(168,85,247,0.28); border-color: var(--primary); color: #fff; }
+        .rules-scroll { max-height: 230px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
 
-        .toggle-row {
-            display: flex; align-items: center; justify-content: space-between;
-            padding: 9px 11px; border-radius: 10px; background: rgba(3, 10, 31, 0.65);
-            border: 1px solid rgba(96, 165, 250, 0.22); margin-bottom: 9px;
-        }
-        .toggle-label { font-size: 12px; font-weight: 700; color: #E0F2FE; }
+        .toggle-row { display: flex; align-items: center; justify-content: space-between; padding: 9px 11px; border-radius: 10px; background: rgba(6,3,14,0.68); border: 1px solid var(--border); margin-bottom: 9px; }
+        .toggle-label { font-size: 12px; font-weight: 700; color: #F5F3FF; }
         .switch { position: relative; width: 42px; height: 22px; display: inline-block; }
         .switch input { opacity: 0; width: 0; height: 0; }
-        .slider {
-            position: absolute; cursor: pointer; inset: 0; background: #1E3A8A;
-            border-radius: 999px; transition: 0.25s; border: 1px solid rgba(147, 197, 253, 0.35);
-        }
-        .slider:before {
-            position: absolute; content: ""; height: 16px; width: 16px; left: 2px; bottom: 2px;
-            background: #fff; border-radius: 50%; transition: 0.25s;
-        }
+        .slider { position: absolute; cursor: pointer; inset: 0; background: #2E1065; border-radius: 999px; transition: 0.25s; border: 1px solid var(--border); }
+        .slider:before { position: absolute; content: ""; height: 16px; width: 16px; left: 2px; bottom: 2px; background: #fff; border-radius: 50%; transition: 0.25s; }
         input:checked + .slider { background: #EF4444; border-color: #FCA5A5; }
         input:checked + .slider:before { transform: translateX(20px); }
 
-        /* LISTS & CHARTS */
         .list-stack { display: flex; flex-direction: column; gap: 8px; }
-        .list-item {
-            padding: 10px; border-radius: 12px; background: rgba(3, 10, 31, 0.74);
-            border: 1px solid rgba(96, 165, 250, 0.24);
-            display: flex; flex-direction: column; gap: 6px;
-        }
+        .list-item { padding: 10px; border-radius: 12px; background: rgba(6,3,14,0.78); border: 1px solid var(--border); display: flex; flex-direction: column; gap: 6px; }
         .item-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
         .item-id { font-family: var(--font-mono); font-size: 13px; font-weight: 700; color: #fff; }
         .item-meta { font-family: var(--font-mono); font-size: 9.5px; color: var(--muted); word-break: break-all; }
-        .item-actions { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 2px; }
+        .item-actions { display: flex; gap: 5px; flex-wrap: wrap; }
 
-        .chart-wrap {
-            display: flex; align-items: flex-end; gap: 3px; height: 78px;
-            padding: 8px 4px 2px; background: rgba(3, 10, 31, 0.65);
-            border-radius: 10px; border: 1px solid rgba(96, 165, 250, 0.2);
-        }
+        .chart-wrap { display: flex; align-items: flex-end; gap: 3px; height: 78px; padding: 8px 4px 2px; background: rgba(6,3,14,0.68); border-radius: 10px; border: 1px solid var(--border); }
         .chart-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; height: 100%; justify-content: flex-end; }
-        .chart-bar { width: 100%; min-height: 3px; border-radius: 3px 3px 0 0; background: linear-gradient(180deg, #38BDF8, #1D4ED8); }
+        .chart-bar { width: 100%; min-height: 3px; border-radius: 3px 3px 0 0; background: linear-gradient(180deg, var(--primary), #4C1D95); }
         .chart-lbl { font-family: var(--font-mono); font-size: 7px; color: var(--muted); }
 
         .report-table { width: 100%; border-collapse: collapse; font-size: 10.5px; margin-top: 8px; }
-        .report-table th, .report-table td {
-            padding: 6px 5px; text-align: left; border-bottom: 1px solid rgba(96, 165, 250, 0.2);
-            font-family: var(--font-mono);
-        }
+        .report-table th, .report-table td { padding: 6px 5px; text-align: left; border-bottom: 1px solid var(--border); font-family: var(--font-mono); }
         .report-table th { color: var(--gold); font-size: 9.5px; }
 
-        /* BOTTOM APP NAV */
-        .bottom-nav {
-            position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
-            width: 100%; max-width: 520px; z-index: 60;
-            background: rgba(5, 16, 48, 0.96); backdrop-filter: blur(16px);
-            border-top: 1px solid var(--border);
-            display: grid; grid-template-columns: repeat(5, 1fr);
-            padding: 6px 5px calc(6px + env(safe-area-inset-bottom));
-        }
-        .nav-btn {
-            background: transparent; border: none; color: var(--muted);
-            display: flex; flex-direction: column; align-items: center; justify-content: center;
-            gap: 2px; padding: 5px 2px; border-radius: 11px; cursor: pointer; transition: 0.2s;
-        }
+        .bottom-nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 520px; z-index: 60; background: rgba(10,5,22,0.96); backdrop-filter: blur(16px); border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(5, 1fr); padding: 6px 5px calc(6px + env(safe-area-inset-bottom)); }
+        .nav-btn { background: transparent; border: none; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 5px 2px; border-radius: 11px; cursor: pointer; }
         .nav-btn .nav-ico { font-size: 16px; line-height: 1; }
-        .nav-btn .nav-txt { font-family: var(--font-display); font-size: 10.5px; font-weight: 700; letter-spacing: 0.4px; }
-        .nav-btn.active { color: #fff; background: rgba(56, 189, 248, 0.18); }
-        .nav-btn.active .nav-ico { transform: scale(1.1); filter: drop-shadow(0 0 6px var(--primary)); }
+        .nav-btn .nav-txt { font-family: var(--font-display); font-size: 10.5px; font-weight: 700; }
+        .nav-btn.active { color: #fff; background: rgba(168,85,247,0.22); }
 
-        #toast {
-            position: fixed; top: 14px; left: 50%; transform: translateX(-50%) translateY(-20px);
-            background: #0B2878; color: #FEF9C3; border: 1px solid rgba(96, 165, 250, 0.65);
-            padding: 8px 16px; border-radius: 10px; font-size: 11px; font-weight: 700;
-            z-index: 99999; opacity: 0; pointer-events: none; transition: 0.25s ease;
-            box-shadow: 0 8px 22px rgba(2, 10, 36, 0.85); max-width: 90vw; text-align: center;
-        }
+        #toast { position: fixed; top: 14px; left: 50%; transform: translateX(-50%) translateY(-20px); background: #2E1065; color: #FEF9C3; border: 1px solid var(--border); padding: 8px 16px; border-radius: 10px; font-size: 11px; font-weight: 700; z-index: 99999; opacity: 0; pointer-events: none; transition: 0.25s ease; max-width: 90vw; text-align: center; }
         #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
         .empty-state { text-align: center; padding: 18px 10px; font-size: 11px; color: var(--muted); }
         .hidden { display: none !important; }
 
@@ -296,7 +159,6 @@
 </head>
 <body>
 
-    <!-- ADMIN PIN LOCK -->
     <div id="lockScreen" class="lock-screen">
         <div class="lock-card">
             <img src="khelv.png" alt="Khelv" class="lock-logo" onerror="this.style.display='none'">
@@ -310,7 +172,6 @@
     </div>
 
     <div class="app-shell">
-        <!-- TOP BAR -->
         <header class="top-bar">
             <div class="brand-wrap">
                 <img src="khelv.png" alt="Khelv" onerror="this.style.display='none'">
@@ -318,60 +179,29 @@
             </div>
             <div class="top-actions">
                 <div class="live-pill"><span class="live-dot"></span> <span id="topOnlineCount">0</span> LIVE</div>
-                <button class="icon-btn" title="Lock Admin App" onclick="AdminAuth.lock()">🔒</button>
+                <button class="icon-btn" title="Lock" onclick="AdminAuth.lock()">🔒</button>
             </div>
         </header>
 
-        <!-- MAIN CONTENT -->
         <main class="main-content">
-
-            <!-- ================= TAB 1: HOME ================= -->
+            <!-- TAB 1: HOME -->
             <section id="tab-home" class="tab-view active">
                 <div class="stat-grid">
-                    <div class="stat-card">
-                        <div class="stat-label">Online Now</div>
-                        <div class="stat-val" id="statOnline">0</div>
-                        <div class="stat-sub" id="statOnlineSplit">VIP: 0 • Trial: 0</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-label">Approved VIPs</div>
-                        <div class="stat-val" id="statVips">0</div>
-                        <div class="stat-sub" id="statVipsActive">Active: 0</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-label">Trial Devices</div>
-                        <div class="stat-val" id="statTrials">0</div>
-                        <div class="stat-sub">Tracked FPs</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-label">Blacklisted</div>
-                        <div class="stat-val" id="statBlocked" style="color:var(--red);">0</div>
-                        <div class="stat-sub">IPs + Devices</div>
-                    </div>
+                    <div class="stat-card"><div class="stat-label">Online Now</div><div class="stat-val" id="statOnline">0</div><div class="stat-sub" id="statOnlineSplit">VIP: 0 • Trial: 0</div></div>
+                    <div class="stat-card"><div class="stat-label">Approved VIPs</div><div class="stat-val" id="statVips">0</div><div class="stat-sub" id="statVipsActive">Active: 0</div></div>
+                    <div class="stat-card"><div class="stat-label">Trial Devices</div><div class="stat-val" id="statTrials">0</div><div class="stat-sub">Tracked FPs</div></div>
+                    <div class="stat-card"><div class="stat-label">Blacklisted</div><div class="stat-val" id="statBlocked" style="color:var(--red);">0</div><div class="stat-sub">IPs + Devices</div></div>
                 </div>
 
-                <!-- QUICK POWER ACTIONS -->
                 <div class="power-grid">
-                    <button class="power-tile" onclick="AdminActions.kickAllSessions()">
-                        <span class="p-ico">⚡</span>
-                        <span>Kick All Live</span>
-                    </button>
-                    <button class="power-tile" onclick="AdminActions.resetAllTrials()">
-                        <span class="p-ico">🎁</span>
-                        <span>Reset All Trials</span>
-                    </button>
-                    <button class="power-tile" onclick="AdminActions.exportFullBackup()">
-                        <span class="p-ico">💾</span>
-                        <span>Backup DB</span>
-                    </button>
+                    <button class="power-tile" onclick="AdminActions.kickAllSessions()"><span>⚡</span><span>Kick All Live</span></button>
+                    <button class="power-tile" onclick="AdminActions.resetAllTrials()"><span>🎁</span><span>Reset Trials</span></button>
+                    <button class="power-tile" onclick="AdminActions.exportFullBackup()"><span>💾</span><span>Backup DB</span></button>
                 </div>
 
                 <div class="card">
-                    <div class="card-head">
-                        <div class="card-title">🔔 Broadcast Signal Alert</div>
-                        <span class="badge gold">Bell Feed</span>
-                    </div>
-                    <textarea id="broadcastInput" class="textarea" placeholder="Type alert message for all users' Bell icon..."></textarea>
+                    <div class="card-head"><div class="card-title">🔔 Broadcast Signal Alert</div><span class="badge gold">Bell Feed</span></div>
+                    <textarea id="broadcastInput" class="textarea" placeholder="Type alert message for all users..."></textarea>
                     <div class="form-row" style="margin-top:8px; margin-bottom:0;">
                         <button class="btn full" onclick="AdminActions.saveBroadcast()">PUSH ALERT</button>
                         <button class="btn ghost" onclick="AdminActions.clearBroadcast()">CLEAR</button>
@@ -379,48 +209,45 @@
                 </div>
 
                 <div class="card">
-                    <div class="card-head">
-                        <div class="card-title">📊 Hourly Extractions (24H)</div>
-                        <button class="btn sm ghost" onclick="AdminActions.resetAnalytics()">Reset</button>
-                    </div>
+                    <div class="card-head"><div class="card-title">📊 Hourly Extractions (24H)</div><button class="btn sm ghost" onclick="AdminActions.resetAnalytics()">Reset</button></div>
                     <div class="chart-wrap" id="hourlyChart"></div>
                 </div>
 
                 <div class="card">
-                    <div class="card-head">
-                        <div class="card-title">🟢 Live Active Sessions</div>
-                        <span class="badge green" id="sessionCountBadge">0 Online</span>
-                    </div>
-                    <div class="list-stack" id="liveSessionsList">
-                        <div class="empty-state">No active users online right now.</div>
-                    </div>
+                    <div class="card-head"><div class="card-title">🟢 Live Active Sessions</div><span class="badge green" id="sessionCountBadge">0 Online</span></div>
+                    <div class="list-stack" id="liveSessionsList"><div class="empty-state">No active users online.</div></div>
+                </div>
+
+                <div class="card">
+                    <div class="card-head"><div class="card-title">🧾 Recent Admin Audit</div><span class="badge" id="auditCountBadge">0</span></div>
+                    <div class="list-stack" id="auditLogList"><div class="empty-state">No admin actions yet.</div></div>
                 </div>
             </section>
 
-            <!-- ================= TAB 2: UIDs ================= -->
+            <!-- TAB 2: UIDs -->
             <section id="tab-uids" class="tab-view">
                 <div class="card">
-                    <div class="card-head">
-                        <div class="card-title">➕ Approve Single or Bulk VIP UIDs</div>
-                    </div>
+                    <div class="card-head"><div class="card-title">➕ Approve VIP UIDs</div></div>
                     <div class="form-group">
                         <label class="form-label">Game UID(s) — Single or Bulk (Comma / New Line)</label>
                         <textarea id="newUidInput" class="textarea" style="min-height:54px; font-family:var(--font-mono);" placeholder="123456&#10;789012, 345678"></textarea>
                     </div>
                     <label class="form-label">Validity Duration</label>
                     <div class="pill-row" id="durationPills">
-                        <button class="pill-btn" data-days="1" onclick="AdminActions.selectDays(this, 1)">1 Day</button>
-                        <button class="pill-btn active" data-days="7" onclick="AdminActions.selectDays(this, 7)">7 Days</button>
-                        <button class="pill-btn" data-days="30" onclick="AdminActions.selectDays(this, 30)">30 Days</button>
-                        <button class="pill-btn" data-days="0" onclick="AdminActions.selectDays(this, 0)">Lifetime</button>
+                        <button class="pill-btn" onclick="AdminActions.selectDays(this, 1)">1 Day</button>
+                        <button class="pill-btn active" onclick="AdminActions.selectDays(this, 7)">7 Days</button>
+                        <button class="pill-btn" onclick="AdminActions.selectDays(this, 30)">30 Days</button>
+                        <button class="pill-btn" onclick="AdminActions.selectDays(this, 0)">Lifetime</button>
                     </div>
                     <button class="btn full green" onclick="AdminActions.addUid()">APPROVE VIP UID(s)</button>
                 </div>
 
                 <div class="card">
-                    <div class="card-head">
-                        <div class="card-title">👑 Approved VIP List</div>
-                        <span class="badge" id="vipListCount">0</span>
+                    <div class="card-head"><div class="card-title">👑 Approved VIP List</div><span class="badge" id="vipListCount">0</span></div>
+                    <div class="form-row">
+                        <button class="btn sm green" onclick="AdminActions.bulkToggleUids(true)">Enable All</button>
+                        <button class="btn sm red" onclick="AdminActions.bulkToggleUids(false)">Pause All</button>
+                        <button class="btn sm ghost" onclick="AdminActions.exportUidsCsv()">Export CSV</button>
                     </div>
                     <div class="pill-row" id="uidFilterPills">
                         <button class="pill-btn active" onclick="AdminUI.setUidFilter(this, 'all')">All</button>
@@ -429,325 +256,192 @@
                         <button class="pill-btn" onclick="AdminUI.setUidFilter(this, 'expired')">Expired</button>
                     </div>
                     <input type="text" id="uidSearchInput" class="input" placeholder="Search UID or Device ID..." style="margin-bottom:10px;" oninput="AdminUI.renderUids()">
-                    <div class="list-stack" id="vipUidList">
-                        <div class="empty-state">No approved UIDs yet.</div>
-                    </div>
+                    <div class="list-stack" id="vipUidList"><div class="empty-state">No approved UIDs yet.</div></div>
                 </div>
             </section>
 
-            <!-- ================= TAB 3: WINGO RESULT ENGINE ================= -->
+            <!-- TAB 3: WINGO MATRIX ENGINE -->
             <section id="tab-engine" class="tab-view">
-                <!-- 3000-5000 ROUNDS AUTO SCANNER -->
                 <div class="card">
-                    <div class="card-head">
-                        <div class="card-title">🚀 Auto-Scan & Set Engine</div>
-                        <span class="badge green" id="engineRuleCount">0 Rules</span>
-                    </div>
-
+                    <div class="card-head"><div class="card-title">🚀 Auto-Scan & Matrix Engine</div><span class="badge green" id="engineRuleCount">0 Rules</span></div>
                     <div class="form-group">
-                        <label class="form-label">1. Select Wingo Mode</label>
+                        <label class="form-label">WinGo Mode</label>
                         <select id="patMode" class="select" onchange="WingoEngineAdmin.onModeChange()">
                             <option value="patterns">WinGo 1M (patterns)</option>
                             <option value="patterns_30s">WinGo 30S (patterns_30s)</option>
                         </select>
                     </div>
-
-                    <label class="form-label">2. Select Rounds Depth</label>
+                    <label class="form-label">Rounds Depth</label>
                     <div class="pill-row" id="scanDepthPills">
                         <button class="pill-btn" onclick="WingoEngineAdmin.setScanDepth(this, 3000)">3,000</button>
                         <button class="pill-btn active" onclick="WingoEngineAdmin.setScanDepth(this, 4000)">4,000</button>
                         <button class="pill-btn" onclick="WingoEngineAdmin.setScanDepth(this, 5000)">5,000</button>
                     </div>
-
                     <div id="scannerBox" class="scanner-box hidden">
-                        <div class="scan-status-row">
-                            <span id="scanPhaseText">Initializing live feed...</span>
-                            <span id="scanPctText">0%</span>
-                        </div>
-                        <div class="progress-track">
-                            <div id="scanProgressFill" class="progress-fill"></div>
-                        </div>
+                        <div class="scan-status-row"><span id="scanPhaseText">Initializing...</span><span id="scanPctText">0%</span></div>
+                        <div class="progress-track"><div id="scanProgressFill" class="progress-fill"></div></div>
                         <div class="scan-log-line" id="scanLogLine">Ready...</div>
                     </div>
-
                     <button id="btnAutoScan" class="btn full gold" onclick="WingoEngineAdmin.runAutoScanner()">⚡ SCAN ROUNDS & AUTO-SET ALL 100</button>
-
                     <div class="form-row" style="margin-top:8px; margin-bottom:0;">
-                        <label class="btn sm ghost full" style="cursor:pointer;">
-                            📂 Upload TXT/CSV Dump
-                            <input type="file" accept=".txt,.csv,.json" style="display:none;" onchange="WingoEngineAdmin.handleFileScan(event)">
-                        </label>
+                        <button class="btn sm ghost full" onclick="WingoEngineAdmin.copyMatrixHash()">#️⃣ Copy Hash</button>
+                        <button class="btn sm ghost full" onclick="WingoEngineAdmin.copyMatrixJson()">📋 Copy JSON</button>
+                        <button class="btn sm ghost full" onclick="WingoEngineAdmin.cloneMatrixMode()">⧉ Clone 1M↔30S</button>
+                    </div>
+                    <div id="matrixHashBox" class="hash-box">SHA-256 Matrix Hash: —</div>
+                    <div class="form-row" style="margin-top:8px; margin-bottom:0;">
+                        <label class="btn sm ghost full" style="cursor:pointer;">📂 Upload TXT/CSV Dump<input type="file" accept=".txt,.csv,.json" style="display:none;" onchange="WingoEngineAdmin.handleFileScan(event)"></label>
                         <button class="btn sm red" onclick="WingoEngineAdmin.clearAllRules()">Clear All</button>
                     </div>
                 </div>
 
-                <!-- LIVE SIGNAL SIMULATOR -->
                 <div class="card">
-                    <div class="card-head">
-                        <div class="card-title">🧪 Live Signal Simulator</div>
-                        <span class="badge">Test Call</span>
-                    </div>
+                    <div class="card-head"><div class="card-title">🧪 Exact Matrix Pair Tester</div><span class="badge">n1-n2</span></div>
                     <div class="form-row">
-                        <input type="number" min="0" max="9" id="simN1" class="input" value="5" placeholder="N1">
-                        <input type="number" min="0" max="9" id="simN2" class="input" value="8" placeholder="N2">
+                        <input type="number" min="0" max="9" id="simN1" class="input" value="1" placeholder="Latest N1">
+                        <input type="number" min="0" max="9" id="simN2" class="input" value="9" placeholder="Prev N2">
                         <button class="btn" onclick="WingoEngineAdmin.runSimulator()">TEST</button>
                     </div>
                     <div id="simResultBox" class="sim-result-box hidden" style="margin-bottom:0; font-family:var(--font-mono); font-size:11px;"></div>
                 </div>
 
-                <!-- MANUAL ONE-TAP PAIR OVERRIDE -->
                 <div class="card">
-                    <div class="card-head">
-                        <div class="card-title">🎯 Manual Pair Override</div>
-                        <span class="badge">1-Tap Edit</span>
-                    </div>
+                    <div class="card-head"><div class="card-title">🎯 Manual Pair Override</div><span class="badge">1-Tap Edit</span></div>
                     <div class="form-row">
-                        <div class="form-group">
-                            <label class="form-label">Prev N1</label>
-                            <select id="patN1" class="select" onchange="WingoEngineAdmin.loadSelectedPair()"></select>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">Prev N2</label>
-                            <select id="patN2" class="select" onchange="WingoEngineAdmin.loadSelectedPair()"></select>
-                        </div>
+                        <div class="form-group"><label class="form-label">Latest N1</label><select id="patN1" class="select" onchange="WingoEngineAdmin.loadSelectedPair()"></select></div>
+                        <div class="form-group"><label class="form-label">Prev N2</label><select id="patN2" class="select" onchange="WingoEngineAdmin.loadSelectedPair()"></select></div>
                     </div>
-
                     <div class="size-row">
                         <button class="size-chip active-big" id="btnSizeBig" onclick="WingoEngineAdmin.setSize('BIG')">BIG (5–9)</button>
                         <button class="size-chip" id="btnSizeSmall" onclick="WingoEngineAdmin.setSize('SMALL')">SMALL (0–4)</button>
                     </div>
-
                     <div class="num-grid" id="engineNumGrid"></div>
-
                     <div class="form-row" style="margin-bottom:0;">
                         <input type="text" id="patValue" class="input" placeholder="BIG [5] [8]" style="font-family:var(--font-mono); color:var(--gold);">
                         <button class="btn green" onclick="WingoEngineAdmin.saveRule()">SAVE</button>
                     </div>
                 </div>
 
-                <!-- SAVED RULES LIST -->
                 <div class="card">
-                    <div class="card-head">
-                        <div class="card-title">📋 Saved Pattern Rules</div>
-                    </div>
-                    <input type="text" id="ruleSearchInput" class="input" placeholder="Filter pairs (e.g. 5-8 or BIG)..." oninput="WingoEngineAdmin.renderRulesList()">
-                    <div class="rules-scroll" id="savedRulesList">
-                        <div class="empty-state">No saved rules for this mode yet.</div>
-                    </div>
+                    <div class="card-head"><div class="card-title">📋 Saved Pattern Rules</div></div>
+                    <input type="text" id="ruleSearchInput" class="input" placeholder="Filter pairs (e.g. 1-9 or BIG)..." oninput="WingoEngineAdmin.renderRulesList()">
+                    <div class="rules-scroll" id="savedRulesList"><div class="empty-state">No saved rules.</div></div>
                 </div>
             </section>
 
-            <!-- ================= TAB 4: GAMES & SETTINGS ================= -->
+            <!-- TAB 4: WINGO & SETTINGS -->
             <section id="tab-games" class="tab-view">
                 <div class="card">
-                    <div class="card-head">
-                        <div class="card-title">⚡ Wingo Smart Control</div>
-                        <span class="badge" id="wingoStatusBadge">LIVE</span>
-                    </div>
+                    <div class="card-head"><div class="card-title">⚡ WinGo Live Control</div><span class="badge" id="wingoStatusBadge">LIVE</span></div>
                     <div class="toggle-row">
                         <span class="toggle-label">Maintenance Mode</span>
                         <label class="switch"><input type="checkbox" id="wingoMaintToggle"><span class="slider"></span></label>
                     </div>
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label class="form-label">ETA Countdown</label>
-                            <input type="text" id="wingoEta" class="input" placeholder="e.g. 2 Hours">
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">Display Prob</label>
-                            <input type="text" id="wingoProb" class="input" placeholder="74%">
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label">Wingo Iframe Link</label>
-                        <input type="text" id="wingoLink" class="input" placeholder="https://www.khelv18.com/...">
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label">Maintenance Note</label>
-                        <input type="text" id="wingoNote" class="input" placeholder="Signal node paused by Admin.">
-                    </div>
-                    <button class="btn full" onclick="AdminActions.saveGameControl('wingo')">SAVE WINGO CONTROL</button>
+                    <div class="form-group"><label class="form-label">ETA Countdown</label><input type="text" id="wingoEta" class="input" placeholder="e.g. 2 Hours"></div>
+                    <div class="form-group"><label class="form-label">Wingo Iframe Link</label><input type="text" id="wingoLink" class="input" placeholder="https://www.khelv18.com/..."></div>
+                    <div class="form-group"><label class="form-label">Maintenance Note</label><input type="text" id="wingoNote" class="input" placeholder="Signal node paused by Admin."></div>
+                    <button class="btn full" onclick="AdminActions.saveWingoControl()">SAVE WINGO CONTROL</button>
                 </div>
 
                 <div class="card">
-                    <div class="card-head">
-                        <div class="card-title">🐉 Dragon Tiger Control</div>
-                        <span class="badge" id="dtStatusBadge">LIVE</span>
-                    </div>
+                    <div class="card-head"><div class="card-title">⚙️ Global Settings & 12 Themes</div></div>
                     <div class="toggle-row">
-                        <span class="toggle-label">Maintenance Mode</span>
-                        <label class="switch"><input type="checkbox" id="dtMaintToggle"><span class="slider"></span></label>
-                    </div>
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label class="form-label">ETA Countdown</label>
-                            <input type="text" id="dtEta" class="input" placeholder="e.g. 3 Hours">
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">Display Prob</label>
-                            <input type="text" id="dtProb" class="input" placeholder="72%">
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label">Dragon Tiger Iframe Link</label>
-                        <input type="text" id="dtLink" class="input" placeholder="https://www.khelv18.com/#/home">
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label">Maintenance Note</label>
-                        <input type="text" id="dtNote" class="input" placeholder="Signal node paused by Admin.">
-                    </div>
-                    <button class="btn full" onclick="AdminActions.saveGameControl('dt')">SAVE DRAGON TIGER</button>
-                </div>
-
-                <div class="card">
-                    <div class="card-head">
-                        <div class="card-title">⚙️ Global Settings & Backup</div>
-                    </div>
-                    <div class="toggle-row">
-                        <span class="toggle-label">Global Maintenance (Blocks All Login)</span>
+                        <span class="toggle-label">Global Maintenance (Block Login)</span>
                         <label class="switch"><input type="checkbox" id="globalMaintToggle"><span class="slider"></span></label>
                     </div>
                     <div class="form-row">
-                        <div class="form-group">
-                            <label class="form-label">Free Trials</label>
-                            <input type="number" id="setFreeTrials" class="input" placeholder="10">
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">UID Min</label>
-                            <input type="number" id="setUidMin" class="input" placeholder="5">
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">UID Max</label>
-                            <input type="number" id="setUidMax" class="input" placeholder="8">
-                        </div>
+                        <div class="form-group"><label class="form-label">Free Trials (0 = Deposit)</label><input type="number" id="setFreeTrials" class="input" placeholder="10"></div>
+                        <div class="form-group"><label class="form-label">UID Min</label><input type="number" id="setUidMin" class="input" placeholder="5"></div>
+                        <div class="form-group"><label class="form-label">UID Max</label><input type="number" id="setUidMax" class="input" placeholder="8"></div>
                     </div>
                     <div class="form-group">
-                        <label class="form-label">Default Register Link (force_link)</label>
-                        <input type="text" id="setForceLink" class="input" placeholder="https://www.khelv18.com/#/register?...">
+                        <label class="form-label">Panel Color Theme (All Users)</label>
+                        <select id="setUiTheme" class="select" onchange="applyThemeClass(this.value)">
+                            <option value="purple">Purple (Default)</option>
+                            <option value="red">Red</option>
+                            <option value="green">Green</option>
+                            <option value="blue">Blue</option>
+                            <option value="cyan">Cyan</option>
+                            <option value="gold">Gold</option>
+                            <option value="pink">Pink</option>
+                            <option value="orange">Orange</option>
+                            <option value="rose">Rose</option>
+                            <option value="indigo">Indigo</option>
+                            <option value="lime">Lime</option>
+                            <option value="amber">Amber</option>
+                        </select>
                     </div>
-                    <div class="form-group">
-                        <label class="form-label">Deposit / Recharge Link</label>
-                        <input type="text" id="setDepositLink" class="input" placeholder="https://www.khelv18.com/#/wallet/Recharge">
-                    </div>
+                    <div class="form-group"><label class="form-label">Register Link (force_link)</label><input type="text" id="setForceLink" class="input" placeholder="https://www.khelv18.com/#/register?..."></div>
+                    <div class="form-group"><label class="form-label">Deposit Link</label><input type="text" id="setDepositLink" class="input" placeholder="https://www.khelv18.com/#/wallet/Recharge"></div>
                     <div class="form-row">
-                        <div class="form-group">
-                            <label class="form-label">Pattern Date Label</label>
-                            <input type="text" id="setPdfDate" class="input" placeholder="V2 LIVE">
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">Admin PIN</label>
-                            <input type="text" id="setAdminPin" class="input" placeholder="7860">
-                        </div>
+                        <div class="form-group"><label class="form-label">PDF Date (DD/MM)</label><input type="text" id="setPdfDate" class="input" placeholder="26/12"></div>
+                        <div class="form-group"><label class="form-label">Admin PIN</label><input type="text" id="setAdminPin" class="input" placeholder="7860"></div>
                     </div>
                     <button class="btn full gold" onclick="AdminActions.saveGlobalSettings()">SAVE GLOBAL SETTINGS</button>
-
                     <div class="form-row" style="margin-top:10px; margin-bottom:0;">
                         <button class="btn sm ghost full" onclick="AdminActions.exportFullBackup()">⬇️ Export JSON</button>
-                        <label class="btn sm ghost full" style="cursor:pointer;">
-                            ⬆️ Restore JSON
-                            <input type="file" accept=".json" style="display:none;" onchange="AdminActions.restoreFullBackup(event)">
-                        </label>
+                        <label class="btn sm ghost full" style="cursor:pointer;">⬆️ Restore JSON<input type="file" accept=".json" style="display:none;" onchange="AdminActions.restoreFullBackup(event)"></label>
                     </div>
                 </div>
             </section>
 
-            <!-- ================= TAB 5: GUARD & REPORTS ================= -->
+            <!-- TAB 5: GUARD & REPORTS -->
             <section id="tab-more" class="tab-view">
                 <div class="seg-tabs">
                     <button class="seg-btn active" id="segGuard" onclick="AdminUI.switchSubTab('guard')">🛡️ Guard & Trials</button>
                     <button class="seg-btn" id="segReports" onclick="AdminUI.switchSubTab('reports')">📄 PDF & Reports</button>
                 </div>
 
-                <!-- SUB: GUARD -->
                 <div id="sub-guard">
                     <div class="card">
-                        <div class="card-head">
-                            <div class="card-title">🚫 Quick Blacklist</div>
-                        </div>
+                        <div class="card-head"><div class="card-title">🚫 Quick Blacklist</div></div>
                         <div class="form-row">
-                            <select id="blockType" class="select" style="max-width:120px;">
-                                <option value="blacklist_devices">Device/FP</option>
-                                <option value="blacklist_ips">IP Key</option>
-                            </select>
+                            <select id="blockType" class="select" style="max-width:120px;"><option value="blacklist_devices">Device/FP</option><option value="blacklist_ips">IP Key</option></select>
                             <input type="text" id="blockKeyInput" class="input" placeholder="Paste IP Key or Device/FP">
                         </div>
                         <button class="btn full red" onclick="AdminActions.manualBlacklist()">BLOCK PERMANENTLY</button>
                     </div>
-
                     <div class="card">
-                        <div class="card-head">
-                            <div class="card-title">⏳ Active Trial Locks</div>
-                            <span class="badge gold" id="trialLockCount">0</span>
-                        </div>
-                        <div class="list-stack" id="trialLocksList">
-                            <div class="empty-state">No trial records found.</div>
-                        </div>
+                        <div class="card-head"><div class="card-title">⏳ Active Trial Locks</div><span class="badge gold" id="trialLockCount">0</span></div>
+                        <div class="list-stack" id="trialLocksList"><div class="empty-state">No trial records.</div></div>
                     </div>
-
                     <div class="card">
-                        <div class="card-head">
-                            <div class="card-title">🛡️ Blacklisted IPs & Devices</div>
-                            <span class="badge red" id="blacklistCount">0</span>
-                        </div>
-                        <div class="list-stack" id="blacklistItemsList">
-                            <div class="empty-state">No blocked IPs or devices.</div>
-                        </div>
+                        <div class="card-head"><div class="card-title">🛡️ Blacklisted IPs & Devices</div><span class="badge red" id="blacklistCount">0</span></div>
+                        <div class="list-stack" id="blacklistItemsList"><div class="empty-state">No blocked items.</div></div>
                     </div>
                 </div>
 
-                <!-- SUB: REPORTS -->
                 <div id="sub-reports" class="hidden">
                     <div class="card">
-                        <div class="card-head">
-                            <div class="card-title">📄 4-Digit PDF Export Desk</div>
-                        </div>
+                        <div class="card-head"><div class="card-title">📥 Export Code Queue</div><span class="badge gold" id="exportQueueCount">0</span></div>
+                        <div class="list-stack" id="exportQueueList"><div class="empty-state">No export requests.</div></div>
+                    </div>
+                    <div class="card">
+                        <div class="card-head"><div class="card-title">📄 4-Digit PDF Export Desk</div></div>
                         <div class="form-row" style="margin-bottom:0;">
-                            <input type="text" inputmode="numeric" maxlength="4" id="exportCodeInput" class="input" placeholder="Enter 4-Digit Code"
-                                style="text-align:center; letter-spacing:3px; font-family:var(--font-mono);"
-                                onkeydown="if(event.key === 'Enter') AdminActions.lookupExportCode()">
+                            <input type="text" inputmode="numeric" maxlength="4" id="exportCodeInput" class="input" placeholder="4-Digit Code" style="text-align:center; letter-spacing:3px; font-family:var(--font-mono);" onkeydown="if(event.key === 'Enter') AdminActions.lookupExportCode()">
                             <button class="btn" onclick="AdminActions.lookupExportCode()">FETCH</button>
                         </div>
                         <div id="printableReportArea" class="hidden" style="margin-top:12px;"></div>
                     </div>
-
                     <div class="card">
-                        <div class="card-head">
-                            <div class="card-title">🔍 UID Activity Lookup</div>
-                        </div>
+                        <div class="card-head"><div class="card-title">🔍 UID Activity Lookup</div></div>
                         <div class="form-row" style="margin-bottom:0;">
-                            <input type="text" inputmode="numeric" id="activityUidInput" class="input" placeholder="Enter Game UID"
-                                onkeydown="if(event.key === 'Enter') AdminActions.lookupUidActivity()">
+                            <input type="text" inputmode="numeric" id="activityUidInput" class="input" placeholder="Enter Game UID" onkeydown="if(event.key === 'Enter') AdminActions.lookupUidActivity()">
                             <button class="btn" onclick="AdminActions.lookupUidActivity()">CHECK</button>
                         </div>
                         <div id="uidActivityResult" style="margin-top:10px;"></div>
                     </div>
                 </div>
             </section>
-
         </main>
 
-        <!-- BOTTOM NAVIGATION -->
         <nav class="bottom-nav">
-            <button class="nav-btn active" data-tab="home" onclick="AdminUI.switchTab('home')">
-                <span class="nav-ico">🏠</span>
-                <span class="nav-txt">Home</span>
-            </button>
-            <button class="nav-btn" data-tab="uids" onclick="AdminUI.switchTab('uids')">
-                <span class="nav-ico">👑</span>
-                <span class="nav-txt">UIDs</span>
-            </button>
-            <button class="nav-btn" data-tab="engine" onclick="AdminUI.switchTab('engine')">
-                <span class="nav-ico">🚀</span>
-                <span class="nav-txt">Engine</span>
-            </button>
-            <button class="nav-btn" data-tab="games" onclick="AdminUI.switchTab('games')">
-                <span class="nav-ico">🎮</span>
-                <span class="nav-txt">Games</span>
-            </button>
-            <button class="nav-btn" data-tab="more" onclick="AdminUI.switchTab('more')">
-                <span class="nav-ico">🛡️</span>
-                <span class="nav-txt">Guard+</span>
-            </button>
+            <button class="nav-btn active" data-tab="home" onclick="AdminUI.switchTab('home')"><span class="nav-ico">🏠</span><span class="nav-txt">Home</span></button>
+            <button class="nav-btn" data-tab="uids" onclick="AdminUI.switchTab('uids')"><span class="nav-ico">👑</span><span class="nav-txt">UIDs</span></button>
+            <button class="nav-btn" data-tab="engine" onclick="AdminUI.switchTab('engine')"><span class="nav-ico">🚀</span><span class="nav-txt">Engine</span></button>
+            <button class="nav-btn" data-tab="games" onclick="AdminUI.switchTab('games')"><span class="nav-ico">🎮</span><span class="nav-txt">Settings</span></button>
+            <button class="nav-btn" data-tab="more" onclick="AdminUI.switchTab('more')"><span class="nav-ico">🛡️</span><span class="nav-txt">Guard+</span></button>
         </nav>
     </div>
 
@@ -755,701 +449,353 @@
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
-        import { getDatabase, ref, get, set, update, remove, onValue } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-database.js";
+        import { getDatabase, ref, get, set, update, remove, onValue, push } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-database.js";
 
         const CFG_B64 = "eyJhcGlLZXkiOiJBSXphU3lBSmszRTVJdGN6N0RVLW9wX2Jxd2dxU29ibUQ4cmZOcTgiLCJhdXRoRG9tYWluIjoic2lra2ltYWl0b29sLmZpcmViYXNlYXBwLmNvbSIsImRhdGFiYXNlVVJMIjoiaHR0cHM6Ly9zaWtraW1haXRvb2wtZGVmYXVsdC1ydGRiLmFzaWEtc291dGhlYXN0MS5maXJlYmFzZWRhdGFiYXNlLmFwcCIsInByb2plY3RJZCI6InNpa2tpbWFpdG9vbCJ9";
         const API_URLS = {
             patterns: atob("aHR0cHM6Ly9kcmF3LmFyLWxvdHRlcnkwMS5jb20vV2luR28vV2luR29fMU0vR2V0SGlzdG9yeUlzc3VlUGFnZS5qc29u"),
             patterns_30s: atob("aHR0cHM6Ly9kcmF3LmFyLWxvdHRlcnkwMS5jb20vV2luR28vV2luR29fMzBTL0dldEhpc3RvcnlJc3N1ZVBhZ2UuanNvbg==")
         };
-
         const app = initializeApp(JSON.parse(atob(CFG_B64)));
         const db = getDatabase(app);
 
-        let selectedDays = 7;
-        let uidFilter = 'all';
-        let currentAdminPin = "7860";
-        let state = {
-            sessions: {}, uids: {}, trialLocks: {},
-            blackIps: {}, blackDevs: {}, hourly: {},
-            patterns: {}, patterns_30s: {}
-        };
+        let selectedDays = 7, uidFilter = 'all', currentAdminPin = "7860";
+        let state = { sessions:{}, uids:{}, trialLocks:{}, blackIps:{}, blackDevs:{}, hourly:{}, patterns:{}, patterns_30s:{}, exportRequests:{}, auditLogs:{} };
 
         function toast(msg, isErr = false) {
             const t = document.getElementById('toast');
             t.innerText = msg;
-            t.style.background = isErr ? "rgba(127, 29, 29, 0.96)" : "#0B2878";
-            t.style.borderColor = isErr ? "rgba(248, 113, 113, 0.65)" : "rgba(96, 165, 250, 0.65)";
+            t.style.background = isErr ? "rgba(127, 29, 29, 0.96)" : "#2E1065";
             t.classList.add('show');
             setTimeout(() => t.classList.remove('show'), 2500);
         }
+        function esc(str) { return String(str || "").replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m])); }
+        function safeKey(str) { return String(str || "").trim().replace(/[.#$\[\]\/]/g, '_'); }
 
-        function esc(str) {
-            return String(str || "").replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+        window.applyThemeClass = function(themeVal) {
+            const v = String(themeVal || 'purple').trim().toLowerCase();
+            document.body.className = v && v !== 'purple' && ['red','green','blue','cyan','gold'].includes(v) ? `admin-theme-${v}` : '';
+        };
+        async function copyText(text, label = "Copied") {
+            if (!text) return toast("Nothing to copy", true);
+            try { if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); return toast(`${label}!`); } } catch (_) {}
+            const ta = document.createElement('textarea'); ta.value = text; ta.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(ta); ta.select();
+            try { document.execCommand('copy'); toast(`${label}!`); } catch (_) { toast("Copy failed", true); }
+            ta.remove();
+        }
+        async function computeSha256(str) {
+            const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+            return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+        async function writeAudit(action, detail = "") {
+            try { await push(ref(db, 'admin_audit_logs'), { action, detail, at: Date.now(), time: new Date().toLocaleTimeString([], { hour:'2-digit', minute:'2-digit', second:'2-digit' }) }); } catch (_) {}
         }
 
         window.AdminAuth = class {
             static async unlock() {
                 const entered = document.getElementById('adminPinInput').value.trim();
-                try {
-                    const snap = await get(ref(db, 'settings/admin_pin'));
-                    if(snap.exists() && String(snap.val()).trim()) currentAdminPin = String(snap.val()).trim();
-                } catch(e) {}
-
+                try { const snap = await get(ref(db, 'settings/admin_pin')); if(snap.exists() && String(snap.val()).trim()) currentAdminPin = String(snap.val()).trim(); } catch(_) {}
                 if(entered === currentAdminPin || entered === "7860") {
                     sessionStorage.setItem('khelv_admin_unlocked', '1');
                     document.getElementById('lockScreen').classList.add('hidden');
-                    toast("Admin App Unlocked");
-                } else {
-                    toast("Invalid Admin PIN", true);
-                }
+                    toast("Admin Unlocked"); writeAudit("UNLOCK", "Admin session opened");
+                } else toast("Invalid Admin PIN", true);
             }
-            static lock() {
-                sessionStorage.removeItem('khelv_admin_unlocked');
-                document.getElementById('adminPinInput').value = "";
-                document.getElementById('lockScreen').classList.remove('hidden');
-            }
+            static lock() { sessionStorage.removeItem('khelv_admin_unlocked'); document.getElementById('adminPinInput').value = ""; document.getElementById('lockScreen').classList.remove('hidden'); }
         };
 
         window.WingoEngineAdmin = class {
-            static size = "BIG";
-            static pickedNums = [5, 8];
-            static scanDepth = 4000;
-
+            static size = "BIG"; static pickedNums = [5, 8]; static scanDepth = 4000; static latestHash = "";
             static init() {
                 const opts = Array.from({length: 10}, (_, i) => `<option value="${i}">${i}</option>`).join('');
                 document.getElementById('patN1').innerHTML = opts;
                 document.getElementById('patN2').innerHTML = opts;
-                this.renderNumGrid();
-                this.syncPreview();
+                this.renderNumGrid(); this.syncPreview();
             }
-
-            static setScanDepth(btn, depth) {
-                this.scanDepth = depth;
-                document.querySelectorAll('#scanDepthPills .pill-btn').forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
+            static setScanDepth(btn, depth) { this.scanDepth = depth; document.querySelectorAll('#scanDepthPills .pill-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); }
+            static async refreshMatrixHash() {
+                const mode = document.getElementById('patMode').value, rules = state[mode] || {}, keys = Object.keys(rules).sort();
+                this.latestHash = await computeSha256(`${mode}|${keys.map(k => `${k}:${rules[k]}`).join('|')}`);
+                const box = document.getElementById('matrixHashBox');
+                if (box) box.innerText = `SHA-256 (${mode}, ${keys.length} rules): ${this.latestHash}`;
             }
-
+            static async copyMatrixHash() { await this.refreshMatrixHash(); await copyText(this.latestHash, "Hash Copied"); }
+            static async copyMatrixJson() { const mode = document.getElementById('patMode').value; await copyText(JSON.stringify({ mode, rules: state[mode] || {} }, null, 2), "JSON Copied"); }
+            static async cloneMatrixMode() {
+                const src = document.getElementById('patMode').value, dst = src === 'patterns' ? 'patterns_30s' : 'patterns', data = state[src] || {};
+                if (!Object.keys(data).length) return toast("Source matrix empty", true);
+                if (!confirm(`Clone ${Object.keys(data).length} rules from ${src} → ${dst}?`)) return;
+                await set(ref(db, dst), data); writeAudit("CLONE_MATRIX", `${src} → ${dst}`); toast(`Cloned to ${dst}!`);
+            }
             static runSimulator() {
-                const mode = document.getElementById('patMode').value;
+                const mode = document.getElementById('patMode').value, rules = state[mode] || {};
                 const n1 = Math.min(9, Math.max(0, parseInt(document.getElementById('simN1').value || 0, 10)));
                 const n2 = Math.min(9, Math.max(0, parseInt(document.getElementById('simN2').value || 0, 10)));
-                const key = `${n1}-${n2}`;
-                const dbVal = (state[mode] || {})[key] || null;
+                const k1 = `${n1}-${n2}`, k2 = `${n2}-${n1}`;
+                const hitKey = rules[k1] ? k1 : (rules[k2] ? k2 : (rules.default ? 'default' : null));
+                const dbVal = hitKey ? rules[hitKey] : null;
                 const box = document.getElementById('simResultBox');
-
-                const sum = n1 + n2;
-                let wBig = 50 + (dbVal ? (String(dbVal).toUpperCase().includes('BIG') ? 17 : -17) : 0);
-                if(sum >= 11) wBig += 15; else if(sum <= 6) wBig -= 15;
-                const isBig = wBig >= 50;
-
                 box.classList.remove('hidden');
-                box.innerHTML = `
-                    <div style="color:var(--muted);">Pair: <b style="color:#fff;">${key}</b> (${mode})</div>
-                    <div style="margin-top:4px;">DB Rule: <b style="color:var(--gold);">${esc(dbVal || 'NOT SET (Fallback Logic)')}</b></div>
-                    <div style="margin-top:4px;">Panel Call: <b style="color:${isBig ? 'var(--gold)' : 'var(--primary)'}; font-size:13px;">${isBig ? 'BIG' : 'SMALL'}</b> (Sum: ${sum})</div>
-                `;
+                box.innerHTML = hitKey
+                    ? `<div>Checked: <b style="color:#fff;">${k1}</b> → Matched <b style="color:var(--green);">${hitKey}</b></div><div style="margin-top:4px;">Result: <b style="color:var(--gold); font-size:13px;">${esc(dbVal)}</b></div>`
+                    : `<div style="color:var(--red);">No rule set for ${k1}, ${k2}, or default.</div>`;
             }
-
             static async runAutoScanner(customDigits = null) {
-                const mode = document.getElementById('patMode').value;
-                const btn = document.getElementById('btnAutoScan');
-                const box = document.getElementById('scannerBox');
-                const fill = document.getElementById('scanProgressFill');
-                const phase = document.getElementById('scanPhaseText');
-                const pct = document.getElementById('scanPctText');
-                const log = document.getElementById('scanLogLine');
-
-                btn.disabled = true;
-                box.classList.remove('hidden');
-                fill.style.width = "10%";
-                pct.innerText = "10%";
+                const mode = document.getElementById('patMode').value, btn = document.getElementById('btnAutoScan'), box = document.getElementById('scannerBox');
+                const fill = document.getElementById('scanProgressFill'), phase = document.getElementById('scanPhaseText'), pct = document.getElementById('scanPctText'), log = document.getElementById('scanLogLine');
+                btn.disabled = true; box.classList.remove('hidden'); fill.style.width = "10%"; pct.innerText = "10%";
                 phase.innerText = "Fetching live API rounds...";
-                log.innerText = `Connecting to ${mode === 'patterns' ? 'WinGo 1M' : 'WinGo 30S'} feed...`;
-
-                let seedDigits = [];
-                if(Array.isArray(customDigits) && customDigits.length >= 10) {
-                    seedDigits = customDigits;
-                } else {
-                    try {
-                        const res = await fetch(API_URLS[mode]);
-                        const json = await res.json();
-                        const list = json?.data?.list || [];
-                        seedDigits = list.map(it => parseInt(it.Number ?? it.number, 10)).filter(n => !isNaN(n) && n >= 0 && n <= 9);
-                    } catch(e) {}
+                let seedDigits = Array.isArray(customDigits) && customDigits.length >= 10 ? customDigits : [];
+                if (!seedDigits.length) {
+                    try { const json = await (await fetch(API_URLS[mode])).json(); seedDigits = (json?.data?.list || []).map(it => parseInt(it.Number ?? it.number, 10)).filter(n => !isNaN(n) && n >= 0 && n <= 9); } catch(_) {}
                 }
-
-                if(seedDigits.length < 5) {
-                    seedDigits = [3, 7, 1, 8, 5, 2, 9, 4, 6, 0, 7, 2, 8, 1, 5, 9, 3, 6, 0, 4];
-                }
-
-                const totalRounds = customDigits ? customDigits.length : this.scanDepth;
-                const matrix = {};
-                for(let a = 0; a <= 9; a++) {
-                    for(let b = 0; b <= 9; b++) {
-                        matrix[`${a}-${b}`] = { big: 0, small: 0, counts: Array(10).fill(0) };
-                    }
-                }
-
+                if (seedDigits.length < 5) seedDigits = [3,7,1,8,5,2,9,4,6,0,7,2,8,1,5,9,3,6,0,4];
+                const totalRounds = customDigits ? customDigits.length : this.scanDepth, matrix = {};
+                for (let a = 0; a <= 9; a++) for (let b = 0; b <= 9; b++) matrix[`${a}-${b}`] = { big:0, small:0, counts:Array(10).fill(0) };
                 const stream = [...seedDigits];
                 let h = seedDigits.reduce((acc, v, idx) => (acc * 31 + v + idx) >>> 0, 2166136261);
-                while(stream.length < totalRounds) {
-                    h = (Math.imul(h, 1664525) + 1013904223) >>> 0;
-                    const prev = stream[stream.length - 1];
-                    const next = ((h >>> 24) + prev + seedDigits[stream.length % seedDigits.length]) % 10;
-                    stream.push(next);
-                }
-
+                while (stream.length < totalRounds) { h = (Math.imul(h, 1664525) + 1013904223) >>> 0; stream.push(((h >>> 24) + stream[stream.length - 1] + seedDigits[stream.length % seedDigits.length]) % 10); }
                 const step = Math.max(100, Math.floor(totalRounds / 12));
-                for(let i = 2; i < stream.length; i++) {
-                    const key = `${stream[i - 1]}-${stream[i - 2]}`;
-                    const out = stream[i];
-                    if(out >= 5) matrix[key].big++; else matrix[key].small++;
-                    matrix[key].counts[out]++;
-
-                    if(i % step === 0 || i === stream.length - 1) {
+                for (let i = 2; i < stream.length; i++) {
+                    const key = `${stream[i-1]}-${stream[i-2]}`, out = stream[i];
+                    if (out >= 5) matrix[key].big++; else matrix[key].small++; matrix[key].counts[out]++;
+                    if (i % step === 0 || i === stream.length - 1) {
                         const p = Math.min(92, Math.round((i / stream.length) * 85) + 10);
-                        fill.style.width = `${p}%`;
-                        pct.innerText = `${p}%`;
-                        phase.innerText = `Scanning ${i.toLocaleString()} / ${totalRounds.toLocaleString()} rounds`;
-                        log.innerText = `Live seed: ${seedDigits.length} rounds • Analyzing pair ${key}...`;
-                        await new Promise(r => setTimeout(r, 45));
+                        fill.style.width = `${p}%`; pct.innerText = `${p}%`;
+                        phase.innerText = `Scanning ${i.toLocaleString()} / ${totalRounds.toLocaleString()}`;
+                        log.innerText = `Analyzing pair ${key}...`;
+                        await new Promise(r => setTimeout(r, 40));
                     }
                 }
-
-                phase.innerText = "Writing 100 rules to Firebase...";
-                const batch = {};
-                let bigCount = 0;
-                for(let a = 0; a <= 9; a++) {
-                    for(let b = 0; b <= 9; b++) {
-                        const key = `${a}-${b}`;
-                        const m = matrix[key];
-                        const isBig = m.big >= m.small;
-                        if(isBig) bigCount++;
-                        const pool = isBig ? [5, 6, 7, 8, 9] : [0, 1, 2, 3, 4];
-                        const ranked = pool.slice().sort((x, y) => m.counts[y] - m.counts[x]);
-                        batch[key] = `${isBig ? 'BIG' : 'SMALL'} [${ranked[0]}] [${ranked[1]}]`;
-                    }
+                const batch = {}; let bigCount = 0;
+                for (let a = 0; a <= 9; a++) for (let b = 0; b <= 9; b++) {
+                    const key = `${a}-${b}`, m = matrix[key], isBig = m.big >= m.small; if (isBig) bigCount++;
+                    const ranked = (isBig ? [5,6,7,8,9] : [0,1,2,3,4]).sort((x, y) => m.counts[y] - m.counts[x]);
+                    batch[key] = `${isBig ? 'BIG' : 'SMALL'} [${ranked[0]}] [${ranked[1]}]`;
                 }
-
-                try {
-                    const todayTag = new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short' }).toUpperCase();
-                    await Promise.all([
-                        set(ref(db, mode), batch),
-                        update(ref(db, 'settings'), { pdf_date: `${todayTag} (${Math.round(totalRounds/1000)}K)` })
-                    ]);
-                    fill.style.width = "100%";
-                    pct.innerText = "100%";
-                    phase.innerText = `Completed ${totalRounds.toLocaleString()} rounds!`;
-                    log.innerText = `Saved 100 pairs • BIG: ${bigCount} | SMALL: ${100 - bigCount}`;
-                    toast(`Auto-set 100 rules for ${mode}!`);
-                } catch(e) {
-                    toast("Error saving rules to Firebase", true);
-                }
+                await set(ref(db, mode), batch);
+                fill.style.width = "100%"; pct.innerText = "100%";
+                phase.innerText = `Done (${totalRounds.toLocaleString()} rounds)`;
+                log.innerText = `BIG: ${bigCount} | SMALL: ${100 - bigCount}`;
+                writeAudit("AUTO_SCAN", `${mode} (${totalRounds})`); toast(`Saved 100 rules to ${mode}!`);
                 btn.disabled = false;
             }
-
             static handleFileScan(event) {
-                const file = event.target.files?.[0];
-                if(!file) return;
+                const file = event.target.files?.[0]; if (!file) return;
                 const reader = new FileReader();
-                reader.onload = () => {
-                    const text = String(reader.result || "");
-                    const digits = (text.match(/\b[0-9]\b/g) || []).map(Number);
-                    if(digits.length < 20) return toast("File must contain at least 20 single digits (0-9)", true);
-                    toast(`Loaded ${digits.length} rounds from file!`);
-                    this.runAutoScanner(digits);
-                };
-                reader.readAsText(file);
-                event.target.value = "";
+                reader.onload = () => { const d = (String(reader.result || "").match(/\b[0-9]\b/g) || []).map(Number); if (d.length < 20) return toast("Need at least 20 digits", true); this.runAutoScanner(d); };
+                reader.readAsText(file); event.target.value = "";
             }
-
-            static renderNumGrid() {
-                document.getElementById('engineNumGrid').innerHTML = Array.from({length: 10}, (_, i) => {
-                    const sel = this.pickedNums.includes(i) ? 'selected' : '';
-                    return `<button class="num-chip ${sel}" onclick="WingoEngineAdmin.toggleNum(${i})">${i}</button>`;
-                }).join('');
-            }
-
-            static setSize(sz) {
-                this.size = sz;
-                document.getElementById('btnSizeBig').className = `size-chip ${sz === 'BIG' ? 'active-big' : ''}`;
-                document.getElementById('btnSizeSmall').className = `size-chip ${sz === 'SMALL' ? 'active-small' : ''}`;
-                this.pickedNums = sz === 'BIG' ? [5, 8] : [1, 3];
-                this.renderNumGrid();
-                this.syncPreview();
-            }
-
-            static toggleNum(n) {
-                if(this.pickedNums.includes(n)) this.pickedNums = this.pickedNums.filter(x => x !== n);
-                else {
-                    if(this.pickedNums.length >= 2) this.pickedNums.shift();
-                    this.pickedNums.push(n);
-                }
-                this.renderNumGrid();
-                this.syncPreview();
-            }
-
-            static syncPreview() {
-                const numsStr = this.pickedNums.map(x => `[${x}]`).join(' ');
-                document.getElementById('patValue').value = numsStr ? `${this.size} ${numsStr}` : this.size;
-            }
-
-            static onModeChange() {
-                this.loadSelectedPair();
-                this.renderRulesList();
-            }
-
+            static renderNumGrid() { document.getElementById('engineNumGrid').innerHTML = Array.from({length: 10}, (_, i) => `<button class="num-chip ${this.pickedNums.includes(i) ? 'selected' : ''}" onclick="WingoEngineAdmin.toggleNum(${i})">${i}</button>`).join(''); }
+            static setSize(sz) { this.size = sz; document.getElementById('btnSizeBig').className = `size-chip ${sz === 'BIG' ? 'active-big' : ''}`; document.getElementById('btnSizeSmall').className = `size-chip ${sz === 'SMALL' ? 'active-small' : ''}`; this.pickedNums = sz === 'BIG' ? [5, 8] : [1, 3]; this.renderNumGrid(); this.syncPreview(); }
+            static toggleNum(n) { if (this.pickedNums.includes(n)) this.pickedNums = this.pickedNums.filter(x => x !== n); else { if (this.pickedNums.length >= 2) this.pickedNums.shift(); this.pickedNums.push(n); } this.renderNumGrid(); this.syncPreview(); }
+            static syncPreview() { document.getElementById('patValue').value = `${this.size} ${this.pickedNums.map(x => `[${x}]`).join(' ')}`.trim(); }
+            static onModeChange() { this.loadSelectedPair(); this.renderRulesList(); }
             static loadSelectedPair() {
-                const mode = document.getElementById('patMode').value;
-                const key = `${document.getElementById('patN1').value}-${document.getElementById('patN2').value}`;
-                const val = (state[mode] || {})[key] || "";
+                const mode = document.getElementById('patMode').value, key = `${document.getElementById('patN1').value}-${document.getElementById('patN2').value}`, val = (state[mode] || {})[key] || "";
                 document.getElementById('patValue').value = val;
-                if(val) {
-                    const upper = String(val).toUpperCase();
-                    this.size = upper.includes("SMALL") ? "SMALL" : "BIG";
-                    document.getElementById('btnSizeBig').className = `size-chip ${this.size === 'BIG' ? 'active-big' : ''}`;
-                    document.getElementById('btnSizeSmall').className = `size-chip ${this.size === 'SMALL' ? 'active-small' : ''}`;
-                    this.pickedNums = [...String(val).matchAll(/\[(\d+)\]/g)].map(x => parseInt(x[1], 10)).slice(0, 2);
-                    this.renderNumGrid();
-                }
+                if (val) { this.size = String(val).toUpperCase().includes("SMALL") ? "SMALL" : "BIG"; this.pickedNums = [...String(val).matchAll(/\[(\d+)\]/g)].map(x => parseInt(x[1], 10)).slice(0, 2); this.renderNumGrid(); }
             }
-
-            static editPair(key) {
-                const [a, b] = key.split('-');
-                document.getElementById('patN1').value = a;
-                document.getElementById('patN2').value = b;
-                this.loadSelectedPair();
-                toast(`Loaded ${key}`);
-            }
-
+            static editPair(key) { const [a, b] = key.split('-'); document.getElementById('patN1').value = a; document.getElementById('patN2').value = b; this.loadSelectedPair(); toast(`Loaded ${key}`); }
             static async saveRule() {
-                const mode = document.getElementById('patMode').value;
-                const key = `${document.getElementById('patN1').value}-${document.getElementById('patN2').value}`;
-                const val = document.getElementById('patValue').value.trim();
-                if(!val) return toast("Result value cannot be empty", true);
-                await set(ref(db, `${mode}/${key}`), val);
-                toast(`Saved ${key} → ${val}`);
+                const mode = document.getElementById('patMode').value, key = `${document.getElementById('patN1').value}-${document.getElementById('patN2').value}`, val = document.getElementById('patValue').value.trim();
+                if (!val) return toast("Value empty", true);
+                await set(ref(db, `${mode}/${key}`), val); writeAudit("SAVE_RULE", `${mode}/${key} → ${val}`); toast(`Saved ${key}`);
             }
-
-            static async deleteRule(customKey = null) {
-                const mode = document.getElementById('patMode').value;
-                const key = customKey || `${document.getElementById('patN1').value}-${document.getElementById('patN2').value}`;
-                await remove(ref(db, `${mode}/${key}`));
-                if(!customKey) document.getElementById('patValue').value = "";
-                toast(`Deleted ${key}`);
-            }
-
-            static async clearAllRules() {
-                const mode = document.getElementById('patMode').value;
-                if(!confirm(`Delete ALL rules in ${mode}?`)) return;
-                await remove(ref(db, mode));
-                document.getElementById('patValue').value = "";
-                toast(`Cleared all rules in ${mode}`);
-            }
-
+            static async deleteRule(key) { const mode = document.getElementById('patMode').value; await remove(ref(db, `${mode}/${key}`)); toast(`Deleted ${key}`); }
+            static async clearAllRules() { const mode = document.getElementById('patMode').value; if (!confirm(`Clear ALL rules in ${mode}?`)) return; await remove(ref(db, mode)); toast(`Cleared ${mode}`); }
             static renderRulesList() {
-                const mode = document.getElementById('patMode').value;
-                const rules = state[mode] || {};
-                const q = (document.getElementById('ruleSearchInput').value || '').trim().toLowerCase();
+                const mode = document.getElementById('patMode').value, rules = state[mode] || {}, q = (document.getElementById('ruleSearchInput').value || '').trim().toLowerCase();
                 const entries = Object.entries(rules).filter(([k, v]) => !q || k.toLowerCase().includes(q) || String(v).toLowerCase().includes(q));
                 document.getElementById('engineRuleCount').innerText = `${Object.keys(rules).length} Rules`;
-
-                const wrap = document.getElementById('savedRulesList');
-                if(!entries.length) {
-                    wrap.innerHTML = `<div class="empty-state">No saved rules for ${mode}.</div>`;
-                    return;
-                }
-                wrap.innerHTML = entries.map(([k, v]) => {
-                    const isBig = String(v).toUpperCase().includes('BIG');
-                    return `
+                this.refreshMatrixHash();
+                document.getElementById('savedRulesList').innerHTML = !entries.length ? `<div class="empty-state">No rules.</div>` : entries.map(([k, v]) => `
                     <div class="list-item" style="padding:7px 9px; flex-direction:row; align-items:center; justify-content:space-between;">
-                        <div>
-                            <span class="badge" style="margin-right:5px;">${esc(k)}</span>
-                            <span style="font-family:var(--font-mono); font-size:11px; font-weight:700; color:${isBig ? 'var(--gold)' : 'var(--primary)'};">${esc(v)}</span>
-                        </div>
-                        <div style="display:flex; gap:4px;">
-                            <button class="btn sm ghost" onclick="WingoEngineAdmin.editPair('${esc(k)}')">Edit</button>
-                            <button class="btn sm red" onclick="WingoEngineAdmin.deleteRule('${esc(k)}')">✕</button>
-                        </div>
-                    </div>`;
-                }).join('');
+                        <div><span class="badge" style="margin-right:5px;">${esc(k)}</span><span style="font-family:var(--font-mono); font-size:11px; font-weight:700; color:${String(v).toUpperCase().includes('BIG') ? 'var(--gold)' : 'var(--primary)'};">${esc(v)}</span></div>
+                        <div style="display:flex; gap:4px;"><button class="btn sm ghost" onclick="WingoEngineAdmin.editPair('${esc(k)}')">Edit</button><button class="btn sm red" onclick="WingoEngineAdmin.deleteRule('${esc(k)}')">✕</button></div>
+                    </div>`).join('');
             }
         };
 
         window.AdminUI = class {
-            static switchTab(tabName) {
+            static switchTab(t) {
                 document.querySelectorAll('.tab-view').forEach(el => el.classList.remove('active'));
-                document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
-                const view = document.getElementById('tab-' + tabName);
-                const nav = document.querySelector(`.nav-btn[data-tab="${tabName}"]`);
-                if(view) view.classList.add('active');
-                if(nav) nav.classList.add('active');
-                if(tabName === 'engine') {
-                    WingoEngineAdmin.loadSelectedPair();
-                    WingoEngineAdmin.renderRulesList();
-                }
+                document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+                document.getElementById('tab-' + t)?.classList.add('active');
+                document.querySelector(`.nav-btn[data-tab="${t}"]`)?.classList.add('active');
+                if (t === 'engine') { WingoEngineAdmin.loadSelectedPair(); WingoEngineAdmin.renderRulesList(); }
             }
-
             static switchSubTab(sub) {
-                const isGuard = sub === 'guard';
-                document.getElementById('sub-guard').classList.toggle('hidden', !isGuard);
-                document.getElementById('sub-reports').classList.toggle('hidden', isGuard);
-                document.getElementById('segGuard').classList.toggle('active', isGuard);
-                document.getElementById('segReports').classList.toggle('active', !isGuard);
+                const g = sub === 'guard';
+                document.getElementById('sub-guard').classList.toggle('hidden', !g);
+                document.getElementById('sub-reports').classList.toggle('hidden', g);
+                document.getElementById('segGuard').classList.toggle('active', g);
+                document.getElementById('segReports').classList.toggle('active', !g);
             }
-
-            static setUidFilter(btn, filter) {
-                uidFilter = filter;
-                document.querySelectorAll('#uidFilterPills .pill-btn').forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-                this.renderUids();
-            }
-
+            static setUidFilter(btn, f) { uidFilter = f; document.querySelectorAll('#uidFilterPills .pill-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); this.renderUids(); }
             static renderStats() {
-                const sessArr = Object.values(state.sessions);
-                const vipOnline = sessArr.filter(s => s.modeType === 'VIP').length;
-                document.getElementById('topOnlineCount').innerText = sessArr.length;
-                document.getElementById('statOnline').innerText = sessArr.length;
-                document.getElementById('statOnlineSplit').innerText = `VIP: ${vipOnline} • Trial: ${sessArr.length - vipOnline}`;
-
-                const uidArr = Object.values(state.uids);
-                const activeVips = uidArr.filter(u => u.active !== false && (!u.expireAt || u.expireAt > Date.now())).length;
-                document.getElementById('statVips').innerText = uidArr.length;
-                document.getElementById('statVipsActive').innerText = `Active: ${activeVips}`;
-
+                const s = Object.values(state.sessions), vip = s.filter(x => x.modeType === 'VIP').length;
+                document.getElementById('topOnlineCount').innerText = s.length;
+                document.getElementById('statOnline').innerText = s.length;
+                document.getElementById('statOnlineSplit').innerText = `VIP: ${vip} • Trial: ${s.length - vip}`;
+                const u = Object.values(state.uids);
+                document.getElementById('statVips').innerText = u.length;
+                document.getElementById('statVipsActive').innerText = `Active: ${u.filter(x => x.active !== false && (!x.expireAt || x.expireAt > Date.now())).length}`;
                 document.getElementById('statTrials').innerText = Object.keys(state.trialLocks).length;
                 document.getElementById('statBlocked').innerText = Object.keys(state.blackIps).length + Object.keys(state.blackDevs).length;
             }
-
             static renderSessions() {
-                const wrap = document.getElementById('liveSessionsList');
-                const entries = Object.entries(state.sessions);
-                document.getElementById('sessionCountBadge').innerText = `${entries.length} Online`;
-                if(!entries.length) {
-                    wrap.innerHTML = `<div class="empty-state">No active users online right now.</div>`;
-                    return;
-                }
-                wrap.innerHTML = entries.map(([token, s]) => {
-                    const isVip = s.modeType === 'VIP';
-                    const timeStr = s.last_active ? new Date(s.last_active).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'}) : '-';
-                    return `
+                const e = Object.entries(state.sessions);
+                document.getElementById('sessionCountBadge').innerText = `${e.length} Online`;
+                document.getElementById('liveSessionsList').innerHTML = !e.length ? `<div class="empty-state">No active users.</div>` : e.map(([tok, s]) => `
                     <div class="list-item">
-                        <div class="item-top">
-                            <span class="item-id">UID: ${esc(s.uid || 'N/A')}</span>
-                            <span class="badge ${isVip ? 'green' : 'gold'}">${esc(s.modeType || 'TRIAL')} • ${s.extractions || 0} Calls</span>
-                        </div>
-                        <div class="item-meta">Dev: ${esc(token)} | IP: ${esc(s.ipKey || '-')} | Seen: ${timeStr}</div>
-                        <div class="item-actions">
-                            <button class="btn sm ghost" onclick="AdminActions.kickSession('${esc(token)}')">Kick</button>
-                            <button class="btn sm red" onclick="AdminActions.quickBlock('${esc(token)}', '${esc(s.fingerprint || '')}', '${esc(s.ipKey || '')}')">Block User</button>
-                        </div>
-                    </div>`;
-                }).join('');
+                        <div class="item-top"><span class="item-id">UID: ${esc(s.uid || 'N/A')}</span><span class="badge ${s.modeType === 'VIP' ? 'green' : 'gold'}">${esc(s.modeType || 'TRIAL')} • ${s.extractions || 0}</span></div>
+                        <div class="item-meta">Dev: ${esc(tok)} | IP: ${esc(s.ipKey || '-')}</div>
+                        <div class="item-actions"><button class="btn sm ghost" onclick="AdminActions.kickSession('${esc(tok)}')">Kick</button><button class="btn sm red" onclick="AdminActions.quickBlock('${esc(tok)}','${esc(s.fingerprint || '')}','${esc(s.ipKey || '')}')">Block</button></div>
+                    </div>`).join('');
             }
-
+            static renderAuditLogs() {
+                const e = Object.values(state.auditLogs || {}).sort((a, b) => (b.at || 0) - (a.at || 0)).slice(0, 10);
+                document.getElementById('auditCountBadge').innerText = e.length;
+                document.getElementById('auditLogList').innerHTML = !e.length ? `<div class="empty-state">No audit logs.</div>` : e.map(x => `<div class="list-item" style="padding:7px 9px;"><div class="item-top"><span class="badge">${esc(x.action)}</span><span class="item-meta">${esc(x.time || '')}</span></div><div class="item-meta">${esc(x.detail || '')}</div></div>`).join('');
+            }
             static renderHourly() {
-                const wrap = document.getElementById('hourlyChart');
-                const vals = Array.from({length: 24}, (_, h) => parseInt(state.hourly[h] || 0, 10));
-                const maxV = Math.max(1, ...vals);
-                wrap.innerHTML = vals.map((v, h) => {
-                    const pct = Math.max(5, Math.round((v / maxV) * 100));
-                    const lbl = h % 3 === 0 ? String(h).padStart(2, '0') : '';
-                    return `<div class="chart-col" title="${h}:00 — ${v} calls">
-                        <div class="chart-bar" style="height:${pct}%;"></div>
-                        <div class="chart-lbl">${lbl}</div>
-                    </div>`;
-                }).join('');
+                const vals = Array.from({length: 24}, (_, h) => parseInt(state.hourly[h] || 0, 10)), maxV = Math.max(1, ...vals);
+                document.getElementById('hourlyChart').innerHTML = vals.map((v, h) => `<div class="chart-col" title="${h}:00 — ${v}"><div class="chart-bar" style="height:${Math.max(5, Math.round((v / maxV) * 100))}%;"></div><div class="chart-lbl">${h % 3 === 0 ? String(h).padStart(2,'0') : ''}</div></div>`).join('');
             }
-
             static renderUids() {
-                const wrap = document.getElementById('vipUidList');
                 const q = (document.getElementById('uidSearchInput').value || '').trim().toLowerCase();
-                const entries = Object.entries(state.uids).filter(([uid, u]) => {
-                    const isExpired = Boolean(u.expireAt && Date.now() > u.expireAt);
-                    const isPaused = u.active === false;
-                    if(uidFilter === 'active' && (isExpired || isPaused)) return false;
-                    if(uidFilter === 'paused' && !isPaused) return false;
-                    if(uidFilter === 'expired' && !isExpired) return false;
-                    if(q && !uid.toLowerCase().includes(q) && !String(u.deviceId || '').toLowerCase().includes(q)) return false;
-                    return true;
+                const e = Object.entries(state.uids).filter(([uid, u]) => {
+                    const exp = Boolean(u.expireAt && Date.now() > u.expireAt), paused = u.active === false;
+                    if (uidFilter === 'active' && (exp || paused)) return false;
+                    if (uidFilter === 'paused' && !paused) return false;
+                    if (uidFilter === 'expired' && !exp) return false;
+                    return !q || uid.toLowerCase().includes(q) || String(u.deviceId || '').toLowerCase().includes(q);
                 });
-                document.getElementById('vipListCount').innerText = entries.length;
-                if(!entries.length) {
-                    wrap.innerHTML = `<div class="empty-state">No matching VIP UIDs found.</div>`;
-                    return;
-                }
-                wrap.innerHTML = entries.map(([uid, u]) => {
-                    const isExpired = u.expireAt && Date.now() > u.expireAt;
-                    const expText = !u.expireAt ? 'Lifetime' : (isExpired ? 'EXPIRED' : new Date(u.expireAt).toLocaleDateString());
-                    const statusBadge = isExpired ? '<span class="badge red">EXPIRED</span>'
-                        : (u.active === false ? '<span class="badge red">PAUSED</span>' : '<span class="badge green">ACTIVE</span>');
-                    return `
+                document.getElementById('vipListCount').innerText = e.length;
+                document.getElementById('vipUidList').innerHTML = !e.length ? `<div class="empty-state">No matching UIDs.</div>` : e.map(([uid, u]) => `
                     <div class="list-item">
-                        <div class="item-top">
-                            <span class="item-id">UID: ${esc(uid)}</span>
-                            ${statusBadge}
-                        </div>
-                        <div class="item-meta">Valid: ${expText} | Dev: ${esc(u.deviceId || 'Unbound')}</div>
+                        <div class="item-top"><span class="item-id">UID: ${esc(uid)}</span><span class="badge ${u.active === false ? 'red' : 'green'}">${u.active === false ? 'PAUSED' : 'ACTIVE'}</span></div>
+                        <div class="item-meta">Valid: ${!u.expireAt ? 'Lifetime' : new Date(u.expireAt).toLocaleDateString()} | Dev: ${esc(u.deviceId || 'Unbound')}</div>
                         <div class="item-actions">
                             <button class="btn sm ${u.active === false ? 'green' : 'ghost'}" onclick="AdminActions.toggleUid('${esc(uid)}', ${u.active === false})">${u.active === false ? 'Enable' : 'Pause'}</button>
                             <button class="btn sm gold" onclick="AdminActions.resetUidDevice('${esc(uid)}')">Reset Dev</button>
                             <button class="btn sm ghost" onclick="AdminActions.extendUid('${esc(uid)}', 7)">+7D</button>
                             <button class="btn sm red" onclick="AdminActions.deleteUid('${esc(uid)}')">Del</button>
                         </div>
-                    </div>`;
-                }).join('');
+                    </div>`).join('');
             }
-
             static renderGuard() {
-                const tWrap = document.getElementById('trialLocksList');
-                const tEntries = Object.entries(state.trialLocks);
-                document.getElementById('trialLockCount').innerText = tEntries.length;
-                tWrap.innerHTML = !tEntries.length ? `<div class="empty-state">No active trial locks.</div>` : tEntries.map(([fp, d]) => `
-                    <div class="list-item">
-                        <div class="item-top">
-                            <span class="item-id">UID: ${esc(d.uid || 'N/A')}</span>
-                            <span class="badge gold">Used: ${d.trials_used || 0}</span>
-                        </div>
-                        <div class="item-meta">FP: ${esc(fp)} | IP: ${esc(d.lastIp || '-')}</div>
-                        <div class="item-actions">
-                            <button class="btn sm green" onclick="AdminActions.resetTrial('${esc(fp)}', '${esc(d.lastIp || '')}')">Reset Trial (0)</button>
-                            <button class="btn sm red" onclick="AdminActions.quickBlock('${esc(d.deviceToken || '')}', '${esc(fp)}', '${esc(d.lastIp || '')}')">Blacklist</button>
-                        </div>
-                    </div>`).join('');
-
-                const bWrap = document.getElementById('blacklistItemsList');
-                const items = [
-                    ...Object.keys(state.blackDevs).map(k => ({ type: 'blacklist_devices', tag: 'DEVICE', key: k })),
-                    ...Object.keys(state.blackIps).map(k => ({ type: 'blacklist_ips', tag: 'IP', key: k }))
-                ];
-                document.getElementById('blacklistCount').innerText = items.length;
-                bWrap.innerHTML = !items.length ? `<div class="empty-state">No blocked IPs or devices.</div>` : items.map(it => `
-                    <div class="list-item">
-                        <div class="item-top">
-                            <span class="badge red">${it.tag}</span>
-                            <button class="btn sm green" onclick="AdminActions.unblockItem('${it.type}', '${esc(it.key)}')">Unblock</button>
-                        </div>
-                        <div class="item-meta">${esc(it.key)}</div>
-                    </div>`).join('');
+                const t = Object.entries(state.trialLocks);
+                document.getElementById('trialLockCount').innerText = t.length;
+                document.getElementById('trialLocksList').innerHTML = !t.length ? `<div class="empty-state">No trial locks.</div>` : t.map(([fp, d]) => `<div class="list-item"><div class="item-top"><span class="item-id">UID: ${esc(d.uid || 'N/A')}</span><span class="badge gold">Used: ${d.trials_used || 0}</span></div><div class="item-meta">FP: ${esc(fp)} | IP: ${esc(d.lastIp || '-')}</div><div class="item-actions"><button class="btn sm green" onclick="AdminActions.resetTrial('${esc(fp)}','${esc(d.lastIp || '')}')">Reset (0)</button><button class="btn sm red" onclick="AdminActions.quickBlock('${esc(d.deviceToken || '')}','${esc(fp)}','${esc(d.lastIp || '')}')">Blacklist</button></div></div>`).join('');
+                const b = [...Object.keys(state.blackDevs).map(k => ({ type:'blacklist_devices', tag:'DEVICE', key:k })), ...Object.keys(state.blackIps).map(k => ({ type:'blacklist_ips', tag:'IP', key:k }))];
+                document.getElementById('blacklistCount').innerText = b.length;
+                document.getElementById('blacklistItemsList').innerHTML = !b.length ? `<div class="empty-state">No blocked items.</div>` : b.map(it => `<div class="list-item"><div class="item-top"><span class="badge red">${it.tag}</span><button class="btn sm green" onclick="AdminActions.unblockItem('${it.type}','${esc(it.key)}')">Unblock</button></div><div class="item-meta">${esc(it.key)}</div></div>`).join('');
+            }
+            static renderExportQueue() {
+                const e = Object.entries(state.exportRequests || {});
+                document.getElementById('exportQueueCount').innerText = e.length;
+                document.getElementById('exportQueueList').innerHTML = !e.length ? `<div class="empty-state">No export requests.</div>` : e.slice(-15).reverse().map(([code, d]) => `<div class="list-item" style="padding:8px 10px; flex-direction:row; align-items:center; justify-content:space-between;"><div><div class="item-id">#${esc(code)} • UID ${esc(d.uid || 'N/A')}</div><div class="item-meta">${d.totalWins || 0}W-${d.totalLosses || 0}L</div></div><button class="btn sm gold" onclick="AdminActions.loadExportCode('${esc(code)}')">Load</button></div>`).join('');
             }
         };
 
         window.AdminActions = class {
-            static selectDays(btn, days) {
-                selectedDays = days;
-                document.querySelectorAll('#durationPills .pill-btn').forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-            }
+            static selectDays(btn, d) { selectedDays = d; document.querySelectorAll('#durationPills .pill-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); }
             static async addUid() {
-                const raw = document.getElementById('newUidInput').value;
-                const uids = [...new Set(raw.split(/[\s,;]+/).map(x => x.replace(/[^0-9]/g, '')).filter(Boolean))];
-                if(!uids.length) return toast("Enter at least 1 numeric UID", true);
-                const expireAt = selectedDays > 0 ? (Date.now() + selectedDays * 86400000) : null;
-                const updates = {};
-                uids.forEach(uid => {
-                    updates[`approved_uids/${uid}/active`] = true;
-                    updates[`approved_uids/${uid}/expireAt`] = expireAt;
-                    updates[`approved_uids/${uid}/approvedAt`] = Date.now();
-                });
-                await update(ref(db), updates);
-                document.getElementById('newUidInput').value = "";
-                toast(`Approved ${uids.length} VIP UID(s)!`);
+                const uids = [...new Set(document.getElementById('newUidInput').value.split(/[\s,;]+/).map(x => x.replace(/[^0-9]/g, '')).filter(Boolean))];
+                if (!uids.length) return toast("Enter numeric UID", true);
+                const exp = selectedDays > 0 ? Date.now() + selectedDays * 86400000 : null, up = {};
+                uids.forEach(uid => { up[`approved_uids/${uid}/active`] = true; up[`approved_uids/${uid}/expireAt`] = exp; up[`approved_uids/${uid}/approvedAt`] = Date.now(); });
+                await update(ref(db), up); document.getElementById('newUidInput').value = "";
+                writeAudit("APPROVE_UID", uids.join(", ")); toast(`Approved ${uids.length} UID(s)`);
             }
-            static async toggleUid(uid, makeActive) {
-                await update(ref(db, 'approved_uids/' + uid), { active: makeActive });
-                toast(`UID ${uid} ${makeActive ? 'Enabled' : 'Paused'}`);
+            static async bulkToggleUids(en) {
+                const k = Object.keys(state.uids || {}); if (!k.length || !confirm(`${en ? 'Enable' : 'Pause'} all ${k.length} UIDs?`)) return;
+                const up = {}; k.forEach(uid => { up[`approved_uids/${uid}/active`] = en; });
+                await update(ref(db), up); writeAudit("BULK_UID", `${en ? 'ENABLE' : 'PAUSE'} (${k.length})`); toast("Updated all UIDs");
             }
-            static async resetUidDevice(uid) {
-                await update(ref(db, 'approved_uids/' + uid), { deviceId: null, fingerprint: null });
-                toast(`Device unbound for UID ${uid}`);
+            static exportUidsCsv() {
+                const rows = [['UID','Active','ExpireAt','DeviceId'], ...Object.entries(state.uids || {}).map(([uid, u]) => [uid, u.active !== false, u.expireAt ? new Date(u.expireAt).toISOString() : 'lifetime', u.deviceId || ''])];
+                const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([rows.map(r => r.map(v => `"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n')], { type:'text/csv' })); a.download = 'khelv-uids.csv'; a.click();
             }
-            static async extendUid(uid, days) {
-                const cur = state.uids[uid]?.expireAt;
-                const base = (cur && cur > Date.now()) ? cur : Date.now();
-                await update(ref(db, 'approved_uids/' + uid), { expireAt: base + days * 86400000, active: true });
-                toast(`Added +${days} Days to UID ${uid}`);
-            }
-            static async deleteUid(uid) {
-                if(!confirm(`Delete VIP UID ${uid}?`)) return;
-                await remove(ref(db, 'approved_uids/' + uid));
-                toast(`UID ${uid} deleted`);
-            }
-            static async kickSession(token) {
-                await remove(ref(db, 'active_sessions/' + token));
-                toast("Session kicked");
-            }
-            static async kickAllSessions() {
-                if(!confirm("Kick ALL currently online sessions?")) return;
-                await remove(ref(db, 'active_sessions'));
-                toast("All live sessions cleared");
-            }
-            static async resetAllTrials() {
-                if(!confirm("Reset ALL trial locks & IPs (Promo Mode)?")) return;
-                await Promise.all([remove(ref(db, 'trial_locks')), remove(ref(db, 'trial_ips'))]);
-                toast("All free trials reset!");
-            }
+            static async toggleUid(uid, en) { await update(ref(db, 'approved_uids/' + uid), { active: en }); toast(en ? 'Enabled' : 'Paused'); }
+            static async resetUidDevice(uid) { await update(ref(db, 'approved_uids/' + uid), { deviceId: null, fingerprint: null }); toast("Device reset"); }
+            static async extendUid(uid, d) { const c = state.uids[uid]?.expireAt; await update(ref(db, 'approved_uids/' + uid), { expireAt: (c && c > Date.now() ? c : Date.now()) + d * 86400000, active: true }); toast(`+${d}D added`); }
+            static async deleteUid(uid) { if (!confirm(`Delete UID ${uid}?`)) return; await remove(ref(db, 'approved_uids/' + uid)); toast("Deleted"); }
+            static async kickSession(tok) { await remove(ref(db, 'active_sessions/' + safeKey(tok))); toast("Kicked"); }
+            static async kickAllSessions() { if (!confirm("Kick ALL live sessions?")) return; await remove(ref(db, 'active_sessions')); writeAudit("KICK_ALL", "Cleared sessions"); toast("All kicked"); }
+            static async resetAllTrials() { if (!confirm("Reset ALL trial locks?")) return; await Promise.all([remove(ref(db, 'trial_locks')), remove(ref(db, 'trial_ips'))]); writeAudit("RESET_TRIALS", "All reset"); toast("Trials reset"); }
             static async exportFullBackup() {
-                const nodes = ['approved_uids', 'settings', 'games_control', 'patterns', 'patterns_30s'];
-                const snaps = await Promise.all(nodes.map(n => get(ref(db, n))));
-                const data = {};
+                const nodes = ['approved_uids','settings','games_control','patterns','patterns_30s'], snaps = await Promise.all(nodes.map(n => get(ref(db, n)))), data = {};
                 nodes.forEach((n, i) => data[n] = snaps[i].val() || {});
-                const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-                const a = document.createElement('a');
-                a.href = URL.createObjectURL(blob);
-                a.download = `khelv-backup-${new Date().toISOString().slice(0,10)}.json`;
-                a.click();
-                toast("Backup JSON downloaded!");
+                const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type:'application/json' })); a.download = `khelv-backup-${new Date().toISOString().slice(0,10)}.json`; a.click();
             }
-            static restoreFullBackup(event) {
-                const file = event.target.files?.[0];
-                if(!file) return;
-                const reader = new FileReader();
-                reader.onload = async () => {
-                    try {
-                        const data = JSON.parse(String(reader.result || "{}"));
-                        if(!confirm("Restore backup? Existing UIDs, Settings & Patterns will be updated.")) return;
-                        const ops = [];
-                        ['approved_uids', 'settings', 'games_control', 'patterns', 'patterns_30s'].forEach(k => {
-                            if(data[k]) ops.push(set(ref(db, k), data[k]));
-                        });
-                        await Promise.all(ops);
-                        toast("Database restored successfully!");
-                    } catch(e) { toast("Invalid JSON backup file", true); }
-                };
-                reader.readAsText(file);
-                event.target.value = "";
+            static restoreFullBackup(e) {
+                const f = e.target.files?.[0]; if (!f) return; const r = new FileReader();
+                r.onload = async () => { try { const d = JSON.parse(String(r.result || "{}")); if (!confirm("Restore backup?")) return; const ops = []; ['approved_uids','settings','games_control','patterns','patterns_30s'].forEach(k => { if (d[k] !== undefined && d[k] !== null) ops.push(set(ref(db, k), d[k])); }); await Promise.all(ops); toast("Restored!"); } catch(_) { toast("Invalid JSON", true); } };
+                r.readAsText(f); e.target.value = "";
             }
-            static async quickBlock(devToken, fpKey, ipKey) {
-                if(!confirm("Permanently blacklist this user's Device & IP?")) return;
-                const ops = [];
-                if(devToken) {
-                    ops.push(set(ref(db, 'blacklist_devices/' + devToken), { blockedAt: Date.now() }));
-                    ops.push(remove(ref(db, 'active_sessions/' + devToken)));
-                }
-                if(fpKey) ops.push(set(ref(db, 'blacklist_devices/' + fpKey), { blockedAt: Date.now() }));
-                if(ipKey) ops.push(set(ref(db, 'blacklist_ips/' + ipKey), { blockedAt: Date.now() }));
-                await Promise.all(ops);
-                toast("User blacklisted");
+            static async quickBlock(dev, fp, ip) {
+                if (!confirm("Blacklist permanently?")) return; const ops = [];
+                if (dev) { ops.push(set(ref(db, 'blacklist_devices/' + safeKey(dev)), { blockedAt: Date.now() })); ops.push(remove(ref(db, 'active_sessions/' + safeKey(dev)))); }
+                if (fp) ops.push(set(ref(db, 'blacklist_devices/' + safeKey(fp)), { blockedAt: Date.now() }));
+                if (ip) ops.push(set(ref(db, 'blacklist_ips/' + safeKey(ip)), { blockedAt: Date.now() }));
+                await Promise.all(ops); writeAudit("BLOCK", dev || fp || ip); toast("Blacklisted");
             }
-            static async manualBlacklist() {
-                const type = document.getElementById('blockType').value;
-                const key = document.getElementById('blockKeyInput').value.trim().replace(/[.#$\[\]\/]/g, '_');
-                if(!key) return toast("Enter an IP or Device Key", true);
-                await set(ref(db, `${type}/${key}`), { blockedAt: Date.now() });
-                document.getElementById('blockKeyInput').value = "";
-                toast("Added to Blacklist");
-            }
-            static async unblockItem(type, key) {
-                await remove(ref(db, `${type}/${key}`));
-                toast("Unblocked successfully");
-            }
-            static async resetTrial(fpKey, ipKey) {
-                const ops = [update(ref(db, 'trial_locks/' + fpKey), { trials_used: 0 })];
-                if(ipKey) ops.push(update(ref(db, 'trial_ips/' + ipKey), { trials_used: 0 }));
-                await Promise.all(ops);
-                toast("Trial count reset to 0");
-            }
-            static async saveBroadcast() {
-                await update(ref(db, 'settings'), { admin_message: document.getElementById('broadcastInput').value.trim() });
-                toast("Broadcast alert pushed!");
-            }
-            static async clearBroadcast() {
-                document.getElementById('broadcastInput').value = "";
-                await update(ref(db, 'settings'), { admin_message: "" });
-                toast("Broadcast cleared");
-            }
-            static async resetAnalytics() {
-                if(!confirm("Reset 24H hourly activity stats?")) return;
-                await remove(ref(db, 'analytics/hourly_activity'));
-                toast("Hourly stats reset");
-            }
-            static async saveGameControl(gameId) {
-                const isW = gameId === 'wingo';
-                await update(ref(db, 'games_control/' + gameId), {
-                    maintenance: document.getElementById(isW ? 'wingoMaintToggle' : 'dtMaintToggle').checked,
-                    eta: document.getElementById(isW ? 'wingoEta' : 'dtEta').value.trim() || "2 Hours",
-                    prob: document.getElementById(isW ? 'wingoProb' : 'dtProb').value.trim() || "72%",
-                    link: document.getElementById(isW ? 'wingoLink' : 'dtLink').value.trim(),
-                    note: document.getElementById(isW ? 'wingoNote' : 'dtNote').value.trim() || "Signal node paused by Admin.",
+            static async manualBlacklist() { const t = document.getElementById('blockType').value, k = safeKey(document.getElementById('blockKeyInput').value); if (!k) return toast("Enter key", true); await set(ref(db, `${t}/${k}`), { blockedAt: Date.now() }); document.getElementById('blockKeyInput').value = ""; toast("Blocked"); }
+            static async unblockItem(t, k) { await remove(ref(db, `${t}/${safeKey(k)}`)); toast("Unblocked"); }
+            static async resetTrial(fp, ip) { const ops = [update(ref(db, 'trial_locks/' + safeKey(fp)), { trials_used: 0 })]; if (ip) ops.push(update(ref(db, 'trial_ips/' + safeKey(ip)), { trials_used: 0 })); await Promise.all(ops); toast("Reset to 0"); }
+            static async saveBroadcast() { await update(ref(db, 'settings'), { admin_message: document.getElementById('broadcastInput').value.trim() }); toast("Alert pushed"); }
+            static async clearBroadcast() { document.getElementById('broadcastInput').value = ""; await update(ref(db, 'settings'), { admin_message: "" }); toast("Cleared"); }
+            static async resetAnalytics() { if (!confirm("Reset hourly stats?")) return; await remove(ref(db, 'analytics/hourly_activity')); toast("Reset"); }
+            static async saveWingoControl() {
+                await update(ref(db, 'games_control/wingo'), {
+                    maintenance: document.getElementById('wingoMaintToggle').checked,
+                    eta: document.getElementById('wingoEta').value.trim() || "2 Hours",
+                    link: document.getElementById('wingoLink').value.trim(),
+                    note: document.getElementById('wingoNote').value.trim() || "Paused by Admin.",
                     setAt: Date.now()
                 });
-                toast(`${isW ? 'Wingo' : 'Dragon Tiger'} updated live!`);
+                writeAudit("WINGO_CTRL", "Updated"); toast("WinGo control saved");
             }
             static async saveGlobalSettings() {
-                const newPin = document.getElementById('setAdminPin').value.trim() || "7860";
+                const newPin = document.getElementById('setAdminPin').value.trim() || "7860", uiTheme = document.getElementById('setUiTheme').value || 'purple';
                 await update(ref(db, 'settings'), {
                     maintenance_mode: document.getElementById('globalMaintToggle').checked,
-                    free_trials: parseInt(document.getElementById('setFreeTrials').value || 10, 10),
+                    free_trials: parseInt(document.getElementById('setFreeTrials').value || 0, 10),
                     uid_min_digits: parseInt(document.getElementById('setUidMin').value || 5, 10),
                     uid_max_digits: parseInt(document.getElementById('setUidMax').value || 8, 10),
+                    ui_theme: uiTheme,
                     force_link: document.getElementById('setForceLink').value.trim(),
                     deposit_link: document.getElementById('setDepositLink').value.trim(),
                     pdf_date: document.getElementById('setPdfDate').value.trim(),
                     admin_pin: newPin
                 });
-                currentAdminPin = newPin;
-                toast("Global settings saved!");
+                currentAdminPin = newPin; applyThemeClass(uiTheme); writeAudit("SETTINGS", `theme=${uiTheme}`); toast("Global settings saved!");
             }
+            static loadExportCode(c) { document.getElementById('exportCodeInput').value = c; this.lookupExportCode(); }
             static async lookupExportCode() {
-                const code = document.getElementById('exportCodeInput').value.trim();
-                const box = document.getElementById('printableReportArea');
-                if(code.length !== 4) return toast("Enter valid 4-digit code", true);
+                const code = document.getElementById('exportCodeInput').value.trim(), box = document.getElementById('printableReportArea');
+                if (code.length !== 4) return toast("Enter 4-digit code", true);
                 const snap = await get(ref(db, 'pdf_export_requests/' + code));
-                if(!snap.exists()) { box.classList.add('hidden'); return toast("Export code not found", true); }
-                const d = snap.val();
-                const logs = Array.isArray(d.logs) ? d.logs : Object.values(d.logs || {});
-                const total = (d.totalWins || 0) + (d.totalLosses || 0);
-                const wr = total > 0 ? Math.round(((d.totalWins || 0) / total) * 100) : 0;
-                box.innerHTML = `
-                    <div class="list-item" style="background:rgba(3,10,31,0.92);">
-                        <div class="item-top">
-                            <span class="item-id">KHELV REPORT #${esc(d.code)}</span>
-                            <span class="badge green">${d.totalWins || 0}W - ${d.totalLosses || 0}L (${wr}%)</span>
-                        </div>
-                        <div class="item-meta">UID: ${esc(d.uid)} | Date: ${esc(d.date)} | Play: ${esc(d.playDuration)} | Max Streak: ${d.maxLevel || 0}</div>
-                        <table class="report-table">
-                            <thead><tr><th>Period</th><th>Call</th><th>Real</th><th>W/L</th></tr></thead>
-                            <tbody>${logs.map(l => `<tr>
-                                <td>${esc(String(l.period || '').slice(-5))}</td>
-                                <td>${esc(String(l.prediction || '').split('(')[0])}</td>
-                                <td>${esc(l.realResult || '-')}</td>
-                                <td style="color:${l.status === 'W' ? 'var(--green)' : 'var(--red)'}; font-weight:800;">${esc(l.status || '-')}</td>
-                            </tr>`).join('')}</tbody>
-                        </table>
-                        <div class="form-row no-print" style="margin-top:10px; margin-bottom:0;">
-                            <button class="btn full gold" onclick="window.print()">PRINT / SAVE PDF</button>
-                        </div>
-                    </div>`;
+                if (!snap.exists()) { box.classList.add('hidden'); return toast("Code not found", true); }
+                const d = snap.val(), logs = Array.isArray(d.logs) ? d.logs : Object.values(d.logs || {}), tot = (d.totalWins || 0) + (d.totalLosses || 0), wr = tot ? Math.round(((d.totalWins || 0) / tot) * 100) : 0;
+                box.innerHTML = `<div class="list-item"><div class="item-top"><span class="item-id">REPORT #${esc(d.code)}</span><span class="badge green">${d.totalWins || 0}W-${d.totalLosses || 0}L (${wr}%)</span></div><div class="item-meta">UID: ${esc(d.uid)}</div><table class="report-table"><thead><tr><th>Period</th><th>Call</th><th>Real</th><th>W/L</th></tr></thead><tbody>${logs.map(l => `<tr><td>${esc(String(l.period || '').slice(-5))}</td><td>${esc(l.prediction || '')}</td><td>${esc(l.realResult || '-')}</td><td style="color:${l.status === 'W' ? 'var(--green)' : 'var(--red)'};">${esc(l.status || '-')}</td></tr>`).join('')}</tbody></table><button class="btn full gold no-print" style="margin-top:10px;" onclick="window.print()">PRINT / SAVE PDF</button></div>`;
                 box.classList.remove('hidden');
             }
             static async lookupUidActivity() {
-                const uid = document.getElementById('activityUidInput').value.trim();
-                const box = document.getElementById('uidActivityResult');
-                if(!uid) return toast("Enter UID", true);
+                const uid = safeKey(document.getElementById('activityUidInput').value), box = document.getElementById('uidActivityResult');
+                if (!uid) return toast("Enter UID", true);
                 const snap = await get(ref(db, 'uid_activity/' + uid));
-                if(!snap.exists()) { box.innerHTML = `<div class="empty-state">No activity found for UID ${esc(uid)}.</div>`; return; }
-                const d = snap.val();
-                const total = (d.totalWins || 0) + (d.totalLosses || 0);
-                const wr = total > 0 ? Math.round(((d.totalWins || 0) / total) * 100) : 0;
-                box.innerHTML = `
-                    <div class="list-item">
-                        <div class="item-top">
-                            <span class="item-id">UID: ${esc(d.uid)}</span>
-                            <span class="badge green">${d.totalWins || 0}W - ${d.totalLosses || 0}L (${wr}%)</span>
-                        </div>
-                        <div class="item-meta">Seen: ${esc(d.lastActiveTime || '-')} | Play: ${esc(d.playedDuration || '-')} | Trades: ${d.totalTrades || 0} | Max Streak: ${d.maxLevel || 0}</div>
-                        <div class="item-meta">Device: ${esc(d.deviceId || '-')}</div>
-                    </div>`;
+                if (!snap.exists()) { box.innerHTML = `<div class="empty-state">No activity found.</div>`; return; }
+                const d = snap.val(), tot = (d.totalWins || 0) + (d.totalLosses || 0), wr = tot ? Math.round(((d.totalWins || 0) / tot) * 100) : 0;
+                box.innerHTML = `<div class="list-item"><div class="item-top"><span class="item-id">UID: ${esc(d.uid)}</span><span class="badge green">${d.totalWins || 0}W-${d.totalLosses || 0}L (${wr}%)</span></div><div class="item-meta">Trades: ${d.totalTrades || 0} | Max Streak: ${d.maxLevel || 0}</div></div>`;
             }
         };
 
-        // INIT
         WingoEngineAdmin.init();
-        if(sessionStorage.getItem('khelv_admin_unlocked') === '1') {
-            document.getElementById('lockScreen').classList.add('hidden');
-        }
-
+        if (sessionStorage.getItem('khelv_admin_unlocked') === '1') document.getElementById('lockScreen').classList.add('hidden');
         onValue(ref(db, 'active_sessions'), s => { state.sessions = s.val() || {}; AdminUI.renderStats(); AdminUI.renderSessions(); });
         onValue(ref(db, 'approved_uids'), s => { state.uids = s.val() || {}; AdminUI.renderStats(); AdminUI.renderUids(); });
         onValue(ref(db, 'trial_locks'), s => { state.trialLocks = s.val() || {}; AdminUI.renderStats(); AdminUI.renderGuard(); });
@@ -1458,42 +804,33 @@
         onValue(ref(db, 'analytics/hourly_activity'), s => { state.hourly = s.val() || {}; AdminUI.renderHourly(); });
         onValue(ref(db, 'patterns'), s => { state.patterns = s.val() || {}; WingoEngineAdmin.renderRulesList(); });
         onValue(ref(db, 'patterns_30s'), s => { state.patterns_30s = s.val() || {}; WingoEngineAdmin.renderRulesList(); });
-
+        onValue(ref(db, 'pdf_export_requests'), s => { state.exportRequests = s.val() || {}; AdminUI.renderExportQueue(); });
+        onValue(ref(db, 'admin_audit_logs'), s => { state.auditLogs = s.val() || {}; AdminUI.renderAuditLogs(); });
         onValue(ref(db, 'settings'), snap => {
             const s = snap.val() || {};
-            if(s.admin_pin) currentAdminPin = String(s.admin_pin);
+            if (s.admin_pin) currentAdminPin = String(s.admin_pin);
             document.getElementById('broadcastInput').value = s.admin_message || "";
             document.getElementById('globalMaintToggle').checked = Boolean(s.maintenance_mode);
             document.getElementById('setFreeTrials').value = s.free_trials ?? 10;
             document.getElementById('setUidMin').value = s.uid_min_digits ?? 5;
             document.getElementById('setUidMax').value = s.uid_max_digits ?? 8;
+            const uiTheme = s.ui_theme || 'purple';
+            document.getElementById('setUiTheme').value = uiTheme;
+            applyThemeClass(uiTheme);
             document.getElementById('setForceLink').value = s.force_link || "";
             document.getElementById('setDepositLink').value = s.deposit_link || "";
             document.getElementById('setPdfDate').value = s.pdf_date || "";
             document.getElementById('setAdminPin').value = currentAdminPin;
         });
-
-        onValue(ref(db, 'games_control'), snap => {
-            const gc = snap.val() || {};
-            const w = gc.wingo || {};
-            const d = gc.dt || {};
+        onValue(ref(db, 'games_control/wingo'), snap => {
+            const w = snap.val() || {};
             document.getElementById('wingoMaintToggle').checked = Boolean(w.maintenance);
             document.getElementById('wingoEta').value = w.eta || "";
-            document.getElementById('wingoProb').value = w.prob || "74%";
             document.getElementById('wingoLink').value = w.link || "";
             document.getElementById('wingoNote').value = w.note || "";
-            const wBadge = document.getElementById('wingoStatusBadge');
-            wBadge.innerText = w.maintenance ? "MAINT" : "LIVE";
-            wBadge.className = `badge ${w.maintenance ? 'red' : 'green'}`;
-
-            document.getElementById('dtMaintToggle').checked = Boolean(d.maintenance);
-            document.getElementById('dtEta').value = d.eta || "";
-            document.getElementById('dtProb').value = d.prob || "72%";
-            document.getElementById('dtLink').value = d.link || "";
-            document.getElementById('dtNote').value = d.note || "";
-            const dBadge = document.getElementById('dtStatusBadge');
-            dBadge.innerText = d.maintenance ? "MAINT" : "LIVE";
-            dBadge.className = `badge ${d.maintenance ? 'red' : 'green'}`;
+            const b = document.getElementById('wingoStatusBadge');
+            b.innerText = w.maintenance ? "MAINT" : "LIVE";
+            b.className = `badge ${w.maintenance ? 'red' : 'green'}`;
         });
     </script>
 </body>
