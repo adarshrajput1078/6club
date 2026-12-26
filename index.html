@@ -6,468 +6,361 @@
 <title>DEV PDF PANNEL • QUANTUM CONSOLE</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@700;900&family=Montserrat:wght@700;800;900&family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@600;700;800&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Montserrat:wght@700;800;900&family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@600;700;800&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
 <style>
 :root {
-  --gold-primary: #ffc400;
-  --gold-light: #fff2a8;
-  --gold-deep: #8a6500;
-  --accent-main: #00f5ff;
-  --accent-soft: #38bdf8;
-  --accent-rgb: 0, 245, 255;
-  --emerald-live: #10b981;
-  --crimson-warn: #ff0055;
-  --neon-red: #ff003c;
-  --neon-red-glow: #ff1744;
-  --dark-red: #6e0016;
-  --obsidian-dark: #070a14;
+  --violet-main: #a855f7; --violet-bright: #d8b4fe; --violet-deep: #3b0764;
+  --accent-main: #c084fc; --accent-soft: #e9d5ff; --accent-rgb: 192, 132, 252;
+  --emerald-live: #22c55e; --crimson-warn: #ff0055; --gold-primary: #ffc400; --gold-light: #fff2a8;
+  --panel-bg: rgba(13, 6, 28, 0.96); --panel-top: #1b0a36; --panel-mid: #090414; --panel-bot: #06030d;
 }
-
-body.theme-green {
-  --accent-main: #22c55e;
-  --accent-soft: #86efac;
-  --accent-rgb: 34, 197, 94;
-}
+body.theme-purple { --violet-main:#a855f7; --violet-bright:#d8b4fe; --violet-deep:#3b0764; --accent-main:#c084fc; --accent-soft:#e9d5ff; --accent-rgb:192,132,252; --panel-bg:rgba(13,6,28,0.96); --panel-top:#1b0a36; --panel-mid:#090414; --panel-bot:#06030d; }
+body.theme-red    { --violet-main:#dc2626; --violet-bright:#fca5a5; --violet-deep:#450a0a; --accent-main:#f87171; --accent-soft:#fecaca; --accent-rgb:248,113,113; --panel-bg:rgba(28,6,12,0.96); --panel-top:#360a14; --panel-mid:#120408; --panel-bot:#0b0205; }
+body.theme-green  { --violet-main:#16a34a; --violet-bright:#86efac; --violet-deep:#052e16; --accent-main:#4ade80; --accent-soft:#bbf7d0; --accent-rgb:74,222,128; --panel-bg:rgba(5,22,14,0.96); --panel-top:#0a2e19; --panel-mid:#041209; --panel-bot:#020a05; }
+body.theme-blue   { --violet-main:#2563eb; --violet-bright:#93c5fd; --violet-deep:#172554; --accent-main:#60a5fa; --accent-soft:#dbeafe; --accent-rgb:96,165,250; --panel-bg:rgba(7,15,34,0.96); --panel-top:#0e214d; --panel-mid:#050b1c; --panel-bot:#030712; }
+body.theme-cyan   { --violet-main:#0891b2; --violet-bright:#67e8f9; --violet-deep:#083344; --accent-main:#22d3ee; --accent-soft:#cffafe; --accent-rgb:34,211,238; --panel-bg:rgba(4,20,28,0.96); --panel-top:#082d3d; --panel-mid:#041218; --panel-bot:#020a0e; }
+body.theme-gold   { --violet-main:#ca8a04; --violet-bright:#fde047; --violet-deep:#422006; --accent-main:#facc15; --accent-soft:#fef9c3; --accent-rgb:250,204,21; --panel-bg:rgba(24,17,4,0.96); --panel-top:#332406; --panel-mid:#120d03; --panel-bot:#0a0701; }
+body.theme-pink   { --violet-main:#db2777; --violet-bright:#f9a8d4; --violet-deep:#500724; --accent-main:#f472b6; --accent-soft:#fce7f3; --accent-rgb:244,114,182; --panel-bg:rgba(28,6,20,0.96); --panel-top:#360a26; --panel-mid:#12040d; --panel-bot:#0b0208; }
+body.theme-orange { --violet-main:#ea580c; --violet-bright:#fdba74; --violet-deep:#431407; --accent-main:#fb923c; --accent-soft:#ffedd5; --accent-rgb:251,146,60; --panel-bg:rgba(28,12,4,0.96); --panel-top:#361606; --panel-mid:#120803; --panel-bot:#0b0401; }
+body.theme-rose   { --violet-main:#e11d48; --violet-bright:#fda4af; --violet-deep:#4c0519; --accent-main:#fb7185; --accent-soft:#ffe4e6; --accent-rgb:251,113,133; --panel-bg:rgba(28,6,14,0.96); --panel-top:#360a18; --panel-mid:#120409; --panel-bot:#0b0205; }
+body.theme-indigo { --violet-main:#4f46e5; --violet-bright:#a5b4fc; --violet-deep:#1e1b4b; --accent-main:#818cf8; --accent-soft:#e0e7ff; --accent-rgb:129,140,248; --panel-bg:rgba(10,11,34,0.96); --panel-top:#161847; --panel-mid:#07081a; --panel-bot:#040510; }
+body.theme-lime   { --violet-main:#65a30d; --violet-bright:#bef264; --violet-deep:#1a2e05; --accent-main:#a3e635; --accent-soft:#ecfccb; --accent-rgb:163,230,53; --panel-bg:rgba(14,24,4,0.96); --panel-top:#1e3306; --panel-mid:#0b1203; --panel-bot:#060a01; }
+body.theme-amber  { --violet-main:#d97706; --violet-bright:#fcd34d; --violet-deep:#451a03; --accent-main:#fbbf24; --accent-soft:#fef3c7; --accent-rgb:251,191,36; --panel-bg:rgba(26,14,4,0.96); --panel-top:#331d05; --panel-mid:#120b02; --panel-bot:#0a0601; }
 
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
-html, body { width: 100vw; height: 100vh; height: 100dvh; background: #03050a; overflow: hidden; font-family: 'Rajdhani', sans-serif; color: #ffffff; }
-
-/* ── LOADING SPLASH OVERLAY (12S) ── */
-#loadingSplash {
-  position: fixed; inset: 0; z-index: 999999999;
-  display: flex; align-items: center; justify-content: center;
-  background: radial-gradient(circle at 50% 35%, #26030b 0%, #0d0206 58%, #040002 100%);
-  transition: opacity 0.55s ease, transform 0.55s ease;
-}
-#loadingSplash::before {
-  content: ''; position: fixed; inset: 0;
-  background-image: linear-gradient(rgba(255,0,60,0.11) 1px, transparent 1px), linear-gradient(90deg, rgba(255,0,60,0.11) 1px, transparent 1px);
-  background-size: 24px 24px; animation: gridMove 12s linear infinite; pointer-events: none;
-}
-#loadingSplash.hide { opacity: 0; transform: scale(1.04); pointer-events: none; }
-
-@keyframes gridMove { 0% { background-position: 0 0; } 100% { background-position: 24px 24px; } }
-@keyframes clawTear {
-  0% { opacity: 0; transform: rotate(28deg) scaleY(0) scaleX(0.5); }
-  20% { opacity: 1; transform: rotate(28deg) scaleY(1.08) scaleX(1.35); filter: brightness(1.6); }
-  55% { opacity: 0.95; transform: rotate(28deg) scaleY(1) scaleX(1); }
-  100% { opacity: 0.78; transform: rotate(28deg) scaleY(1) scaleX(1); }
-}
-@keyframes blink { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.15; transform: scale(0.75); } }
-@keyframes logAppear { 0% { opacity: 0; transform: translateX(-10px); } 100% { opacity: 1; transform: translateX(0); } }
-@keyframes fillBar12s { 0% { width: 0%; } 100% { width: 100%; } }
-@keyframes tokenFloat { 0%, 100% { transform: translateY(0px) rotate(0deg) scale(1); } 50% { transform: translateY(-9px) rotate(2.2deg) scale(1.03); } }
-@keyframes laserSpinCW { 0% { transform: rotate(0deg) scale(1); } 50% { transform: rotate(180deg) scale(1.05); } 100% { transform: rotate(360deg) scale(1); } }
-@keyframes sheenLaserSweep { 0% { transform: translateX(-190%) skewX(-32deg); opacity: 0; } 22% { opacity: 1; } 52%, 100% { transform: translateX(260%) skewX(-32deg); opacity: 0; } }
-@keyframes buttonShimmerSweep { 0% { transform: translateX(-170%) skewX(-28deg); opacity: 0; } 18% { opacity: 0.95; } 50%, 100% { transform: translateX(270%) skewX(-28deg); opacity: 0; } }
-@keyframes radarPulse { 0% { transform: scale(0.8); opacity: 0.95; } 55% { opacity: 0.5; } 100% { transform: scale(2.35); opacity: 0; } }
-@keyframes ballEntrance { 0% { transform: scale(0.08) rotate(-360deg); opacity: 0; } 68% { transform: scale(1.22) rotate(18deg); opacity: 1; } 100% { transform: scale(1) rotate(0deg); opacity: 1; } }
-@keyframes crystalPopGlow { 0% { transform: scale(0.78); opacity: 0; } 65% { transform: scale(1.1); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
-@keyframes crystalAuraPulse { 0%, 100% { filter: drop-shadow(0 0 10px rgba(var(--accent-rgb),0.35)); transform: scale(1); } 50% { filter: drop-shadow(0 0 20px rgba(var(--accent-rgb),0.65)); transform: scale(1.025); } }
-@keyframes dotPulse { 0%, 100% { transform: scale(1.15); opacity: 1; } 50% { transform: scale(0.62); opacity: 0.35; } }
-@keyframes spectrumBounce { 0% { transform: scaleY(0.22); } 50% { transform: scaleY(1.08); } 100% { transform: scaleY(0.45); } }
-@keyframes rivetGlint { 0%, 100% { opacity: 0.55; transform: scale(0.95); } 50% { opacity: 1; transform: scale(1.42); } }
-@keyframes spin { 100% { transform: rotate(360deg); } }
-@keyframes shrinkBar { 0% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
-@keyframes resultGraphDrift { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
-@keyframes lensSweepBeam { 0% { left: -50%; opacity: 0.2; } 50% { opacity: 1; } 100% { left: 140%; opacity: 0.2; } }
-@keyframes squarePointRoam {
-  0%   { left: 6%;  top: 66%; transform: rotate(0deg) scale(0.95); }
-  25%  { left: 30%; top: 32%; transform: rotate(90deg) scale(1.12); }
-  50%  { left: 54%; top: 58%; transform: rotate(180deg) scale(1); }
-  75%  { left: 76%; top: 28%; transform: rotate(270deg) scale(1.15); }
-  100% { left: 90%; top: 54%; transform: rotate(360deg) scale(1); }
-}
-@keyframes titleFloatGlow { 0%, 100% { transform: translateY(0px) scale(1); } 50% { transform: translateY(-2px) scale(1.02); } }
-@keyframes nextRingBreath { 0% { transform: scale(0.82); opacity: 0.25; } 50% { transform: scale(1.08); opacity: 1; } 100% { transform: scale(1); opacity: 0.85; } }
-
-.splash-card { position: relative; z-index: 10; width: 92%; max-width: 365px; background: linear-gradient(165deg, rgba(30,4,12,0.97) 0%, rgba(10,2,5,0.99) 100%); border-radius: 28px; border: 1.8px solid rgba(255,0,60,0.78); box-shadow: 0 22px 65px rgba(0,0,0,0.94), 0 0 42px rgba(255,0,60,0.48); padding: 26px 22px 22px; backdrop-filter: blur(24px); overflow: hidden; }
-.claw-slashes { position: absolute; inset: -12px; z-index: 25; pointer-events: none; overflow: hidden; }
-.claw { position: absolute; top: -18%; height: 138%; border-radius: 999px; background: linear-gradient(180deg, transparent 0%, rgba(255,255,255,0.95) 22%, var(--neon-red) 52%, rgba(136,0,27,0.7) 82%, transparent 100%); transform: rotate(28deg) scaleY(0); transform-origin: top center; opacity: 0; }
-.claw.c1 { left: 26%; width: 7px; animation: clawTear 0.65s cubic-bezier(0.12,0.9,0.25,1) 0.35s forwards; }
-.claw.c2 { left: 40%; width: 11px; animation: clawTear 0.65s cubic-bezier(0.12,0.9,0.25,1) 0.43s forwards; }
-.claw.c3 { left: 55%; width: 9px; animation: clawTear 0.65s cubic-bezier(0.12,0.9,0.25,1) 0.51s forwards; }
-.claw.c4 { left: 68%; width: 6px; animation: clawTear 0.65s cubic-bezier(0.12,0.9,0.25,1) 0.59s forwards; }
-.splash-header { text-align: center; margin-bottom: 16px; position: relative; z-index: 5; }
-.splash-logo-ring { width: 82px; height: 82px; border-radius: 50%; border: 2.5px solid var(--neon-red); display: flex; align-items: center; justify-content: center; margin: 0 auto 12px; position: relative; background: radial-gradient(circle at 35% 30%, #440514 0%, #160206 72%, #070002 100%); overflow: hidden; }
-.splash-logo-ring::before { content: ''; position: absolute; inset: -4px; border-radius: 50%; border: 2.5px solid transparent; border-top-color: var(--neon-red); border-right-color: #fff; border-bottom-color: var(--dark-red); animation: spin 1.55s linear infinite; pointer-events: none; z-index: 2; }
-.splash-logo-img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; position: relative; z-index: 1; }
-.splash-title { font-family: 'Cinzel Decorative', serif; font-size: 16px; font-weight: 900; letter-spacing: 1.8px; }
-.splash-title .hl { color: var(--neon-red); }
-.splash-status { display: flex; align-items: center; justify-content: space-between; background: rgba(12,2,5,0.92); border: 1px solid rgba(255,0,60,0.38); border-radius: 14px; padding: 6px 13px; margin-bottom: 16px; font-size: 10px; font-weight: 800; position: relative; z-index: 5; }
-.dot-live { width: 7px; height: 7px; border-radius: 50%; background: #00ff66; box-shadow: 0 0 10px #00ff66; animation: blink 0.8s infinite; }
-.splash-terminal { position: relative; z-index: 5; background: rgba(10,1,4,0.95); border: 1.2px solid rgba(255,0,60,0.42); border-radius: 16px; padding: 12px 14px; margin-bottom: 16px; min-height: 125px; }
-.log-line { font-family: 'Share Tech Mono', monospace; font-size: 11.5px; line-height: 22px; color: #fff; opacity: 0; transform: translateX(-10px); animation: logAppear 0.4s forwards; display: flex; align-items: center; gap: 7px; }
-.log-line span:first-child { color: var(--neon-red); font-weight: bold; }
-.log-line:nth-child(1) { animation-delay: 0.4s; } .log-line:nth-child(2) { animation-delay: 2.2s; } .log-line:nth-child(3) { animation-delay: 4.8s; } .log-line:nth-child(4) { animation-delay: 7.4s; } .log-line:nth-child(5) { animation-delay: 9.8s; }
-.prog-labels { display: flex; justify-content: space-between; font-size: 10px; letter-spacing: 1.2px; color: var(--neon-red); margin-bottom: 6px; font-weight: 800; font-family: 'Orbitron', sans-serif; }
-.bar-track { height: 10px; background: rgba(15,2,6,0.95); border-radius: 10px; overflow: hidden; border: 1px solid rgba(255,0,60,0.42); }
-.bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #ff003c, #ff1744 60%, #ff6b81); animation: fillBar12s linear forwards; }
-.splash-footer { text-align: center; font-size: 8.5px; letter-spacing: 1.5px; color: #cbd5e1; padding-top: 12px; font-weight: 700; position: relative; z-index: 5; }
-.splash-footer span { color: var(--neon-red); }
-
-#bottom-panel { position: fixed; inset: 0; width: 100vw; height: 100dvh; z-index: 2; background: #03050a; }
+html, body { width: 100vw; height: 100vh; height: 100dvh; background: var(--panel-bot); overflow: hidden; font-family: 'Rajdhani', sans-serif; color: #ffffff; }
+#bottom-panel { position: fixed; inset: 0; width: 100vw; height: 100dvh; z-index: 1; background: var(--panel-bot); }
 iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: none; display: block; }
 
-.offline-strip { display: none; width: 100%; padding: 4px 8px; margin-bottom: 8px; background: rgba(127,29,29,0.9); border: 1px solid rgba(255,0,85,0.7); border-radius: 8px; font-family: 'Orbitron', sans-serif; font-size: 8px; align-items: center; justify-content: space-between; gap: 6px; }
-.offline-strip.show { display: flex; }
-.offline-retry-link { background: var(--gold-primary); color: #2b1700; border: none; border-radius: 5px; padding: 2px 7px; font-size: 8px; font-weight: 900; cursor: pointer; }
+@keyframes spin { 100% { transform: rotate(360deg); } }
+@keyframes ballOrbitCW { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes ballOrbitCCW { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+@keyframes ballTriggerBurst {
+  0%   { transform: scale(0.86); box-shadow: 0 0 0 0 rgba(var(--accent-rgb), 0.9); }
+  45%  { transform: scale(1.16); box-shadow: 0 0 0 12px rgba(var(--accent-rgb), 0); }
+  100% { transform: scale(1);    box-shadow: 0 0 18px rgba(var(--accent-rgb), 0.45); }
+}
+@keyframes tripleSweep { 0% { left: -60%; } 100% { left: 130%; } }
+@keyframes tripleBeat { 0%, 100% { transform: translateY(0); opacity: 0.85; } 50% { transform: translateY(-1.5px); opacity: 1; } }
+@keyframes authSlideIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes depositRadarGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 196, 0, 0.35); border-color: rgba(255, 196, 0, 0.65); }
+  50%      { box-shadow: 0 0 16px 2px rgba(var(--accent-rgb), 0.45); border-color: rgba(var(--accent-rgb), 0.9); }
+}
+@keyframes wingoPopIn { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: scale(1); } }
+@keyframes footerEq { 0%, 100% { transform: scaleY(0.32); } 50% { transform: scaleY(1); } }
 
-#launcher { position: fixed; top: 110px; right: 14px; width: 74px; height: 88px; z-index: 999999; cursor: pointer; touch-action: none; contain: layout style paint; will-change: transform, left, top; display: flex; flex-direction: column; align-items: center; justify-content: center; animation: tokenFloat 3.4s ease-in-out infinite; }
+/* 1. IMPROVED STARTING LOADING PAGE */
+#loadingSplash { position: fixed; inset: 0; z-index: 999999999; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 30%, var(--violet-deep) 0%, var(--panel-mid) 70%, var(--panel-bot) 100%); transition: opacity 0.45s ease, transform 0.45s ease; }
+#loadingSplash::before { content: ""; position: fixed; inset: 0; background-image: linear-gradient(rgba(var(--accent-rgb), 0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(var(--accent-rgb), 0.08) 1px, transparent 1px); background-size: 28px 28px; animation: splashGridDrift 10s linear infinite; pointer-events: none; }
+@keyframes splashGridDrift { 0% { background-position: 0 0; } 100% { background-position: 28px 28px; } }
+#loadingSplash.hide { opacity: 0; transform: scale(1.03); pointer-events: none; }
+.splash-box { position: relative; z-index: 2; width: 320px; max-width: calc(100vw - 24px); padding: 22px 20px; border-radius: 20px; background: var(--panel-bg); border: 2px solid rgba(var(--accent-rgb), 0.85); box-shadow: 0 0 38px rgba(var(--accent-rgb), 0.35); text-align: center; }
+.splash-logo-wrap { position: relative; width: 78px; height: 78px; margin: 0 auto 12px; display: grid; place-items: center; }
+.splash-logo-wrap::before { content: ""; position: absolute; inset: -4px; border-radius: 22px; border: 2px solid transparent; border-top-color: var(--accent-main); border-right-color: var(--emerald-live); animation: spin 1.6s linear infinite; }
+.splash-logo-wrap::after { content: ""; position: absolute; inset: -10px; border-radius: 26px; border: 1px dashed rgba(var(--accent-rgb), 0.45); animation: ballOrbitCCW 3.2s linear infinite; }
+.splash-logo { width: 66px; height: 66px; border-radius: 16px; object-fit: cover; border: 1.8px solid var(--accent-main); display: block; animation: splashLogoBreath 2s ease-in-out infinite; }
+@keyframes splashLogoBreath { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+.splash-title { font-family: 'Cinzel Decorative', 'Orbitron', sans-serif; font-size: 16px; font-weight: 900; letter-spacing: 1.2px; color: #fff; }
+.splash-sub { font-family: 'Share Tech Mono', monospace; font-size: 10px; color: var(--accent-soft); margin-top: 4px; }
+.splash-bar { height: 6px; border-radius: 999px; background: rgba(255,255,255,0.12); overflow: hidden; margin-top: 14px; }
+.splash-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--violet-main), var(--accent-main), var(--emerald-live)); transition: width 0.14s linear; }
+
+/* 2. FLOATING MENU — HIGH ANIMATION */
+#launcher { position: fixed; top: 108px; right: 14px; width: 86px; height: 100px; z-index: 999999; cursor: pointer; touch-action: none; contain: layout style paint; will-change: transform, left, top; display: flex; flex-direction: column; align-items: center; justify-content: center; animation: launcherFloatPro 3.1s ease-in-out infinite; }
+#launcher::before, #launcher::after { content: ""; position: absolute; top: 8px; width: 68px; height: 68px; border-radius: 22px; border: 1.5px solid rgba(var(--accent-rgb), 0.65); pointer-events: none; animation: launcherPulseRing 2.1s cubic-bezier(0.16, 1, 0.3, 1) infinite; }
+#launcher::after { border-color: rgba(34, 197, 94, 0.5); animation-delay: 1.05s; }
+@keyframes launcherFloatPro { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-9px) rotate(1.5deg); } }
+@keyframes launcherPulseRing { 0% { transform: scale(0.92); opacity: 0.9; } 100% { transform: scale(1.48); opacity: 0; } }
 #launcher.hidden { opacity: 0 !important; pointer-events: none !important; transform: scale(0.01) translateY(3000px) !important; }
-.launcher-radar-aura, .launcher-radar-aura-2 { position: absolute; top: 6px; width: 56px; height: 56px; border-radius: 50%; border: 1.5px solid rgba(var(--accent-rgb),0.55); pointer-events: none; animation: radarPulse 2.1s cubic-bezier(0.1,0.8,0.3,1) infinite; }
-.launcher-radar-aura-2 { border-color: rgba(255,196,0,0.45); animation-delay: 1.05s; }
-#lb-btn { width: 58px; height: 58px; position: relative; display: flex; align-items: center; justify-content: center; background: #050811; border-radius: 15px; border: 1.6px solid var(--accent-main); box-shadow: 0 0 18px rgba(var(--accent-rgb),0.28); transform: rotate(45deg); }
-#lb-btn::before { content: ''; position: absolute; inset: -6px; border-radius: 19px; border: 1.5px solid transparent; border-top-color: var(--accent-main); border-bottom-color: var(--gold-primary); animation: laserSpinCW 2.8s linear infinite; pointer-events: none; }
-#lb-face { width: 48px; height: 48px; border-radius: 12px; overflow: hidden; display: flex; align-items: center; justify-content: center; transform: rotate(-45deg); background: #02050c; border: 1px solid rgba(var(--accent-rgb),0.55); }
-#lb-face img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.lb-status-badge { margin-top: 10px; font-family: 'Orbitron', sans-serif; font-size: 7.5px; font-weight: 900; letter-spacing: 1px; color: #030814; background: linear-gradient(180deg, #fff3a8 0%, #ffc400 60%, #b88600 100%); padding: 2px 7px; border-radius: 8px; display: flex; align-items: center; gap: 4px; }
-.lb-status-badge .beacon { width: 5px; height: 5px; border-radius: 50%; background: var(--emerald-live); animation: dotPulse 0.85s infinite; }
+#lb-btn { position: relative; z-index: 2; width: 68px; height: 68px; border-radius: 20px; background: linear-gradient(145deg, var(--violet-deep), var(--panel-mid)); border: 2.4px solid var(--accent-main); box-shadow: 0 0 28px rgba(var(--accent-rgb), 0.72), inset 0 0 12px rgba(255,255,255,0.16); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+#lb-btn img { width: 100%; height: 100%; object-fit: cover; }
+.lb-status-badge { position: relative; z-index: 2; margin-top: 7px; padding: 2px 8px; border-radius: 7px; background: var(--panel-bg); border: 1px solid rgba(var(--accent-rgb), 0.65); font-family: 'Orbitron', sans-serif; font-size: 7.5px; font-weight: 900; color: var(--accent-soft); display: flex; align-items: center; gap: 4px; }
+.lb-status-badge .beacon { width: 5px; height: 5px; border-radius: 50%; background: var(--emerald-live); }
 
-#predPopup { position: fixed; top: 16px; left: 50%; transform: translateX(-50%) scale(0.64); transform-origin: top center; z-index: 9999999; touch-action: none; contain: layout style paint; will-change: transform, left, top; opacity: 1; cursor: grab; transition: opacity 0.24s ease, transform 0.24s ease; }
+#predPopup { position: fixed; top: 68px; left: 50%; transform: translateX(-50%) scale(0.62); transform-origin: top center; z-index: 9999999; touch-action: none; contain: layout style paint; will-change: transform, left, top; }
 #predPopup.hidden { opacity: 0 !important; pointer-events: none !important; transform: translateX(-50%) scale(0.01) translateY(-3000px) !important; }
+.violet-shell { width: 356px; max-width: calc(100vw - 12px); border-radius: 22px; padding: 10px 10px 9px; background: linear-gradient(180deg, var(--panel-top) 0%, var(--panel-mid) 55%, var(--panel-bot) 100%); border: 2.2px solid rgba(var(--accent-rgb), 0.92); box-shadow: 0 22px 60px rgba(0,0,0,0.95), 0 0 32px rgba(var(--accent-rgb), 0.35), inset 0 0 18px rgba(var(--accent-rgb), 0.24); position: relative; }
 
-.console-outer-frame {
-  width: 336px; max-width: calc(100vw - 12px);
-  background: rgba(6, 9, 16, 0.92);
-  border-radius: 24px;
-  border: 1.4px solid rgba(var(--accent-rgb), 0.45);
-  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.85), 0 0 22px rgba(var(--accent-rgb), 0.16);
-  padding: 11px 12px 13px; position: relative; overflow: hidden; backdrop-filter: blur(22px); touch-action: none;
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
-}
-.console-outer-frame::after {
-  content: ""; position: absolute; inset: -1px; z-index: 0; pointer-events: none; border-radius: 24px;
-  background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.18), transparent 45%, rgba(var(--accent-rgb), 0.12));
-  opacity: 0.7;
-}
-.console-outer-frame > * { position: relative; z-index: 2; }
+.v-topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 5px 8px 8px; border-bottom: 1px solid rgba(var(--accent-rgb), 0.32); cursor: grab; }
+.v-brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.v-avatar { width: 44px; height: 44px; border-radius: 13px; overflow: hidden; flex-shrink: 0; border: 2px solid var(--accent-main); background: var(--panel-mid); position: relative; box-shadow: 0 0 18px rgba(var(--accent-rgb), 0.55); }
+.v-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.v-avatar-dot { position: absolute; right: -1px; bottom: -1px; width: 10px; height: 10px; border-radius: 50%; background: var(--emerald-live); border: 1.5px solid var(--panel-mid); }
+.v-title { font-family: 'Cinzel Decorative', 'Orbitron', sans-serif; font-size: 16px; font-weight: 900; letter-spacing: 0.7px; background: linear-gradient(90deg, #ffffff 0%, var(--accent-soft) 55%, var(--gold-light) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; white-space: nowrap; }
+.v-pdf-tag { font-family: 'Share Tech Mono', monospace; font-size: 9.5px; color: var(--gold-light); letter-spacing: 0.6px; }
+.v-mode-pill { padding: 3px 9px; border-radius: 999px; background: var(--panel-bg); border: 1px solid rgba(var(--accent-rgb), 0.55); font-family: 'Orbitron', sans-serif; font-size: 9px; font-weight: 800; color: var(--accent-soft); display: inline-flex; align-items: center; gap: 5px; }
+.v-mode-pill .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--emerald-live); }
 
-.frame-rivet { position: absolute; width: 5px; height: 5px; border-radius: 50%; background: radial-gradient(circle, #fff9db 0%, var(--accent-main) 55%, #040813 100%); z-index: 10; animation: rivetGlint 3.2s ease-in-out infinite; }
-.frame-rivet.tl { top: 8px; left: 8px; } .frame-rivet.tr { top: 8px; right: 8px; } .frame-rivet.bl { bottom: 8px; left: 8px; } .frame-rivet.br { bottom: 8px; right: 8px; }
+.v-body { display: flex; gap: 8px; margin-top: 8px; align-items: stretch; }
+.v-rail { width: 30px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 6px 0; border-radius: 14px; background: var(--panel-mid); border: 1px solid rgba(var(--accent-rgb), 0.35); }
+.v-rail-letter { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-family: 'Orbitron', sans-serif; font-size: 9px; font-weight: 900; color: #fff; background: rgba(var(--accent-rgb), 0.28); border: 1px solid rgba(var(--accent-rgb), 0.55); }
+.v-rail-line { width: 2px; flex: 1; margin: 3px 0; background: linear-gradient(180deg, rgba(var(--accent-rgb),0.8), rgba(var(--accent-rgb),0.12)); }
+.v-stage { flex: 1; min-width: 0; position: relative; border-radius: 14px; padding: 9px; background: var(--panel-bot); border: 1.4px solid rgba(var(--accent-rgb), 0.55); }
+.v-stage::before, .v-stage::after { content: ""; position: absolute; width: 12px; height: 12px; border-color: var(--accent-soft); pointer-events: none; }
+.v-stage::before { top: 4px; left: 4px; border-top: 2px solid; border-left: 2px solid; }
+.v-stage::after { bottom: 4px; right: 4px; border-bottom: 2px solid; border-right: 2px solid; }
 
-#popupDragHandle { cursor: grab; touch-action: none; width: 100%; padding-bottom: 7px; border-bottom: 1px solid rgba(var(--accent-rgb),0.26); margin-bottom: 8px; }
-.header-top-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 5px; gap: 6px; }
-.audio-spectrum { display: flex; align-items: flex-end; gap: 2px; height: 15px; }
-.spectrum-bar { width: 3px; background: linear-gradient(180deg, var(--accent-main) 0%, var(--gold-primary) 100%); border-radius: 1px; animation: spectrumBounce 1.05s ease-in-out infinite alternate; }
-.spectrum-bar:nth-child(1) { height: 6px; animation-delay: 0.1s; } .spectrum-bar:nth-child(2) { height: 14px; animation-delay: 0.3s; } .spectrum-bar:nth-child(3) { height: 9px; animation-delay: 0.15s; } .spectrum-bar:nth-child(4) { height: 15px; animation-delay: 0.4s; } .spectrum-bar:nth-child(5) { height: 8px; animation-delay: 0.2s; }
+/* 3. UID VERIFY / REJECT / DEPOSIT STATUS ANIMATION OVERLAY */
+.v-status-anim { display: none; position: absolute; inset: 0; z-index: 30; border-radius: 14px; background: rgba(7, 3, 16, 0.96); backdrop-filter: blur(6px); flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 12px; text-align: center; }
+.v-status-anim.show { display: flex; }
+.v-sa-ring { width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; font-size: 24px; font-weight: 900; position: relative; }
+.v-sa-title { font-family: 'Orbitron', sans-serif; font-size: 11px; font-weight: 900; letter-spacing: 1px; }
+.v-sa-sub { font-family: 'Share Tech Mono', monospace; font-size: 9.5px; color: var(--accent-soft); }
+.v-status-anim.verify .v-sa-ring { border: 3px solid rgba(var(--accent-rgb), 0.25); border-top-color: var(--emerald-live); border-right-color: var(--accent-main); animation: spin 0.8s linear infinite; color: var(--emerald-live); }
+.v-status-anim.verify.done .v-sa-ring { animation: saPopIn 0.4s cubic-bezier(0.16, 1, 0.3, 1); border: 2.5px solid var(--emerald-live); background: rgba(34, 197, 94, 0.16); box-shadow: 0 0 22px rgba(34, 197, 94, 0.45); }
+.v-status-anim.reject { animation: saShake 0.42s ease; }
+.v-status-anim.reject .v-sa-ring { border: 2.5px solid var(--crimson-warn); background: rgba(255, 0, 85, 0.16); color: var(--crimson-warn); box-shadow: 0 0 22px rgba(255, 0, 85, 0.48); animation: saPopIn 0.3s ease; }
+.v-status-anim.reject .v-sa-title { color: #fda4af; }
+.v-status-anim.deposit .v-sa-ring { border: 2.5px solid var(--gold-primary); background: rgba(255, 196, 0, 0.14); color: var(--gold-light); animation: saGoldPulse 1.3s ease-in-out infinite; }
+.v-status-anim.deposit .v-sa-title { color: var(--gold-light); }
+@keyframes saPopIn { 0% { transform: scale(0.5); opacity: 0; } 70% { transform: scale(1.12); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
+@keyframes saShake { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-7px); } 40%, 80% { transform: translateX(7px); } }
+@keyframes saGoldPulse { 0%, 100% { transform: scale(1); box-shadow: 0 0 10px rgba(255, 196, 0, 0.35); } 50% { transform: scale(1.1); box-shadow: 0 0 26px rgba(255, 196, 0, 0.72); } }
 
-.brand-emboss-wrap { position: relative; display: flex; align-items: center; gap: 7px; padding: 2px 9px 2px 4px; border-radius: 10px; background: rgba(var(--accent-rgb),0.08); border: 1px solid rgba(var(--accent-rgb),0.25); }
-.brand-logo-chip { width: 30px; height: 30px; border-radius: 8px; overflow: hidden; display: grid; place-items: center; flex-shrink: 0; background: #050811; border: 1.4px solid rgba(var(--accent-rgb),0.72); box-shadow: 0 0 12px rgba(var(--accent-rgb),0.32); }
-.brand-emboss-img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.brand-title-stack { display: flex; flex-direction: column; line-height: 1; }
-.brand-title-txt { font-family: 'Cinzel Decorative', 'Orbitron', serif; font-size: 14.5px; font-weight: 900; letter-spacing: 1.1px; background: linear-gradient(180deg, #ffffff 0%, var(--accent-soft) 55%, var(--accent-main) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: titleFloatGlow 2.4s ease-in-out infinite; white-space: nowrap; }
-.brand-sub-tag { font-family: 'Share Tech Mono', monospace; font-size: 7px; letter-spacing: 1.3px; color: rgba(var(--accent-rgb),0.8); margin-top: 2px; }
-.brand-sheen-sweep { position: absolute; top: 0; left: 0; width: 60%; height: 100%; background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.45) 50%, transparent 100%); pointer-events: none; animation: sheenLaserSweep 3.2s infinite; }
-
-.sound-toggle-btn { background: rgba(6,10,18,0.9); border: 1px solid rgba(var(--accent-rgb),0.45); border-radius: 8px; width: 25px; height: 25px; display: flex; align-items: center; justify-content: center; color: var(--accent-main); font-size: 11px; cursor: pointer; position: relative; }
-.noti-dot { position: absolute; top: -2px; right: -2px; width: 6px; height: 6px; border-radius: 50%; background: var(--crimson-warn); display: none; }
-
-.telemetry-strip { display: flex; align-items: center; justify-content: space-between; background: rgba(4,6,11,0.88); border: 1px solid rgba(var(--accent-rgb),0.24); border-radius: 8px; padding: 3px 10px; font-family: 'Orbitron', sans-serif; font-size: 8px; font-weight: 700; color: #94a3b8; }
-.telemetry-strip .tag-live { color: #e2e8f0; display: flex; align-items: center; gap: 4px; }
-.telemetry-strip .tag-live .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--emerald-live); animation: dotPulse 0.85s infinite; }
-.telemetry-strip .tag-mod { color: var(--accent-soft); font-weight: 800; letter-spacing: 0.6px; }
-.telemetry-strip .tag-ping { color: var(--accent-main); font-weight: 900; }
-
-.pdf-date-row {
-  margin-top: 5px; padding: 4px 10px; border-radius: 9px;
-  background: rgba(var(--accent-rgb), 0.08); border: 1px solid rgba(var(--accent-rgb), 0.32);
-  display: flex; align-items: center; justify-content: center;
-  font-family: 'Orbitron', sans-serif; font-size: 11.5px; font-weight: 900; letter-spacing: 1px;
-  color: var(--gold-light); text-shadow: 0 0 10px rgba(var(--accent-rgb), 0.35);
-}
-
-.stage { width: 100%; min-height: 132px; display: flex; align-items: center; justify-content: center; position: relative; }
-.pstate { display: none; width: 100%; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
+.pstate { display: none; flex-direction: column; gap: 7px; }
 .pstate.active { display: flex; }
+#authScreen.active { animation: authSlideIn 0.28s ease; }
+#depositScreen.active .v-lock-card { animation: depositRadarGlow 1.8s ease-in-out infinite; }
+#wingoScreen.active { animation: wingoPopIn 0.3s ease; }
 
-.uid-scan-overlay { display: none; position: absolute; inset: 0; z-index: 20; border-radius: 14px; background: rgba(4,6,12,0.95); border: 1.4px solid var(--accent-main); flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 10px; text-align: center; }
-.uid-scan-overlay.show { display: flex; }
-.uid-scan-ring { width: 32px; height: 32px; border-radius: 50%; border: 3px solid rgba(var(--accent-rgb),0.22); border-top-color: var(--accent-main); animation: spin 0.75s linear infinite; }
-.uid-scan-title { font-family: 'Orbitron', sans-serif; font-size: 10px; font-weight: 900; color: #ffffff; }
-.uid-scan-sub { font-family: 'Share Tech Mono', monospace; font-size: 9px; color: var(--accent-main); }
+.v-live-triple { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 10px; background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.2), var(--panel-mid), rgba(34, 197, 94, 0.16)); border: 1px solid rgba(var(--accent-rgb), 0.52); font-family: 'Orbitron', sans-serif; font-size: 8.8px; font-weight: 900; }
+.v-live-triple::after { content: ""; position: absolute; top: 0; left: -60%; width: 55%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.28), transparent); animation: tripleSweep 2.4s linear infinite; pointer-events: none; }
+.v-triple-item { display: inline-flex; align-items: center; gap: 5px; animation: tripleBeat 1.6s ease-in-out infinite; }
+.v-triple-item:nth-child(2) { animation-delay: 0.25s; color: var(--accent-soft); }
+.v-triple-item:nth-child(3) { animation-delay: 0.5s; color: var(--emerald-live); }
 
-.uid-auth-row { display: flex; gap: 6px; width: 100%; }
-.uid-input { flex: 1; height: 34px; border-radius: 10px; border: 1.4px solid rgba(var(--accent-rgb),0.5); background: rgba(4,6,12,0.92); color: #ffffff; text-align: center; font-family: 'Orbitron', monospace; font-size: 13px; font-weight: 900; letter-spacing: 2px; outline: none; user-select: text; }
-.contact-line { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 10px; color: #94a3b8; margin-top: 2px; }
-.tg-link { color: var(--accent-main); text-decoration: none; font-weight: 800; }
+.v-id-bar { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-family: 'Share Tech Mono', monospace; font-size: 10.5px; color: var(--accent-soft); padding: 2px 14px; }
+.v-verify-strip { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 5px 9px; border-radius: 9px; background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(52, 211, 153, 0.45); font-family: 'Orbitron', sans-serif; font-size: 8.5px; color: #a7f3d0; }
+.v-lock-card { padding: 10px; border-radius: 11px; background: var(--panel-bg); border: 1px solid rgba(var(--accent-rgb), 0.45); display: flex; align-items: center; gap: 9px; }
+.v-lock-ico { width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; flex-shrink: 0; background: rgba(var(--accent-rgb), 0.25); border: 1px solid var(--accent-main); font-size: 15px; }
+.v-lock-title { font-family: 'Orbitron', sans-serif; font-size: 10px; font-weight: 900; color: #fff; }
+.v-lock-sub { font-family: 'Share Tech Mono', monospace; font-size: 9px; color: var(--accent-soft); margin-top: 2px; line-height: 1.3; }
+.v-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.v-meta-box { padding: 7px 8px; border-radius: 10px; background: var(--panel-mid); border: 1px solid rgba(var(--accent-rgb), 0.35); text-align: center; }
+.v-meta-lbl { font-family: 'Orbitron', sans-serif; font-size: 7.5px; color: var(--accent-soft); letter-spacing: 0.7px; }
+.v-meta-val { font-family: 'Orbitron', sans-serif; font-size: 11px; font-weight: 900; color: #fff; margin-top: 2px; }
+.v-uid-row { display: flex; gap: 6px; }
+.v-uid-input { flex: 1; height: 34px; border-radius: 9px; border: 1.4px solid rgba(var(--accent-rgb), 0.65); background: var(--panel-bot); color: #fff; text-align: center; font-family: 'Orbitron', monospace; font-size: 12px; font-weight: 900; letter-spacing: 1.5px; outline: none; user-select: text; }
 
-.mode-switch-row { display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 6px; }
-.tabs { display: flex; gap: 4px; background: rgba(4,6,11,0.9); padding: 2px; border-radius: 8px; border: 1px solid rgba(var(--accent-rgb),0.26); }
-.tab-btn { padding: 3px 9px; border: none; border-radius: 6px; background: transparent; color: #94a3b8; font-family: 'Orbitron', sans-serif; font-size: 8.5px; font-weight: 800; cursor: pointer; }
-.tab-btn.active { background: var(--accent-main); color: #030712; }
-.meta-pill { font-family: 'Share Tech Mono', monospace; font-size: 10px; color: var(--accent-soft); background: rgba(6,10,18,0.85); border: 1px solid rgba(var(--accent-rgb),0.32); border-radius: 7px; padding: 2px 7px; }
-.win-stamp { display: none; font-family: 'Orbitron', sans-serif; font-size: 8px; font-weight: 900; color: var(--emerald-live); border: 1px solid var(--emerald-live); background: rgba(16,185,129,0.16); padding: 2px 6px; border-radius: 6px; }
-.win-stamp.show { display: inline-block; }
+.v-result-grid { display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 8px; align-items: stretch; }
+.v-call-card { border-radius: 12px; padding: 9px 8px; text-align: center; background: linear-gradient(160deg, rgba(var(--accent-rgb), 0.35), var(--panel-mid)); border: 1.4px solid rgba(var(--accent-rgb), 0.72); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.v-call-kicker { font-family: 'Orbitron', sans-serif; font-size: 7.5px; letter-spacing: 1px; color: var(--accent-soft); }
+.v-call-main { font-family: 'Montserrat', sans-serif; font-size: 22px; font-weight: 900; color: #fff; line-height: 1.1; margin: 3px 0; }
+.v-call-main.big { color: var(--gold-light); text-shadow: 0 0 14px rgba(255,196,0,0.65); }
+.v-call-main.small { color: var(--accent-soft); text-shadow: 0 0 14px rgba(var(--accent-rgb),0.75); }
+.v-call-foot { font-family: 'Orbitron', sans-serif; font-size: 8px; color: var(--emerald-live); font-weight: 800; }
 
-.period-capsule-row { display: flex; align-items: center; justify-content: center; gap: 6px; background: rgba(4,6,11,0.9); border: 1px solid rgba(var(--accent-rgb),0.3); border-radius: 8px; padding: 2.5px 12px; font-family: 'Orbitron', sans-serif; font-size: 9px; font-weight: 800; color: #cbd5e1; }
-.period-capsule-row span { color: var(--accent-main); font-weight: 900; }
+.v-ball-card { border-radius: 12px; padding: 8px 6px; background: var(--panel-mid); border: 1.4px solid rgba(var(--accent-rgb), 0.55); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; }
+.v-ball-ring { width: 58px; height: 58px; border-radius: 50%; border: 2px solid rgba(var(--accent-rgb), 0.75); background: radial-gradient(circle, var(--violet-deep) 0%, var(--panel-mid) 76%); display: flex; align-items: center; justify-content: center; position: relative; z-index: 2; }
+.v-ball-ring::before { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 2px dashed rgba(var(--accent-rgb), 0.85); animation: ballOrbitCW 3.6s linear infinite; pointer-events: none; }
+.v-ball-ring::after { content: ""; position: absolute; inset: -11px; border-radius: 50%; border: 1.5px solid transparent; border-top-color: var(--emerald-live); border-bottom-color: var(--gold-primary); box-shadow: 0 0 14px rgba(var(--accent-rgb), 0.35); animation: ballOrbitCCW 2.2s linear infinite; pointer-events: none; }
+.v-ball-ring.burst { animation: ballTriggerBurst 0.65s cubic-bezier(0.16, 1, 0.3, 1); }
+.v-ball-ring img { width: 40px; height: 40px; object-fit: contain; display: none; }
+.v-ball-txt { font-family: 'Orbitron', sans-serif; font-size: 20px; font-weight: 900; color: #fff; }
+.v-ball-lbl { font-family: 'Orbitron', sans-serif; font-size: 7.5px; color: var(--accent-soft); }
 
-.prismatic-dual-row {
-  position: relative; display: flex; align-items: center; justify-content: center; gap: 12px;
-  width: 100%; padding: 12px 8px; border-radius: 14px;
-  background: #04060b; border: 1px solid rgba(var(--accent-rgb), 0.28); overflow: hidden;
-}
-.result-graph-bg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; opacity: 0.72; }
-.result-graph-lines { width: 200%; height: 100%; animation: resultGraphDrift 6.5s linear infinite; }
-.prismatic-dual-row > :not(.result-graph-bg) { position: relative; z-index: 2; }
+.v-seq-row { display: flex; align-items: center; justify-content: space-between; font-family: 'Share Tech Mono', monospace; font-size: 9.5px; color: var(--accent-soft); padding: 2px 2px 0; }
+.v-mode-mini { display: flex; gap: 4px; }
+.v-mini-btn { padding: 2px 7px; border-radius: 6px; border: 1px solid rgba(var(--accent-rgb),0.45); background: transparent; color: var(--accent-soft); font-family: 'Orbitron', sans-serif; font-size: 8px; font-weight: 800; cursor: pointer; }
+.v-mini-btn.active { background: var(--accent-main); color: var(--panel-mid); }
 
-.crystal-pred-badge { min-width: 112px; height: 58px; border-radius: 17px; background: rgba(8, 12, 22, 0.92); border: 1.8px solid rgba(var(--accent-rgb), 0.7); box-shadow: 0 0 16px rgba(var(--accent-rgb), 0.22); display: flex; align-items: center; justify-content: center; padding: 0 12px; animation: crystalPopGlow 0.4s ease forwards, crystalAuraPulse 2.4s ease-in-out infinite alternate; }
-.pred-styled-txt { font-family: 'Montserrat', sans-serif; font-size: 22px; font-weight: 900; letter-spacing: 1.2px; text-transform: uppercase; }
-.pred-styled-txt.ready { color: #cbd5e1; }
-.pred-styled-txt.big { color: #fff3a8; text-shadow: 0 0 14px rgba(255,196,0,0.75); }
-.pred-styled-txt.small { color: var(--accent-soft); text-shadow: 0 0 14px rgba(var(--accent-rgb),0.8); }
+.v-scan-stage { display: none; flex-direction: column; gap: 9px; padding: 9px 6px; border-radius: 12px; background: radial-gradient(circle at 50% 20%, rgba(var(--accent-rgb), 0.2), var(--panel-bot)); border: 1px solid rgba(var(--accent-rgb), 0.55); }
+.v-scan-stage.show { display: flex; }
+.v-scan-head { display: flex; justify-content: space-between; align-items: center; font-family: 'Orbitron', sans-serif; font-size: 9px; font-weight: 800; color: var(--accent-soft); }
+.v-scan-seed { font-family: 'Share Tech Mono', monospace; font-size: 9.5px; color: #fff; }
+.v-sync-row { display: flex; align-items: center; gap: 8px; }
+.v-sync-ball { width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0; border: 2px solid var(--emerald-live); box-shadow: 0 0 14px rgba(34, 197, 94, 0.45); display: grid; place-items: center; background: radial-gradient(circle, var(--violet-deep), var(--panel-mid)); animation: spin 1.1s linear infinite; }
+.v-sync-ball img { width: 28px; height: 28px; object-fit: contain; animation: spin 1.1s reverse linear infinite; }
+.v-sync-bars { flex: 1; display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.v-sync-seg { height: 22px; border-radius: 5px; background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(var(--accent-rgb), 0.35); transition: background 0.12s ease, box-shadow 0.12s ease; }
+.v-sync-seg.on { background: linear-gradient(180deg, #fff, var(--accent-main)); box-shadow: 0 0 10px rgba(var(--accent-rgb), 0.85); }
+.v-scan-status { text-align: center; font-family: 'Orbitron', sans-serif; font-size: 8.5px; letter-spacing: 1px; color: var(--accent-soft); padding: 5px 8px; border-radius: 8px; background: var(--panel-bg); border: 1px solid rgba(var(--accent-rgb), 0.35); }
 
-.roulette-ball-pod { width: 62px; height: 62px; border-radius: 50%; position: relative; display: flex; align-items: center; justify-content: center; flex-shrink: 0; background: #050811; border: 1.8px solid rgba(var(--accent-rgb), 0.75); box-shadow: 0 0 16px rgba(var(--accent-rgb), 0.26); }
-.roulette-ball-pod::before { content: ''; position: absolute; inset: -5px; border-radius: 50%; border: 1.5px dashed rgba(var(--accent-rgb),0.65); animation: laserSpinCW 3.1s linear infinite; pointer-events: none; }
-.roulette-num-img { width: 42px; height: 42px; object-fit: contain; animation: ballEntrance 0.55s ease forwards; }
-.roulette-ball-txt { font-family: 'Orbitron', sans-serif; font-size: 25px; font-weight: 900; color: #ffffff; }
-
-/* 5s EXTRACT lens scan */
-.scan-lens-overlay { display: none; position: absolute; inset: 0; z-index: 15; border-radius: 14px; overflow: hidden; background: rgba(4,6,12,0.94); border: 1px solid rgba(var(--accent-rgb),0.5); flex-direction: column; align-items: center; justify-content: center; gap: 5px; padding: 6px; }
-.scan-lens-overlay.show { display: flex; }
-.scan-lens-overlay::after { content: ''; position: absolute; top: 0; bottom: 0; width: 42%; background: linear-gradient(90deg, transparent, rgba(var(--accent-rgb),0.22), transparent); animation: lensSweepBeam 0.9s linear infinite; pointer-events: none; }
-.scan-lens-graph { position: relative; width: 88%; height: 36px; border-radius: 8px; background: #04070e; border: 1px solid rgba(var(--accent-rgb),0.45); overflow: hidden; }
-.scan-lens-graph svg { width: 100%; height: 100%; display: block; }
-.lens-square-node { position: absolute; top: 50%; left: 0; width: 9px; height: 9px; margin-top: -4.5px; background: #ffffff; border: 1.5px solid var(--accent-main); box-shadow: 0 0 12px var(--accent-main); animation: squarePointRoam 1.6s ease-in-out infinite alternate; }
-.scan-lens-txt { font-family: 'Orbitron', sans-serif; font-size: 8.5px; color: var(--accent-soft); letter-spacing: 1px; }
-.scan-lens-bar { width: 82%; height: 4px; border-radius: 999px; background: rgba(255,255,255,0.12); overflow: hidden; }
-.scan-lens-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent-main), var(--emerald-live)); transition: width 0.1s linear; }
-
-/* Simple high-quality NEXT transition */
-.next-prep-sweep {
-  display: none; position: absolute; inset: 0; z-index: 16; border-radius: 14px;
-  background: rgba(4, 6, 12, 0.9); backdrop-filter: blur(4px);
-  align-items: center; justify-content: center; flex-direction: column; gap: 7px;
-}
-.next-prep-sweep.show { display: flex; }
-.next-prep-ring {
-  width: 34px; height: 34px; border-radius: 50%;
-  border: 2px solid rgba(var(--accent-rgb), 0.75);
-  box-shadow: 0 0 18px rgba(var(--accent-rgb), 0.45);
-  animation: nextRingBreath 1s ease-out forwards;
-}
-.next-prep-label {
-  font-family: 'Orbitron', sans-serif; font-size: 9px; letter-spacing: 1.8px;
-  color: var(--accent-soft); font-weight: 800;
-}
-
-.history-timer-line { width: 100%; height: 2.5px; margin-top: 6px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden; }
-.history-timer-fill { height: 100%; width: 100%; transform-origin: left center; background: linear-gradient(90deg, var(--emerald-live), var(--accent-main)); transition: transform 0.25s linear, background 0.25s ease; }
-
-.history-strip { width: 100%; display: flex; align-items: center; gap: 5px; margin-top: 4px; padding: 4px 8px; border-radius: 9px; background: rgba(4,6,11,0.85); border: 1px solid rgba(var(--accent-rgb),0.22); overflow-x: auto; scrollbar-width: none; min-height: 28px; }
-.history-strip::-webkit-scrollbar { display: none; }
-.hist-lbl { font-family: 'Orbitron', sans-serif; font-size: 8px; color: var(--accent-main); white-space: nowrap; }
-.hist-dot { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0; font-size: 9px; font-weight: 900; }
+.v-hist-line { width: 100%; height: 2px; background: rgba(255,255,255,0.08); border-radius: 99px; overflow: hidden; margin-top: 6px; }
+.v-hist-fill { height: 100%; width: 100%; transform-origin: left; background: linear-gradient(90deg, var(--emerald-live), var(--accent-main)); transition: transform 0.25s linear; }
+.v-hist-strip { display: flex; align-items: center; gap: 5px; margin-top: 5px; padding: 4px 7px; border-radius: 9px; background: var(--panel-bot); border: 1px solid rgba(var(--accent-rgb),0.28); overflow-x: auto; scrollbar-width: none; min-height: 26px; }
+.v-hist-strip::-webkit-scrollbar { display: none; }
+.hist-dot { width: 19px; height: 19px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0; font-size: 9px; font-weight: 900; }
 .hist-dot img { width: 100%; height: 100%; object-fit: contain; }
-.hist-w { border: 1px solid var(--emerald-live); background: rgba(16,185,129,0.2); }
+.hist-w { border: 1px solid var(--emerald-live); background: rgba(34,197,94,0.2); }
 .hist-l { border: 1px solid var(--crimson-warn); background: rgba(255,0,85,0.2); }
 
-.console-btn-row { display: flex; gap: 9px; width: 100%; margin-top: 8px; }
-.console-btn-primary { flex: 1.25; height: 40px; border-radius: 13px; font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 900; letter-spacing: 1px; cursor: pointer; border: 1.4px solid rgba(var(--accent-rgb),0.85); background: linear-gradient(180deg, rgba(var(--accent-rgb),0.28), rgba(6,12,24,0.95)); color: #ffffff; box-shadow: 0 0 16px rgba(var(--accent-rgb),0.24); display: inline-flex; align-items: center; justify-content: center; gap: 6px; position: relative; overflow: hidden; }
-.console-btn-primary::after { content: ''; position: absolute; top: 0; left: 0; width: 60%; height: 100%; background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.45) 50%, transparent 100%); pointer-events: none; animation: buttonShimmerSweep 2.3s infinite; }
-.console-btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
-.console-btn-secondary { flex: 0.85; height: 40px; border-radius: 13px; font-family: 'Montserrat', sans-serif; font-size: 10.5px; font-weight: 900; letter-spacing: 1px; cursor: pointer; border: 1.2px solid rgba(var(--accent-rgb),0.3); background: rgba(7,10,18,0.92); color: #cbd5e1; display: inline-flex; align-items: center; justify-content: center; }
+.v-actions { display: grid; grid-template-columns: 1.35fr 0.85fr; gap: 8px; margin-top: 8px; }
+.v-btn-primary { height: 38px; border-radius: 11px; border: 1.5px solid var(--accent-soft); background: linear-gradient(180deg, var(--violet-main) 0%, var(--violet-deep) 100%); color: #fff; font-family: 'Orbitron', sans-serif; font-size: 10.5px; font-weight: 900; letter-spacing: 0.9px; cursor: pointer; box-shadow: 0 0 18px rgba(var(--accent-rgb), 0.35); }
+.v-btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+.v-btn-hide { height: 38px; border-radius: 11px; border: 1.4px solid rgba(var(--accent-rgb), 0.5); background: var(--panel-bg); color: var(--accent-soft); font-family: 'Orbitron', sans-serif; font-size: 10px; font-weight: 800; cursor: pointer; }
 
-.spinner { display: inline-block; width: 11px; height: 11px; border: 2px solid rgba(255,255,255,0.3); border-top-color: var(--accent-main); border-radius: 50%; animation: spin 0.7s linear infinite; }
+.v-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 7px; padding: 3px 6px 0; font-family: 'Orbitron', sans-serif; font-size: 9.5px; font-weight: 800; color: var(--accent-soft); }
+.v-footer .wingo-lbl { color: var(--gold-light); letter-spacing: 0.9px; }
+.v-footer-anim { display: inline-flex; align-items: flex-end; gap: 2.5px; height: 12px; }
+.v-footer-anim span { width: 3px; height: 100%; border-radius: 99px; background: linear-gradient(180deg, var(--accent-main), var(--emerald-live)); animation: footerEq 0.9s ease-in-out infinite; }
+.v-footer-anim span:nth-child(2) { animation-delay: 0.2s; }
+.v-footer-anim span:nth-child(3) { animation-delay: 0.4s; }
+.v-footer-anim span:nth-child(4) { animation-delay: 0.6s; }
+.v-footer .ping-lbl { font-family: 'Share Tech Mono', monospace; font-size: 10px; color: var(--emerald-live); }
 
-.modal-overlay { display: none; position: fixed; inset: 0; background: rgba(3,5,10,0.92); z-index: 99999999; align-items: center; justify-content: center; backdrop-filter: blur(12px); padding: 16px; }
+#toast { position: fixed; top: 12px; left: 50%; transform: translateX(-50%) translateY(-20px); background: var(--panel-top); color: #fff; border: 1.5px solid var(--accent-main); padding: 6px 14px; border-radius: 10px; font-family: 'Orbitron', sans-serif; font-size: 9px; font-weight: 800; z-index: 999999999; opacity: 0; transition: 0.25s ease; pointer-events: none; }
+#toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.modal-overlay { display: none; position: fixed; inset: 0; background: rgba(4,2,10,0.9); z-index: 99999999; align-items: center; justify-content: center; padding: 16px; }
 .modal-overlay.show { display: flex; }
-.modal-card { width: 100%; max-width: 300px; border-radius: 18px; padding: 16px; background: rgba(7,11,20,0.98); border: 1.5px solid rgba(var(--accent-rgb),0.65); text-align: center; }
-.req-code-box { margin-top: 8px; padding: 8px; border-radius: 8px; background: #02050c; border: 1px dashed var(--accent-main); display: none; }
-.req-code-num { font-family: 'Orbitron', monospace; font-size: 18px; font-weight: 900; color: var(--emerald-live); letter-spacing: 3px; }
-
-#toast { position: fixed; top: 12px; left: 50%; transform: translateX(-50%) translateY(-20px); background: #060b14; color: #ffffff; border: 1.4px solid var(--accent-main); padding: 6px 14px; border-radius: 10px; font-family: 'Orbitron', sans-serif; font-size: 9px; font-weight: 800; z-index: 999999999; opacity: 0; transition: 0.25s ease; pointer-events: none; }
-#toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
-
-#signal-popup { position: fixed; bottom: 20px; left: 50%; transform: translate(-50%,16px); width: 250px; padding: 9px 12px; border-radius: 12px; z-index: 99999998; background: rgba(6,10,18,0.96); border: 1.4px solid var(--accent-main); opacity: 0; pointer-events: none; transition: 0.25s ease; }
-#signal-popup.show { opacity: 1; transform: translate(-50%,0); }
-.popup-bar { height: 3px; background: linear-gradient(90deg, var(--accent-main), var(--emerald-live)); margin-top: 6px; transform-origin: left; }
-.popup-bar.run { animation: shrinkBar 3s linear forwards; }
+.modal-card { width: 100%; max-width: 300px; border-radius: 16px; padding: 15px; background: var(--panel-bg); border: 1.5px solid var(--accent-main); text-align: center; }
 </style>
 </head>
-<body class="theme-blue">
+<body class="theme-purple">
 
-<!-- LOADING SPLASH (12S) -->
 <div id="loadingSplash">
-  <div class="splash-card">
-    <div class="claw-slashes" aria-hidden="true">
-      <span class="claw c1"></span><span class="claw c2"></span><span class="claw c3"></span><span class="claw c4"></span>
+  <div class="splash-box">
+    <div class="splash-logo-wrap">
+      <img class="splash-logo" data-brand src="khelv.png" alt="DEV PDF PANNEL" onerror="this.style.display='none'">
     </div>
-    <div class="splash-header">
-      <div class="splash-logo-ring">
-        <img class="splash-logo-img" data-brand-img src="khelv.png" alt="DEV PDF PANNEL" />
-      </div>
-      <div class="splash-title">DEV <span class="hl">PDF</span> TOOL</div>
-    </div>
-    <div class="splash-status">
-      <div style="display:flex;align-items:center;gap:6px;"><div class="dot-live"></div>DEV PDF PANNEL</div>
-      <div>STATUS : <span style="color:var(--neon-red);font-weight:900;">ONLINE</span></div>
-      <div id="splashTime" style="font-family:'Share Tech Mono',monospace;">--:--:--</div>
-    </div>
-    <div class="splash-terminal">
-      <div class="log-line"><span>[#]</span><span>Mounting DEV PDF TOOL Core...</span></div>
-      <div class="log-line"><span>[#]</span><span>Verifying Realtime Node Shield...</span></div>
-      <div class="log-line"><span>[#]</span><span>Syncing 30S / 1M Matrix Seeds...</span></div>
-      <div class="log-line"><span>[#]</span><span>Loading Panel Console Interface...</span></div>
-      <div class="log-line"><span>[#]</span><span style="color:#00ff66;font-weight:bold;">DEV PDF PANNEL READY</span></div>
-    </div>
-    <div>
-      <div class="prog-labels"><span>INITIALIZING CONSOLE</span><span id="splashPct">0%</span></div>
-      <div class="bar-track"><div class="bar-fill"></div></div>
-    </div>
-    <div class="splash-footer">2026 <span>DEV PDF TOOL</span> • CYBER CLAW SPLASH</div>
+    <div class="splash-title">DEV PDF PANNEL</div>
+    <div class="splash-sub" id="splashPdfSub">LATEST PDF :- 26/12</div>
+    <div class="splash-bar"><div class="splash-fill" id="splashFill"></div></div>
   </div>
 </div>
 
-<!-- MAIN APP -->
-<div id="bottom-panel">
-  <iframe id="main-frame" src="" loading="eager" allow="autoplay; fullscreen; clipboard-write; encrypted-media"></iframe>
-</div>
+<div id="bottom-panel"><iframe id="main-frame" src="" loading="eager" allow="autoplay; fullscreen; clipboard-write; encrypted-media"></iframe></div>
 
 <div id="launcher">
-  <div class="launcher-radar-aura"></div>
-  <div class="launcher-radar-aura-2"></div>
-  <div id="lb-btn">
-    <div id="lb-face">
-      <img data-brand-img src="khelv.png" alt="DEV PDF PANNEL" />
-    </div>
-  </div>
+  <div id="lb-btn"><img data-brand src="khelv.png" alt="DEV PDF PANNEL" onerror="this.outerHTML='<span style=\'font-family:Orbitron;font-size:16px;font-weight:900;color:#fff\'>DEV</span>'"></div>
   <div class="lb-status-badge"><span class="beacon"></span><span>DEV PDF</span></div>
 </div>
 
 <div id="predPopup" class="hidden">
-  <div class="console-outer-frame" id="popupCard">
-    <div class="frame-rivet tl"></div><div class="frame-rivet tr"></div><div class="frame-rivet bl"></div><div class="frame-rivet br"></div>
-
-    <div id="popupDragHandle">
-      <div class="header-top-row">
-        <div class="audio-spectrum">
-          <span class="spectrum-bar"></span><span class="spectrum-bar"></span><span class="spectrum-bar"></span><span class="spectrum-bar"></span><span class="spectrum-bar"></span>
+  <div class="violet-shell">
+    <div class="v-topbar" id="popupDragHandle">
+      <div class="v-brand">
+        <div class="v-avatar"><img data-brand src="khelv.png" alt="DEV" onerror="this.style.display='none'"><span class="v-avatar-dot"></span></div>
+        <div>
+          <div class="v-title">DEV PDF PANNEL</div>
+          <div class="v-pdf-tag" id="trialsDisplay">LATEST PDF :- 26/12</div>
         </div>
-        <div class="brand-emboss-wrap">
-          <span class="brand-logo-chip">
-            <img class="brand-emboss-img" data-brand-img src="khelv.png" alt="DEV PDF PANNEL" />
-          </span>
-          <span class="brand-title-stack">
-            <span class="brand-title-txt">DEV PDF PANNEL</span>
-            <span class="brand-sub-tag">QUANTUM • V11</span>
-          </span>
-          <div class="brand-sheen-sweep"></div>
-        </div>
-        <button class="sound-toggle-btn" id="notiBtn" title="Admin Feed">🔔<span class="noti-dot" id="notiDot"></span></button>
       </div>
-      <div class="telemetry-strip">
-        <div class="tag-live"><span class="dot"></span><span id="connStatusLabel">LIVE NODE</span></div>
-        <div class="tag-mod">WINGO SERVER</div>
-        <div class="tag-ping" id="pingValue">21MS</div>
+      <div style="display:flex;align-items:center;gap:5px;">
+        <div class="v-mode-pill"><span class="dot"></span><span id="topModeTag">AUTH</span></div>
+        <button class="v-mini-btn" id="notiBtn" onclick="openNoti()">🔔</button>
       </div>
-      <div class="pdf-date-row" id="trialsDisplay">PDF FILE :-- 25/12</div>
     </div>
 
-    <div class="offline-strip" id="offlineStrip">
-      <span id="offlineMsgText">Connection lost.</span>
-      <button class="offline-retry-link" onclick="retryConnectionNow()">RETRY</button>
-    </div>
-
-    <div class="stage">
-      <div class="uid-scan-overlay" id="uidScanOverlay">
-        <div class="uid-scan-ring"></div>
-        <div class="uid-scan-title" id="uidScanTitle">VERIFYING UID...</div>
-        <div class="uid-scan-sub" id="uidScanSub">Checking Firebase Access</div>
+    <div class="v-body">
+      <div class="v-rail" aria-hidden="true">
+        <span class="v-rail-letter">L</span><span class="v-rail-line"></span>
+        <span class="v-rail-letter">I</span><span class="v-rail-line"></span>
+        <span class="v-rail-letter">V</span><span class="v-rail-line"></span>
+        <span class="v-rail-letter">E</span>
       </div>
 
-      <div class="next-prep-sweep" id="nextPrepSweep">
-        <div class="next-prep-ring"></div>
-        <div class="next-prep-label">PREPARING NEXT</div>
-      </div>
-
-      <div class="scan-lens-overlay" id="scanLensOverlay">
-        <div class="scan-lens-graph" aria-hidden="true">
-          <svg viewBox="0 0 260 44" preserveAspectRatio="none">
-            <path d="M0,32 L34,20 L68,28 L104,12 L142,26 L180,10 L218,24 L260,16"
-                  fill="none" stroke="rgba(var(--accent-rgb),0.62)" stroke-width="1.4" />
-            <path d="M0,38 L52,30 L108,35 L164,22 L220,31 L260,26"
-                  fill="none" stroke="rgba(255,196,0,0.35)" stroke-width="1" stroke-dasharray="4 4" />
-          </svg>
-          <span class="lens-square-node"></span>
+      <div class="v-stage">
+        <div class="v-status-anim" id="statusAnimOverlay">
+          <div class="v-sa-ring" id="saRing">✓</div>
+          <div class="v-sa-title" id="saTitle">VERIFYING UID...</div>
+          <div class="v-sa-sub" id="saSub">Checking Firebase Registry</div>
         </div>
-        <div class="scan-lens-txt" id="scanLensTxt">RESEARCH LENS • 5.0S</div>
-        <div class="scan-lens-bar"><div class="scan-lens-fill" id="scanLensFill"></div></div>
-      </div>
 
-      <div class="pstate active" id="authScreen">
-        <div style="font-family:'Orbitron',sans-serif;font-size:10px;color:var(--accent-soft);" id="uidPromptLabel">CONNECT GAME UID (5–8)</div>
-        <div class="uid-auth-row">
-          <input type="text" inputmode="numeric" maxlength="10" id="uidInput" class="uid-input" placeholder="GAME UID"
-            onkeydown="if(event.key && /[0-9]/.test(event.key)) SoundFX.type(event.key);"
-            oninput="this.value = this.value.replace(/[^0-9]/g, '');">
-          <button id="authBtn" class="console-btn-primary" style="width:86px;height:34px;margin:0;" onclick="SoundFX.click(); Auth.verify()">GO</button>
-        </div>
-        <div class="contact-line"><span>Approval:</span><a href="https://t.me/nse_dev" target="_blank" class="tg-link">@nse_dev</a></div>
-      </div>
-
-      <div class="pstate" id="depositScreen">
-        <div style="font-family:'Orbitron',sans-serif;font-size:12px;color:var(--accent-main);">TRIAL COMPLETED</div>
-        <div style="font-size:11px;color:#cbd5e1;text-align:center;" id="depSubText">Trial khatam ho gaya hai. Deposit karke screenshot <b>@nse_dev</b> ko bhejein.</div>
-        <div style="display:flex;gap:6px;margin-top:4px;">
-          <button class="console-btn-primary" style="height:30px;padding:0 10px;margin:0;" onclick="Auth.openDepositFrame()">DEPOSIT</button>
-          <a href="https://t.me/nse_dev" target="_blank" class="console-btn-secondary" style="height:30px;padding:0 10px;text-decoration:none;">PROOF</a>
-          <button id="retryBtn" class="console-btn-secondary" style="height:30px;padding:0 10px;" onclick="location.reload()">RETRY</button>
-        </div>
-      </div>
-
-      <div class="pstate" id="wingoScreen">
-        <div id="wingoMaintBox" style="display:none;width:100%;text-align:center;padding:8px;border-radius:10px;border:1px solid var(--accent-main);background:rgba(6,10,18,0.9);">
-          <div style="font-family:'Orbitron',sans-serif;font-size:10px;color:var(--accent-main);">⏳ MAINTENANCE • <span id="wingoMaintEta">Soon</span></div>
-          <div style="font-size:10px;color:#cbd5e1;margin-top:3px;" id="wingoMaintNote">Paused by Admin.</div>
-        </div>
-        <div id="wingoActiveControls" style="width:100%;display:flex;flex-direction:column;align-items:center;gap:6px;">
-          <div class="mode-switch-row">
-            <div class="tabs" id="timeframeTabs">
-              <button class="tab-btn" id="btn-30s" onclick="SoundFX.click(); Engine.switchMode('30s')">30S</button>
-              <button class="tab-btn active" id="btn-1m" onclick="SoundFX.click(); Engine.switchMode('1m')">1M</button>
-            </div>
-            <span id="winStamp" class="win-stamp">WIN</span>
-            <div class="meta-pill" id="timerWrapper">TMR <span id="displayTimer">00</span></div>
-          </div>
-          <div id="trialBanner" style="display:none;width:100%;justify-content:space-between;font-size:9px;color:#cbd5e1;padding:0 4px;">
-            <span id="trialModeText">Free Trial Active</span>
-            <span id="trialLeftText" style="color:var(--accent-main);">10 Left</span>
-          </div>
-          <div class="period-capsule-row">PERIOD NO #[ <span id="displayPeriod">Sync...</span> ]</div>
-          <div class="prismatic-dual-row">
-            <div class="result-graph-bg" aria-hidden="true">
-              <svg class="result-graph-lines" viewBox="0 0 440 120" preserveAspectRatio="none">
-                <path d="M0,84 L44,62 L88,74 L132,42 L176,66 L220,36 L264,60 L308,38 L352,64 L396,44 L440,84"
-                      fill="none" stroke="rgba(var(--accent-rgb),0.45)" stroke-width="1.3" />
-                <path d="M0,98 L60,82 L120,92 L180,68 L240,84 L300,64 L360,80 L440,98"
-                      fill="none" stroke="rgba(255,196,0,0.25)" stroke-width="1" stroke-dasharray="5 5" />
-              </svg>
-            </div>
-            <div class="crystal-pred-badge" id="predPillWrap"><div class="pred-styled-txt ready" id="predSize">READY</div></div>
-            <div class="roulette-ball-pod">
-              <input type="hidden" id="in-n1"><input type="hidden" id="in-n2">
-              <img class="roulette-num-img" id="disp-n1" src="" style="display:none;" onerror="this.style.display='none'">
-              <img class="roulette-num-img" id="disp-n2" src="" style="display:none;width:28px;height:28px;margin-left:-8px;" onerror="this.style.display='none'">
-              <span class="roulette-ball-txt" id="predNumTxt">?</span>
+        <div class="v-scan-stage" id="scanOverlay">
+          <div class="v-scan-head"><span id="scanMatrixLbl">WINGO 1M MATRIX</span><span class="v-scan-seed" id="scanSeedHex">0x849717</span></div>
+          <div class="v-sync-row">
+            <div class="v-sync-ball"><img id="scanSpinImg" src="0.png" alt="" onerror="this.style.display='none'"></div>
+            <div style="flex:1;">
+              <div class="v-scan-head" style="margin-bottom:4px;"><span>SYNC</span><span id="scanPct">0%</span></div>
+              <div class="v-sync-bars" id="scanSegs">
+                <span class="v-sync-seg"></span><span class="v-sync-seg"></span><span class="v-sync-seg"></span>
+                <span class="v-sync-seg"></span><span class="v-sync-seg"></span><span class="v-sync-seg"></span>
+                <span class="v-sync-seg"></span>
+              </div>
             </div>
           </div>
-          <div id="out-size" style="display:none;"></div>
+          <div class="v-scan-status" id="scanTxt">HOOKING PREDICTION SERVER...</div>
+        </div>
+
+        <div class="pstate active" id="authScreen">
+          <div class="v-live-triple">
+            <span class="v-triple-item"><span class="v-mode-pill" style="padding:0;border:none;background:none;"><span class="dot"></span></span>LIVE CALL</span>
+            <span class="v-triple-item">WINGO SERVER</span>
+            <span class="v-triple-item" id="triplePingAuth">21 MS</span>
+          </div>
+          <div class="v-id-bar"><span>SERVER LOCK</span><span id="uidPromptLabel">UID 5–8</span></div>
+          <div class="v-lock-card">
+            <div class="v-lock-ico">🛡️</div>
+            <div><div class="v-lock-title">SECURITY LOCKED</div><div class="v-lock-sub" id="authSubTxt">OFFICIAL NEW UID REQUIRED</div></div>
+          </div>
+          <div class="v-grid-2">
+            <div class="v-meta-box"><div class="v-meta-lbl">ACCESS MODE</div><div class="v-meta-val">NEW UID ONLY</div></div>
+            <div class="v-meta-box"><div class="v-meta-lbl">SERVER MODE</div><div class="v-meta-val">WINGO 30S/1M</div></div>
+          </div>
+          <div class="v-uid-row">
+            <input type="text" inputmode="numeric" maxlength="10" id="uidInput" class="v-uid-input" placeholder="ENTER GAME UID"
+              onkeydown="if(event.key && /[0-9]/.test(event.key)) SoundFX.type(event.key);"
+              oninput="this.value = this.value.replace(/[^0-9]/g, '');">
+          </div>
+          <div style="text-align:center;font-size:10px;color:var(--accent-soft);">Approval: <a href="https://t.me/nse_dev" target="_blank" style="color:#fff;font-weight:800;">@nse_dev</a></div>
+        </div>
+
+        <div class="pstate" id="depositScreen">
+          <div class="v-lock-card">
+            <div class="v-lock-ico">⏳</div>
+            <div><div class="v-lock-title">UID VERIFIED • DEPOSIT</div><div class="v-lock-sub" id="depSubText">Deposit karke screenshot <b>@nse_dev</b> ko bhejein.</div></div>
+          </div>
+          <div class="v-grid-2">
+            <button class="v-btn-primary" style="height:32px;font-size:9px;" onclick="Auth.openDepositFrame()">DEPOSIT</button>
+            <button class="v-btn-hide" style="height:32px;font-size:9px;" onclick="location.reload()">RETRY</button>
+          </div>
+        </div>
+
+        <div class="pstate" id="wingoScreen">
+          <div class="v-live-triple">
+            <span class="v-triple-item"><span class="v-mode-pill" style="padding:0;border:none;background:none;"><span class="dot"></span></span>LIVE CALL</span>
+            <span class="v-triple-item">WINGO SERVER</span>
+            <span class="v-triple-item" id="triplePing">21 MS</span>
+          </div>
+          <div id="wingoMaintBox" style="display:none;padding:10px;border-radius:10px;border:1px solid var(--accent-main);text-align:center;">
+            <div style="font-family:'Orbitron',sans-serif;font-size:10px;color:var(--gold-primary);">⏳ MAINTENANCE • <span id="wingoMaintEta">Soon</span></div>
+            <div style="font-size:10px;color:#cbd5e1;margin-top:3px;" id="wingoMaintNote">Paused by Admin.</div>
+          </div>
+          <div id="wingoActiveControls" style="display:flex;flex-direction:column;gap:6px;">
+            <div class="v-id-bar"><span>ID <span id="displayPeriod">Sync...</span></span><span id="winStamp" style="color:var(--emerald-live);display:none;">WIN ✓</span></div>
+            <div class="v-verify-strip">
+              <span>✔ VERIFIED • WINGO</span>
+              <div class="v-mode-mini">
+                <button class="v-mini-btn" id="btn-30s" onclick="Engine.switchMode('30s')">30S</button>
+                <button class="v-mini-btn active" id="btn-1m" onclick="Engine.switchMode('1m')">1M</button>
+              </div>
+            </div>
+            <div class="v-result-grid">
+              <div class="v-call-card">
+                <div class="v-call-kicker">SURE SHOT</div>
+                <div class="v-call-main ready" id="predSize">READY</div>
+                <div class="v-call-foot" id="trialBanner">TMR <span id="displayTimer">00</span>S</div>
+              </div>
+              <div class="v-ball-card">
+                <div class="v-ball-ring">
+                  <input type="hidden" id="in-n1"><input type="hidden" id="in-n2">
+                  <img id="disp-n1" alt="" onerror="this.style.display='none'">
+                  <img id="disp-n2" alt="" style="width:24px;height:24px;margin-left:-6px;" onerror="this.style.display='none'">
+                  <span class="v-ball-txt" id="predNumTxt">?</span>
+                </div>
+                <div class="v-ball-lbl" id="ballCaption">BALL #?</div>
+              </div>
+            </div>
+            <div class="v-seq-row"><span>● SEQ : <b id="seqCode">00000</b></span><span>SEED: OK ✔</span></div>
+          </div>
         </div>
       </div>
     </div>
 
-    <div class="history-timer-line" aria-hidden="true">
-      <div class="history-timer-fill" id="historyTimerFill"></div>
-    </div>
-    <div class="history-strip" id="history-container"><span class="hist-lbl">LOGS:</span></div>
+    <div class="v-hist-line"><div class="v-hist-fill" id="historyTimerFill"></div></div>
+    <div class="v-hist-strip" id="history-container"><span style="font-family:'Orbitron',sans-serif;font-size:8px;color:var(--accent-soft);">LOGS:</span></div>
 
-    <div class="console-btn-row">
-      <button class="console-btn-primary" id="btnAnalyze" onclick="SoundFX.click(); Engine.analyze()">
-        <span id="mainBtnTxt">EXTRACT</span><span>»</span>
-      </button>
-      <button class="console-btn-secondary" id="closeBtn">HIDE</button>
+    <div class="v-actions">
+      <button class="v-btn-primary" id="authOrExtractBtn" onclick="SoundFX.click(); handlePrimaryAction()">→ LOGIN NOW</button>
+      <button class="v-btn-hide" id="closeBtn">⊗ HIDE</button>
+    </div>
+
+    <div class="v-footer">
+      <span class="wingo-lbl">WINGO</span>
+      <span class="v-footer-anim" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+      <span class="ping-lbl" id="pingValue">21 ms</span>
     </div>
   </div>
 </div>
@@ -475,135 +368,94 @@ iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: none; 
 <div class="modal-overlay" id="notiModal">
   <div class="modal-card">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-      <span style="font-family:'Orbitron',sans-serif;font-size:11px;color:var(--accent-main);">ADMIN FEED</span>
-      <span style="cursor:pointer;color:#94a3b8;" onclick="closeNoti()">✕</span>
+      <span style="font-family:'Orbitron',sans-serif;font-size:11px;color:var(--accent-soft);">ADMIN FEED</span>
+      <span style="cursor:pointer;" onclick="closeNoti()">✕</span>
     </div>
     <div id="notiMessageText" style="font-size:11px;color:#e2e8f0;margin-bottom:10px;">No new signal note from Admin.</div>
-    <button class="console-btn-primary" style="width:100%;height:34px;margin:0;" onclick="Engine.requestExportHistory()">REQUEST EXPORT CODE</button>
-    <div class="req-code-box" id="reqCodeBox">
-      <div style="font-size:9px;color:#94a3b8;">4-Digit Export Code</div>
-      <div class="req-code-num" id="reqCodeDisplay">----</div>
-    </div>
+    <button class="v-btn-primary" style="width:100%;height:34px;" onclick="Engine.requestExportHistory()">REQUEST EXPORT CODE</button>
+    <div id="reqCodeDisplay" style="margin-top:8px;font-family:'Orbitron',monospace;font-size:16px;color:var(--emerald-live);"></div>
   </div>
 </div>
-
-<aside id="signal-popup">
-  <div style="display:flex;justify-content:space-between;font-family:'Orbitron',sans-serif;font-size:10px;color:var(--accent-main);">
-    <span>SIGNAL UPDATED</span><span id="popupPeriod">#000</span>
-  </div>
-  <div id="popupDetail" style="font-family:'Share Tech Mono',monospace;font-size:10px;color:#fff;margin-top:2px;"></div>
-  <div class="popup-bar" id="popupBar"></div>
-</aside>
 
 <div id="toast">Message</div>
 
 <script>
-(function resolveBrandAssets() {
-  const candidates = ["./khelv.png", "khelv.png", "assets/khelv.png"];
-  function probeAsset(idx, onFound, onFail) {
-    if (idx >= candidates.length) { onFail(); return; }
-    const test = new Image();
-    test.onload = () => onFound(candidates[idx]);
-    test.onerror = () => probeAsset(idx + 1, onFound, onFail);
-    test.src = candidates[idx];
-  }
-  probeAsset(0, (validSrc) => {
-    document.querySelectorAll("[data-brand-img]").forEach(img => { img.src = validSrc; img.style.display = "block"; });
-  }, () => {
-    document.querySelectorAll("[data-brand-img]").forEach(img => {
-      const fallback = document.createElement("span");
-      fallback.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none"><path d="M12 2L20 7V17L12 22L4 17V7L12 2Z" stroke="#00f5ff" stroke-width="2"/><path d="M8 12H16M12 8V16" stroke="#ffc400" stroke-width="2" stroke-linecap="round"/></svg>';
-      fallback.style.display = "grid"; fallback.style.placeItems = "center";
-      img.replaceWith(fallback);
+const PANEL_THEMES = ["purple","red","green","blue","cyan","gold","pink","orange","rose","indigo","lime","amber"];
+window.applyAdminTheme = function(themeName) {
+  const clean = PANEL_THEMES.includes(String(themeName || "").toLowerCase()) ? String(themeName).toLowerCase() : "purple";
+  PANEL_THEMES.forEach(t => document.body.classList.remove("theme-" + t));
+  document.body.classList.add("theme-" + clean);
+};
+applyAdminTheme("purple");
+
+window.StatusFX = {
+  show(mode, icon, title, sub, ms = 1050) {
+    return new Promise(resolve => {
+      const ov = document.getElementById("statusAnimOverlay");
+      const ring = document.getElementById("saRing");
+      const t = document.getElementById("saTitle");
+      const s = document.getElementById("saSub");
+      if (!ov) return resolve();
+      ov.className = `v-status-anim show ${mode}`;
+      if (ring) ring.textContent = icon;
+      if (t) t.textContent = title;
+      if (s) s.textContent = sub;
+      setTimeout(() => { ov.className = "v-status-anim"; resolve(); }, ms);
     });
-  });
-})();
+  }
+};
 
-(function initSplash12s() {
-  const pad = n => String(n).padStart(2,'0');
-  const tick = () => {
-    const now = new Date(), el = document.getElementById('splashTime');
-    if (el) el.textContent = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
-  };
-  tick(); const tId = setInterval(tick, 1000);
-
-  const totalMs = 12000, start = Date.now(), pEl = document.getElementById('splashPct');
-  const pTimer = setInterval(() => {
-    const pct = Math.min(100, Math.round(((Date.now() - start) / totalMs) * 100));
-    if (pEl) pEl.textContent = pct + '%';
-    if (pct >= 100) clearInterval(pTimer);
-  }, 120);
-
-  setTimeout(() => {
-    clearInterval(tId); clearInterval(pTimer);
-    const splash = document.getElementById('loadingSplash');
-    if (splash) { splash.classList.add('hide'); setTimeout(() => splash.remove(), 560); }
-  }, totalMs);
+(function initSplash() {
+  const fill = document.getElementById('splashFill'), splash = document.getElementById('loadingSplash');
+  const start = Date.now(), dur = 2400;
+  const iv = setInterval(() => {
+    const p = Math.min(100, Math.round(((Date.now() - start) / dur) * 100));
+    if (fill) fill.style.width = p + '%';
+    if (p >= 100) { clearInterval(iv); splash?.classList.add('hide'); setTimeout(() => splash?.remove(), 460); }
+  }, 60);
 })();
 
 (function makeDraggable() {
-  const launcher = document.getElementById("launcher");
-  const popup = document.getElementById("predPopup");
-  const closeBtn = document.getElementById("closeBtn");
-
+  const launcher = document.getElementById("launcher"), popup = document.getElementById("predPopup"), closeBtn = document.getElementById("closeBtn");
   function clampEl(el, scaleVal) {
     if (!el || el.classList.contains("hidden")) return;
     const r = el.getBoundingClientRect();
-    const maxX = Math.max(8, window.innerWidth - r.width - 8);
-    const maxY = Math.max(8, window.innerHeight - r.height - 8);
-    const nx = Math.max(8, Math.min(maxX, r.left));
-    const ny = Math.max(8, Math.min(maxY, r.top));
-    el.style.right = "auto"; el.style.bottom = "auto";
-    el.style.left = nx + "px"; el.style.top = ny + "px";
-    el.style.transform = scaleVal ? `scale(${scaleVal})` : "none";
-    el.style.transformOrigin = "top left";
+    const nx = Math.max(6, Math.min(window.innerWidth - r.width - 6, r.left));
+    const ny = Math.max(6, Math.min(window.innerHeight - r.height - 6, r.top));
+    el.style.right = "auto"; el.style.left = nx + "px"; el.style.top = ny + "px";
+    el.style.transform = scaleVal ? `scale(${scaleVal})` : "none"; el.style.transformOrigin = "top left";
   }
-
   function attach(el, onTap, scaleVal) {
     if (!el) return;
-    let activeId = null, sx = 0, sy = 0, il = 0, it = 0, dragging = false;
-
-    el.addEventListener("pointerdown", (e) => {
+    let id = null, sx = 0, sy = 0, il = 0, it = 0, drag = false;
+    el.addEventListener("pointerdown", e => {
       if (e.target.closest("button, input, a")) return;
-      if (e.pointerType === "mouse" && e.button !== 0) return;
-      activeId = e.pointerId; dragging = false;
-      const r = el.getBoundingClientRect();
+      id = e.pointerId; drag = false; const r = el.getBoundingClientRect();
       sx = e.clientX; sy = e.clientY; il = r.left; it = r.top;
-      try { el.setPointerCapture(activeId); } catch (_) {}
+      try { el.setPointerCapture(id); } catch (_) {}
     });
-
-    el.addEventListener("pointermove", (e) => {
-      if (activeId !== e.pointerId) return;
+    el.addEventListener("pointermove", e => {
+      if (id !== e.pointerId) return;
       const dx = e.clientX - sx, dy = e.clientY - sy;
-      if (!dragging && Math.hypot(dx, dy) < 5) return;
-      dragging = true;
-      e.preventDefault();
+      if (!drag && Math.hypot(dx, dy) < 5) return;
+      drag = true; e.preventDefault();
       const r = el.getBoundingClientRect();
-      const maxX = Math.max(8, window.innerWidth - r.width - 8);
-      const maxY = Math.max(8, window.innerHeight - r.height - 8);
-      el.style.right = "auto"; el.style.bottom = "auto";
-      el.style.left = Math.max(8, Math.min(maxX, il + dx)) + "px";
-      el.style.top = Math.max(8, Math.min(maxY, it + dy)) + "px";
-      el.style.transform = scaleVal ? `scale(${scaleVal})` : "none";
-      el.style.transformOrigin = "top left";
+      el.style.right = "auto";
+      el.style.left = Math.max(6, Math.min(window.innerWidth - r.width - 6, il + dx)) + "px";
+      el.style.top = Math.max(6, Math.min(window.innerHeight - r.height - 6, it + dy)) + "px";
+      el.style.transform = scaleVal ? `scale(${scaleVal})` : "none"; el.style.transformOrigin = "top left";
     }, { passive: false });
-
-    function finish(e) {
-      if (activeId !== e.pointerId) return;
-      const wasTap = !dragging;
-      try { el.releasePointerCapture(activeId); } catch (_) {}
-      activeId = null; dragging = false;
-      if (wasTap && onTap) onTap();
+    function end(e) {
+      if (id !== e.pointerId) return;
+      const wasTap = !drag; try { el.releasePointerCapture(id); } catch (_) {}
+      id = null; drag = false; if (wasTap && onTap) onTap();
     }
-
-    el.addEventListener("pointerup", finish);
-    el.addEventListener("pointercancel", finish);
+    el.addEventListener("pointerup", end); el.addEventListener("pointercancel", end);
   }
-
-  attach(launcher, () => { launcher.classList.add("hidden"); popup.classList.remove("hidden"); clampEl(popup, 0.64); }, null);
-  attach(popup, null, 0.64);
-  closeBtn?.addEventListener("click", (e) => { e.stopPropagation(); popup.classList.add("hidden"); launcher.classList.remove("hidden"); });
-  window.addEventListener("resize", () => { clampEl(launcher, null); clampEl(popup, 0.64); }, { passive: true });
+  attach(launcher, () => { launcher.classList.add("hidden"); popup.classList.remove("hidden"); clampEl(popup, 0.62); }, null);
+  attach(popup, null, 0.62);
+  closeBtn?.addEventListener("click", e => { e.stopPropagation(); popup.classList.add("hidden"); launcher.classList.remove("hidden"); });
+  window.addEventListener("resize", () => { clampEl(launcher, null); clampEl(popup, 0.62); }, { passive: true });
 })();
 </script>
 
@@ -613,14 +465,9 @@ import { getDatabase, ref, get, set, update, increment, onValue, push, remove } 
 
 window.SoundFX = class {
   static ctx = null;
-  static getCtx() {
-    if (!this.ctx) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) this.ctx = new AC(); }
-    if (this.ctx && this.ctx.state === "suspended") this.ctx.resume().catch(() => {});
-    return this.ctx;
-  }
-  static click() { try { const c = this.getCtx(); if (!c) return; const o = c.createOscillator(), g = c.createGain(); o.type = "triangle"; o.frequency.setValueAtTime(560, c.currentTime); o.frequency.exponentialRampToValueAtTime(880, c.currentTime + 0.045); g.gain.setValueAtTime(0.08, c.currentTime); g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.05); o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime + 0.055); } catch (e) {} }
-  static type(ch = "") { try { const c = this.getCtx(); if (!c) return; const o = c.createOscillator(), g = c.createGain(); const p = 420 + ((String(ch).charCodeAt(0) || 53) % 12) * 32; o.type = "sine"; o.frequency.setValueAtTime(p, c.currentTime); g.gain.setValueAtTime(0.06, c.currentTime); g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.036); o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime + 0.04); } catch (e) {} }
-  static signal() { try { const c = this.getCtx(); if (!c) return; [523.25, 659.25, 783.99].forEach((f, i) => { const o = c.createOscillator(), g = c.createGain(), t = c.currentTime + i * 0.065; o.type = "triangle"; o.frequency.setValueAtTime(f, t); g.gain.setValueAtTime(0.075, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.14); o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + 0.15); }); } catch (e) {} }
+  static getCtx() { if (!this.ctx) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) this.ctx = new AC(); } if (this.ctx?.state === "suspended") this.ctx.resume().catch(() => {}); return this.ctx; }
+  static click() { try { const c = this.getCtx(); if (!c) return; const o = c.createOscillator(), g = c.createGain(); o.frequency.setValueAtTime(620, c.currentTime); o.frequency.exponentialRampToValueAtTime(920, c.currentTime + 0.04); g.gain.setValueAtTime(0.07, c.currentTime); g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.05); o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime + 0.05); } catch (_) {} }
+  static type() { this.click(); }
 };
 
 const B64 = {
@@ -636,289 +483,339 @@ const DEFAULT_WINGO_URL = "https://www.khelv18.com/#/saasLottery/WinGo?gameCode=
 const dec = s => atob(s);
 const db = getDatabase(initializeApp(JSON.parse(dec(B64.cfg))));
 const DB_PATHS = { "30s": dec(B64.p30s), "1m": dec(B64.p1m) };
-const SESSION_TTL_MS = 30 * 60 * 1000;
 
 function getTodayDDMM() {
   const parts = {};
   new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kolkata", day: "2-digit", month: "2-digit" })
     .formatToParts(new Date()).forEach(x => { parts[x.type] = x.value; });
-  return `${parts.day || "25"}/${parts.month || "12"}`;
+  return `${parts.day || "26"}/${parts.month || "12"}`;
 }
 
-let currentPrediction = "", currentPeriod = "", globalPdfDate = `PDF FILE :-- ${getTodayDDMM()}`;
+let currentPeriod = "", globalPdfDate = `LATEST PDF :- ${getTodayDDMM()}`;
 let globalDepositLink = dec(B64.defDep), globalOpenLink = REGISTER_OPEN_URL;
 let uidMinDigits = 5, uidMaxDigits = 8, currentUid = "", isTrialSession = false;
-let currentIpKey = "", currentFpKey = "", uidVerifiedFlag = false, popupTimer = null, scanTimerId = null, nextTimerId = null;
-let wingoControl = { maintenance: false, eta: "2 Days", link: DEFAULT_WINGO_URL, note: "Wingo signal node active.", setAt: 0 };
+let currentIpKey = "", currentFpKey = "", uidVerifiedFlag = false, scanIv = null;
+let wingoControl = { maintenance: false, eta: "2 Days", link: DEFAULT_WINGO_URL, note: "Paused by Admin.", setAt: 0 };
 
-function safeInt(val, fallback, min = 1, max = 999) {
-  const n = parseInt(val, 10);
-  return Number.isFinite(n) ? Math.max(min, Math.min(max, n)) : fallback;
+function applyPdfLabel(txt) {
+  globalPdfDate = txt;
+  const el = document.getElementById("trialsDisplay"), sp = document.getElementById("splashPdfSub");
+  if (el) el.textContent = txt;
+  if (sp) sp.textContent = txt;
 }
-function applyAdminTheme(themeVal) {
-  const mode = String(themeVal || "blue").trim().toLowerCase() === "green" ? "green" : "blue";
-  document.body.classList.toggle("theme-green", mode === "green");
-  document.body.classList.toggle("theme-blue", mode !== "green");
-}
+applyPdfLabel(globalPdfDate);
+
 function setFrameSrcIfChanged(url) { const f = document.getElementById("main-frame"); if (f && url && f.src !== url) f.src = url; }
 setFrameSrcIfChanged(globalOpenLink);
 
-function showState(id) { ["authScreen","depositScreen","wingoScreen"].forEach(s => document.getElementById(s).classList.toggle("active", s===id)); }
-function setCleanPdfDateLabel() { const el = document.getElementById("trialsDisplay"); if (el) el.textContent = globalPdfDate; }
-setCleanPdfDateLabel();
-function updateTrialBanner(usedCount, maxTrials) {
-  const tb = document.getElementById("trialBanner"); if (!tb) return;
-  if (!isTrialSession) { tb.style.display = "none"; return; }
-  document.getElementById("trialModeText").textContent = "Free Trial Active";
-  document.getElementById("trialLeftText").textContent = `${Math.max(0, maxTrials - usedCount)} Left`;
-  tb.style.display = "flex";
+function showState(id) {
+  ["authScreen","depositScreen","wingoScreen"].forEach(s => document.getElementById(s).classList.toggle("active", s === id));
+  const btn = document.getElementById("authOrExtractBtn"), tag = document.getElementById("topModeTag");
+  if (id === "authScreen") { btn.textContent = "→ LOGIN NOW"; tag.textContent = "AUTH"; }
+  else if (id === "depositScreen") { btn.textContent = "→ DEPOSIT"; tag.textContent = "VERIFY"; }
+  else { btn.textContent = Engine.state === "IDLE" ? "◎ ANALYSIS" : "↻ NEXT"; tag.textContent = "WINGO"; }
+}
+window.handlePrimaryAction = () => {
+  if (document.getElementById("depositScreen").classList.contains("active")) return Auth.openDepositFrame();
+  if (!uidVerifiedFlag) return Auth.verify();
+  Engine.analyze();
+};
+window.openNoti = () => document.getElementById("notiModal").classList.add("show");
+window.closeNoti = () => document.getElementById("notiModal").classList.remove("show");
+
+function triggerBallBurst() {
+  const ring = document.querySelector(".v-ball-ring");
+  if (!ring) return;
+  ring.classList.remove("burst"); void ring.offsetWidth; ring.classList.add("burst");
 }
 function setReadyPlaceholder() {
-  const sizeEl = document.getElementById("predSize"); if (sizeEl) { sizeEl.textContent = "READY"; sizeEl.className = "pred-styled-txt ready"; }
-  const d1 = document.getElementById("disp-n1"), d2 = document.getElementById("disp-n2"), txt = document.getElementById("predNumTxt");
-  if (d1) d1.style.display = "none"; if (d2) d2.style.display = "none"; if (txt) { txt.textContent = "?"; txt.style.display = "block"; }
+  const s = document.getElementById("predSize"); s.textContent = "READY"; s.className = "v-call-main ready";
+  document.getElementById("disp-n1").style.display = "none";
+  document.getElementById("disp-n2").style.display = "none";
+  document.getElementById("predNumTxt").style.display = "block";
+  document.getElementById("predNumTxt").textContent = "?";
+  document.getElementById("ballCaption").textContent = "BALL #?";
 }
 function setDualPredictNumbers(n1, n2) {
-  const d1 = document.getElementById("disp-n1"), d2 = document.getElementById("disp-n2"), txt = document.getElementById("predNumTxt");
-  if (txt) txt.style.display = "none";
-  if (d1) { d1.style.animation = "none"; void d1.offsetWidth; d1.style.animation = "ballEntrance 0.45s ease forwards"; d1.src = `${n1}.png`; d1.style.display = "block"; }
-  if (d2) { d2.style.animation = "none"; void d2.offsetWidth; d2.style.animation = "ballEntrance 0.55s ease forwards"; d2.src = `${n2}.png`; d2.style.display = "block"; }
+  document.getElementById("predNumTxt").style.display = "none";
+  const d1 = document.getElementById("disp-n1"), d2 = document.getElementById("disp-n2");
+  d1.src = `${n1}.png`; d1.style.display = "block";
+  d2.src = `${n2}.png`; d2.style.display = "block";
+  document.getElementById("ballCaption").textContent = `BALL #${n1}/${n2}`;
+  triggerBallBurst();
 }
-function setSingleCircleNumber(num) {
-  const d1 = document.getElementById("disp-n1"), d2 = document.getElementById("disp-n2"), txt = document.getElementById("predNumTxt");
-  if (d2) d2.style.display = "none"; if (txt) txt.style.display = "none";
-  if (d1) { d1.style.animation = "none"; void d1.offsetWidth; d1.style.animation = "ballEntrance 0.5s ease forwards"; d1.src = `${num}.png`; d1.style.display = "block"; }
+function setSingleCircleNumber(num, winLabel = false) {
+  document.getElementById("predNumTxt").style.display = "none";
+  document.getElementById("disp-n2").style.display = "none";
+  const d1 = document.getElementById("disp-n1"); d1.src = `${num}.png`; d1.style.display = "block";
+  document.getElementById("ballCaption").textContent = winLabel ? `WIN #${num}` : `BALL #${num}`;
+  triggerBallBurst();
 }
-function showUidScan(title, sub, durationMs = 1100) {
-  return new Promise(resolve => {
-    const ov = document.getElementById("uidScanOverlay"), t = document.getElementById("uidScanTitle"), s = document.getElementById("uidScanSub");
-    if (t) t.textContent = title; if (s) s.textContent = sub; if (ov) ov.classList.add("show");
-    setTimeout(() => { if (ov) ov.classList.remove("show"); resolve(); }, durationMs);
-  });
-}
-function parseEtaDurationMs(etaStr) {
-  const raw = String(etaStr || "").trim().toLowerCase(); if (!raw) return 0;
-  let totalMs = 0;
-  const d = raw.match(/(\d+(?:\.\d+)?)\s*(?:d|day|days|din)/), h = raw.match(/(\d+(?:\.\d+)?)\s*(?:h|hr|hrs|hour|hours|ghanta|ghante)/);
-  const m = raw.match(/(\d+(?:\.\d+)?)\s*(?:m|min|mins|minute|minutes)/), s = raw.match(/(\d+(?:\.\d+)?)\s*(?:s|sec|secs|second|seconds)/);
-  if (d) totalMs += parseFloat(d[1])*86400000; if (h) totalMs += parseFloat(h[1])*3600000;
-  if (m) totalMs += parseFloat(m[1])*60000; if (s) totalMs += parseFloat(s[1])*1000;
-  if (totalMs === 0 && /^\d+(?:\.\d+)?$/.test(raw)) totalMs = parseFloat(raw)*86400000;
-  return totalMs;
-}
-function formatLiveCountdown(remainingMs) {
-  const safeMs = Math.max(0, remainingMs), totalSec = Math.floor(safeMs/1000);
-  const days = Math.floor(totalSec/86400), hrs = Math.floor((totalSec%86400)/3600), mins = Math.floor((totalSec%3600)/60), secs = totalSec%60;
-  const p = n => String(n).padStart(2,"0");
-  return days > 0 ? `${days}d ${p(hrs)}:${p(mins)}:${p(secs)}` : `${p(hrs)}:${p(mins)}:${p(secs)}`;
-}
-function getFormattedEtaText(cfg) {
-  if (!cfg || !cfg.eta) return "ETA: Soon";
-  const durMs = parseEtaDurationMs(cfg.eta);
-  if (durMs > 0) { const remMs = (parseInt(cfg.setAt || cfg.updatedAt || Date.now(), 10) + durMs) - Date.now(); return remMs <= 0 ? "ETA: Live Soon" : `LIVE IN ${formatLiveCountdown(remMs)}`; }
-  return `ETA: ${cfg.eta}`;
-}
-function showSignalPopup(periodStr, detailStr) {
-  const p = document.getElementById("signal-popup"), b = document.getElementById("popupBar");
-  document.getElementById("popupPeriod").textContent = `#${String(periodStr).slice(-6)}`;
-  document.getElementById("popupDetail").textContent = detailStr;
-  b.classList.remove("run"); void b.offsetWidth; b.classList.add("run");
-  p.classList.add("show");
-  if (popupTimer) clearTimeout(popupTimer);
-  popupTimer = setTimeout(() => p.classList.remove("show"), 3000);
-}
-function runFiveSecLensScan(onDone) {
-  if (scanTimerId) { clearInterval(scanTimerId); scanTimerId = null; }
-  const overlay = document.getElementById("scanLensOverlay"), txt = document.getElementById("scanLensTxt"), fill = document.getElementById("scanLensFill");
-  const totalMs = 5000, start = Date.now();
-  if (overlay) overlay.classList.add("show"); if (fill) fill.style.width = "0%";
-  scanTimerId = setInterval(() => {
-    const elapsed = Date.now() - start, ratio = Math.min(1, elapsed/totalMs);
-    if (fill) fill.style.width = `${(ratio*100).toFixed(1)}%`;
-    if (txt) txt.textContent = `RESEARCH LENS • ${Math.max(0,(totalMs-elapsed)/1000).toFixed(1)}S`;
-    if (ratio >= 1) { clearInterval(scanTimerId); scanTimerId = null; if (overlay) overlay.classList.remove("show"); onDone(); }
-  }, 80);
-}
-function setOfflineBanner(isOff, msg="Connection lost.") {
-  document.getElementById("offlineMsgText").textContent = msg;
-  document.getElementById("offlineStrip").classList.toggle("show", isOff);
-  document.getElementById("connStatusLabel").textContent = isOff ? "OFFLINE" : "LIVE NODE";
-}
-window.retryConnectionNow = () => { if (!navigator.onLine) return Util.toast("Internet off."); setOfflineBanner(false); Engine.syncPeriodFromAPI(); Util.toast("Refreshed."); };
-window.addEventListener("offline", () => setOfflineBanner(true));
-window.addEventListener("online", () => { setOfflineBanner(false); Engine.syncPeriodFromAPI(); });
-window.openNoti = () => { document.getElementById("notiModal").classList.add("show"); document.getElementById("notiDot").style.display = "none"; };
-window.closeNoti = () => { SoundFX.click(); document.getElementById("notiModal").classList.remove("show"); };
-document.getElementById("notiBtn").addEventListener("click", (e) => { e.stopPropagation(); SoundFX.click(); openNoti(); });
 
-function hashString(str) { let h=2166136261; for (let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619);} return (h>>>0).toString(36); }
-function getCanvasSignature() { try{const c=document.createElement("canvas");c.width=120;c.height=30;const ctx=c.getContext("2d");ctx.textBaseline="top";ctx.font="14px Arial";ctx.fillStyle="#f60";ctx.fillRect(10,2,50,12);ctx.fillStyle="#069";ctx.fillText("KV-FP-9",6,4);return c.toDataURL().slice(-32);}catch(e){return "nocanvas";} }
-function getDeviceToken() { let t=localStorage.getItem("device_token"); if(!t){t="DEV_"+Math.random().toString(36).slice(2,11);localStorage.setItem("device_token",t);} return t; }
-function getDeviceFingerprint() { let f=localStorage.getItem("device_fp"); if(!f){const raw=[navigator.userAgent||"",navigator.platform||"",navigator.language||"",Intl.DateTimeFormat().resolvedOptions().timeZone||"",`${screen.width}x${screen.height}x${window.devicePixelRatio||1}`,navigator.hardwareConcurrency||0,getCanvasSignature()].join("|");f="DFP_"+hashString(raw);localStorage.setItem("device_fp",f);} return f; }
-async function getClientIpKey() { try{const j=await(await fetch(dec(B64.ipApi))).json();if(j?.ip)return j.ip.replace(/[^a-zA-Z0-9]/g,"_");}catch(e){} return "IP_"+getDeviceFingerprint(); }
+function runFiveSecScan(onDone) {
+  if (scanIv) clearInterval(scanIv);
+  const ov = document.getElementById("scanOverlay");
+  const authEl = document.getElementById("authScreen");
+  const wingoEl = document.getElementById("wingoScreen");
+  const pctEl = document.getElementById("scanPct");
+  const seedEl = document.getElementById("scanSeedHex");
+  const txtEl = document.getElementById("scanTxt");
+  const lblEl = document.getElementById("scanMatrixLbl");
+  const imgEl = document.getElementById("scanSpinImg");
+  const segs = [...document.querySelectorAll("#scanSegs .v-sync-seg")];
 
+  const wasWingo = wingoEl.classList.contains("active");
+  if (lblEl) lblEl.textContent = Engine.activeMode === "30s" ? "WINGO 30S MATRIX" : "WINGO 1M MATRIX";
+  authEl.classList.remove("active");
+  wingoEl.classList.remove("active");
+  ov.classList.add("show");
+
+  const start = Date.now(), dur = 5000;
+  const steps = ["HOOKING PREDICTION SERVER...", "DECRYPTING BALL #2 SEED...", "VERIFYING MATRIX WEIGHTS..."];
+  scanIv = setInterval(() => {
+    const el = Date.now() - start, r = Math.min(1, el / dur);
+    if (pctEl) pctEl.textContent = Math.round(r * 100) + "%";
+    if (seedEl) seedEl.textContent = "0x" + Math.floor(Math.random() * 0xffffff).toString(16).toUpperCase().padStart(6, "0");
+    if (imgEl) imgEl.src = `${Math.floor(Math.random() * 10)}.png`;
+    if (txtEl) txtEl.textContent = steps[Math.min(steps.length - 1, Math.floor(r * steps.length))];
+    const activeCount = Math.ceil(r * segs.length);
+    segs.forEach((s, i) => s.classList.toggle("on", i < activeCount));
+    if (r >= 1) {
+      clearInterval(scanIv); scanIv = null; ov.classList.remove("show");
+      if (wasWingo) wingoEl.classList.add("active");
+      onDone();
+    }
+  }, 110);
+}
+
+function hashString(str) { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); }
+function getDeviceToken() { let t = localStorage.getItem("device_token"); if (!t) { t = "DEV_" + Math.random().toString(36).slice(2, 11); localStorage.setItem("device_token", t); } return t; }
+function getDeviceFingerprint() { let f = localStorage.getItem("device_fp"); if (!f) { f = "DFP_" + hashString([navigator.userAgent, screen.width, screen.height].join("|")); localStorage.setItem("device_fp", f); } return f; }
+async function getClientIpKey() { try { const ctrl = new AbortController(); setTimeout(() => ctrl.abort(), 2500); const j = await (await fetch(dec(B64.ipApi), { signal: ctrl.signal })).json(); if (j?.ip) return j.ip.replace(/[^a-zA-Z0-9]/g, "_"); } catch (_) {} return "IP_" + getDeviceFingerprint(); }
 async function enforceBlacklist() {
-  const dev=getDeviceToken(), fp=getDeviceFingerprint(), ip=await getClientIpKey();
-  const [a,b,c] = await Promise.all([get(ref(db,"blacklist_ips/"+ip)),get(ref(db,"blacklist_devices/"+fp)),get(ref(db,"blacklist_devices/"+dev))]);
-  if (a.exists()||b.exists()||c.exists()) { document.body.innerHTML="<div style='color:#ff0055;display:flex;height:100vh;align-items:center;justify-content:center;font-family:Orbitron'>ACCESS BLOCKED</div>"; throw new Error("BLACKLISTED"); }
-}
-async function cleanupExpiredSessions() {
-  try{const s=await get(ref(db,"active_sessions"));if(!s.exists())return;const now=Date.now(),del=[];Object.entries(s.val()).forEach(([k,v])=>{if(now-(v?.last_active||v?.login_time||0)>SESSION_TTL_MS)del.push(remove(ref(db,"active_sessions/"+k)));});if(del.length)await Promise.all(del);}catch(e){}
-}
-window.addEventListener("beforeunload", () => { remove(ref(db,"active_sessions/"+getDeviceToken())).catch(()=>{}); });
-
-function applyWingoMaintenanceUI() {
-  const m = Boolean(wingoControl.maintenance);
-  document.getElementById("wingoMaintBox").style.display = m ? "block" : "none";
-  document.getElementById("wingoActiveControls").style.display = m ? "none" : "flex";
-  document.getElementById("wingoMaintEta").textContent = getFormattedEtaText(wingoControl);
-  document.getElementById("wingoMaintNote").textContent = wingoControl.note || "Paused by Admin.";
+  const dev = getDeviceToken(), fp = getDeviceFingerprint(), ip = await getClientIpKey();
+  const [a, b, c] = await Promise.all([get(ref(db, "blacklist_ips/" + ip)), get(ref(db, "blacklist_devices/" + fp)), get(ref(db, "blacklist_devices/" + dev))]);
+  if (a.exists() || b.exists() || c.exists()) { document.body.innerHTML = "<div style='color:#ff0055;display:flex;height:100vh;align-items:center;justify-content:center;font-family:Orbitron'>ACCESS BLOCKED</div>"; throw new Error("BLACKLISTED"); }
 }
 
-document.addEventListener("DOMContentLoaded", async () => {
-  if (!navigator.onLine) setOfflineBanner(true);
-  try{await enforceBlacklist();await cleanupExpiredSessions();}catch(e){}
-  onValue(ref(db,"games_control/wingo"),s=>{if(s.exists()){wingoControl={...wingoControl,...s.val()};if(uidVerifiedFlag)applyWingoMaintenanceUI();}});
-  onValue(ref(db,"settings"),s=>{
-    if(!s.exists())return;const v=s.val();
-    if(v.ui_theme) applyAdminTheme(v.ui_theme);
-    if(v.force_link&&String(v.force_link).trim()){globalOpenLink=String(v.force_link).trim();if(!uidVerifiedFlag)setFrameSrcIfChanged(globalOpenLink);}
-    if(v.deposit_link)globalDepositLink=v.deposit_link;
-    if(v.uid_min_digits)uidMinDigits=safeInt(v.uid_min_digits,5,1,12);
-    if(v.uid_max_digits)uidMaxDigits=safeInt(v.uid_max_digits,8,uidMinDigits,16);
-    document.getElementById("uidPromptLabel").textContent=`CONNECT GAME UID (${uidMinDigits}–${uidMaxDigits})`;
-    document.getElementById("uidInput").maxLength=uidMaxDigits;
-    if(v.admin_message){document.getElementById("notiMessageText").textContent=v.admin_message;document.getElementById("notiDot").style.display="block";}
-    if(v.pdf_date){const cleanVal=String(v.pdf_date).replace(/^PDF\s*FILE\s*:?-*\s*/i,"").trim().toUpperCase();globalPdfDate=`PDF FILE :-- ${cleanVal || getTodayDDMM()}`;setCleanPdfDateLabel();}
-  });
+window.Util = class { static toast(msg) { const t = document.getElementById("toast"); t.textContent = msg; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 2500); } };
+
+onValue(ref(db, "games_control/wingo"), s => { if (s.exists()) wingoControl = { ...wingoControl, ...s.val() }; });
+onValue(ref(db, "settings"), s => {
+  if (!s.exists()) return; const v = s.val();
+  if (v.ui_theme) applyAdminTheme(v.ui_theme);
+  if (v.force_link && !uidVerifiedFlag) setFrameSrcIfChanged(String(v.force_link).trim());
+  if (v.deposit_link) globalDepositLink = v.deposit_link;
+  if (v.uid_min_digits) uidMinDigits = parseInt(v.uid_min_digits, 10) || 5;
+  if (v.uid_max_digits) uidMaxDigits = parseInt(v.uid_max_digits, 10) || 8;
+  document.getElementById("uidPromptLabel").textContent = `UID ${uidMinDigits}–${uidMaxDigits}`;
+  if (v.admin_message) document.getElementById("notiMessageText").textContent = v.admin_message;
+  if (v.pdf_date) {
+    const clean = String(v.pdf_date).replace(/^(LATEST|PDF)\s*FILE?\s*:?-*\s*/i, "").trim().toUpperCase();
+    applyPdfLabel(`LATEST PDF :- ${clean || getTodayDDMM()}`);
+  }
 });
 
 setInterval(() => {
-  if (uidVerifiedFlag) applyWingoMaintenanceUI();
-  document.getElementById("pingValue").textContent = (Math.floor(Math.random()*25)+15)+"MS";
-  if (uidVerifiedFlag) { update(ref(db,"active_sessions/"+getDeviceToken()),{last_active:Date.now()}).catch(()=>{}); cleanupExpiredSessions(); }
-}, 15000);
-
-window.Util = class { static toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2600);} };
+  const pingTxt = (Math.floor(Math.random() * 22) + 16) + " ms";
+  document.getElementById("pingValue").textContent = pingTxt;
+  const tp1 = document.getElementById("triplePing"), tp2 = document.getElementById("triplePingAuth");
+  if (tp1) tp1.textContent = pingTxt.toUpperCase();
+  if (tp2) tp2.textContent = pingTxt.toUpperCase();
+}, 12000);
+window.addEventListener("beforeunload", () => { remove(ref(db, "active_sessions/" + getDeviceToken())).catch(() => {}); });
 
 window.Auth = class {
-  static openDepositFrame(){setFrameSrcIfChanged(globalDepositLink);}
-  static showTrialOverScreen(msg){showState("depositScreen");if(msg)document.getElementById("depSubText").innerHTML=msg;setFrameSrcIfChanged(globalDepositLink);}
-  static async verify(){
-    if(!navigator.onLine){setOfflineBanner(true);return Util.toast("Internet off.");}
+  static openDepositFrame() { setFrameSrcIfChanged(globalDepositLink); }
+  static showTrialOverScreen(msg) { showState("depositScreen"); if (msg) document.getElementById("depSubText").innerHTML = msg; setFrameSrcIfChanged(globalDepositLink); }
+  static async verify() {
     await enforceBlacklist();
-    const uid=document.getElementById("uidInput").value.trim();
-    if(!new RegExp(`^\\d{${uidMinDigits},${uidMaxDigits}}$`).test(uid))return Util.toast(`Enter ${uidMinDigits}–${uidMaxDigits} digit UID`);
-    const btn=document.getElementById("authBtn");btn.innerHTML='<span class="spinner"></span>';btn.disabled=true;
-    await showUidScan("UID VERIFICATION", "Scanning Firebase Registry...", 950);
-    try{
-      const s=(await get(ref(db,"settings"))).val()||{};
-      if(s.maintenance_mode===true){btn.textContent="GO";btn.disabled=false;return Util.toast("Maintenance.");}
-      const maxTrials=safeInt(s.free_trials,10,1,999),myDev=getDeviceToken(),fp=getDeviceFingerprint(),ip=await getClientIpKey();
-      currentIpKey=ip;currentFpKey=fp;currentUid=uid;
-      const uSnap=await get(ref(db,"approved_uids/"+uid));
-      if(uSnap.exists()){
-        const u=uSnap.val();
-        if(u.active===false){await showUidScan("UID REJECTED", "Disabled by Admin", 900);btn.textContent="GO";btn.disabled=false;return Util.toast("UID disabled.");}
-        if(u.expireAt&&Date.now()>u.expireAt){await showUidScan("UID EXPIRED", "Renew via @nse_dev", 1000);btn.textContent="GO";btn.disabled=false;await remove(ref(db,"active_sessions/"+myDev)).catch(()=>{});return this.showTrialOverScreen("UID expired. Renew via <b>@nse_dev</b>.");}
-        if(!u.deviceId)await update(ref(db,"approved_uids/"+uid),{deviceId:myDev,fingerprint:fp,lastLoginIp:ip});
-        else if(u.deviceId!==myDev){await showUidScan("UID REJECTED", "Bound to another device", 900);btn.textContent="GO";btn.disabled=false;return Util.toast("UID bound to another device.");}
-        await showUidScan("UID APPROVED", "Opening DEV PDF PANNEL...", 700);
-        isTrialSession=false;this.grant(0,maxTrials);return;
+    const uid = document.getElementById("uidInput").value.trim();
+    if (!new RegExp(`^\\d{${uidMinDigits},${uidMaxDigits}}$`).test(uid)) {
+      await StatusFX.show("reject", "✕", "UID REJECTED", `Enter ${uidMinDigits}–${uidMaxDigits} digit UID`, 1100);
+      return;
+    }
+    await StatusFX.show("verify", "◎", "VERIFYING UID...", "Scanning Firebase Node...", 850);
+    const s = (await get(ref(db, "settings"))).val() || {};
+    if (s.maintenance_mode === true) {
+      await StatusFX.show("reject", "✕", "MAINTENANCE", "Server paused by Admin", 1100);
+      return;
+    }
+    const maxTrials = parseInt(s.free_trials ?? 10, 10);
+    currentUid = uid; currentFpKey = getDeviceFingerprint(); currentIpKey = await getClientIpKey();
+    const dev = getDeviceToken();
+    const uSnap = await get(ref(db, "approved_uids/" + uid));
+    if (uSnap.exists()) {
+      const u = uSnap.val();
+      if (u.active === false) {
+        await StatusFX.show("reject", "✕", "UID DISABLED", "Blocked by Admin", 1150);
+        return;
       }
-      const [fSnap,iSnap]=await Promise.all([get(ref(db,"trial_locks/"+fp)),get(ref(db,"trial_ips/"+ip))]);
-      const used=Math.max(safeInt(fSnap.val()?.trials_used,0,0,9999),safeInt(iSnap.val()?.trials_used,0,0,9999));
-      if(used>=maxTrials){await showUidScan("TRIAL OVER", "Send proof to @nse_dev", 1000);btn.textContent="GO";btn.disabled=false;return this.showTrialOverScreen("Trial khatam ho gaya hai. Deposit karke screenshot <b>@nse_dev</b> ko bhejein.");}
-      await Promise.all([set(ref(db,"trial_locks/"+fp),{uid,deviceToken:myDev,lastIp:ip,trials_used:used,last_active:Date.now()}),set(ref(db,"trial_ips/"+ip),{uid,deviceToken:myDev,fingerprint:fp,trials_used:used,last_active:Date.now()})]);
-      await showUidScan("TRIAL APPROVED", `${Math.max(0,maxTrials-used)} Trials Remaining`, 700);
-      isTrialSession=true;this.grant(used,maxTrials);
-    }catch(e){if(e?.message==="BLACKLISTED")return;btn.textContent="GO";btn.disabled=false;setOfflineBanner(true);Util.toast("Connection error.");}
+      if (u.expireAt && Date.now() > u.expireAt) {
+        await StatusFX.show("deposit", "₹", "UID EXPIRED", "Renew via @nse_dev", 1150);
+        return this.showTrialOverScreen("UID expired. Renew via <b>@nse_dev</b>.");
+      }
+      if (!u.deviceId) await update(ref(db, "approved_uids/" + uid), { deviceId: dev, fingerprint: currentFpKey, lastLoginIp: currentIpKey });
+      else if (u.deviceId !== dev) {
+        await StatusFX.show("reject", "✕", "UID REJECTED", "Bound to another device", 1150);
+        return;
+      }
+      await StatusFX.show("verify done", "✓", "UID VERIFIED", "Access Granted", 850);
+      isTrialSession = false; this.grant(); return;
+    }
+    if (maxTrials <= 0) {
+      await StatusFX.show("deposit", "₹", "DEPOSIT REQUIRED", "500–1000₹ + Proof to @nse_dev", 1250);
+      await new Promise(resolve => runFiveSecScan(resolve));
+      return this.showTrialOverScreen("<b>UID Verify Ha</b> — Ab <b>500–1000₹</b> Ka Deposit Karke Deposit Screenshot <b>Dev Bhai (@nse_dev)</b> Ko Bhej Do And Approval Le Lo.");
+    }
+    const [fS, iS] = await Promise.all([get(ref(db, "trial_locks/" + currentFpKey)), get(ref(db, "trial_ips/" + currentIpKey))]);
+    const used = Math.max(parseInt(fS.val()?.trials_used || 0, 10), parseInt(iS.val()?.trials_used || 0, 10));
+    if (used >= maxTrials) {
+      await StatusFX.show("deposit", "₹", "TRIAL COMPLETED", "Deposit + Proof to @nse_dev", 1200);
+      return this.showTrialOverScreen("Trial over. Screenshot bhejein <b>@nse_dev</b>.");
+    }
+    await StatusFX.show("verify done", "✓", "TRIAL APPROVED", `${Math.max(0, maxTrials - used)} Trials Left`, 850);
+    isTrialSession = true; this.grant();
   }
-  static grant(used,maxTrials){
-    uidVerifiedFlag=true;updateTrialBanner(used,maxTrials);Engine.sessionStartTime=Date.now();
-    showState("wingoScreen");setCleanPdfDateLabel();applyWingoMaintenanceUI();setReadyPlaceholder();
-    setFrameSrcIfChanged((wingoControl.link||"").trim()||DEFAULT_WINGO_URL);
-    Engine.switchMode("1m");Engine.startTimer();
-    set(ref(db,"active_sessions/"+getDeviceToken()),{uid:currentUid,fingerprint:currentFpKey,ipKey:currentIpKey,modeType:isTrialSession?"TRIAL":"VIP",login_time:Engine.sessionStartTime,last_active:Date.now()});
+  static grant() {
+    uidVerifiedFlag = true; setReadyPlaceholder(); showState("wingoScreen");
+    document.getElementById("wingoMaintBox").style.display = wingoControl.maintenance ? "block" : "none";
+    document.getElementById("wingoActiveControls").style.display = wingoControl.maintenance ? "none" : "flex";
+    setFrameSrcIfChanged((wingoControl.link || "").trim() || DEFAULT_WINGO_URL);
+    Engine.switchMode("1m"); Engine.startTimer();
+    set(ref(db, "active_sessions/" + getDeviceToken()), { uid: currentUid, modeType: isTrialSession ? "TRIAL" : "VIP", login_time: Date.now(), last_active: Date.now() });
     Util.toast("UID Verified!");
   }
 };
 
 window.Engine = class {
-  static activeMode="1m";static state="IDLE";static apiPeriod=null;static lastPrediction=null;static lastPredictedPeriod=null;
-  static latestN1=null;static latestN2=null;static sessionStartTime=Date.now();static requestCode=null;
-  static historyItems={"1m":[],"30s":[]};static detailedLogs=[];static stats={W:0,L:0,currentStreak:0,maxStreak:0};
-  static pendingPrediction=null;static timerStarted=false;
+  static activeMode = "1m"; static state = "IDLE"; static apiPeriod = null; static lastPredictedPeriod = null;
+  static latestN1 = null; static latestN2 = null; static historyItems = { "1m": [], "30s": [] };
+  static detailedLogs = []; static stats = { W: 0, L: 0, currentStreak: 0, maxStreak: 0 }; static pendingPrediction = null; static timerStarted = false;
 
-  static switchMode(m){this.activeMode=m;this.apiPeriod=null;document.querySelectorAll(".tab-btn").forEach(b=>b.classList.remove("active"));document.getElementById("btn-"+m)?.classList.add("active");this.updateTimerUI();this.syncPeriodFromAPI();this.renderHistory();}
-  static startTimer(){this.syncPeriodFromAPI();if(!this.timerStarted){this.timerStarted=true;setInterval(()=>this.updateTimerUI(),1000);}}
-  static updateN1N2Display(){if(this.latestN1!==null&&this.latestN2!==null){document.getElementById("in-n1").value=this.latestN1;document.getElementById("in-n2").value=this.latestN2;if(this.state==="IDLE")setReadyPlaceholder();}}
-  static renderHistory(){const box=document.getElementById("history-container"),tot=this.stats.W+this.stats.L,wr=tot?Math.round((this.stats.W/tot)*100):0;box.innerHTML=`<span class="hist-lbl">LOGS (${this.stats.W}W-${this.stats.L}L ${wr}% • S:${this.stats.currentStreak}):</span>`;(this.historyItems[this.activeMode]||[]).slice(-16).forEach(it=>{const d=document.createElement("div");d.className=`hist-dot ${it.type==="W"?"hist-w":"hist-l"}`;d.innerHTML=`<img src="${it.num}.png" alt="${it.num}" onerror="this.outerHTML='${it.num}'">`;box.appendChild(d);});}
-  static formatDuration(ms){const s=Math.max(1,Math.floor(ms/1000)),h=Math.floor(s/3600),m=Math.floor((s%3600)/60),sec=s%60;return h>0?`${h}h ${m}m ${sec}s`:`${m}m ${sec}s`;}
-  static async syncUidReportToDB(entry=null){if(!currentUid)return;await update(ref(db,"uid_activity/"+currentUid),{uid:currentUid,deviceId:getDeviceToken(),fingerprint:currentFpKey||getDeviceFingerprint(),lastActiveAt:Date.now(),lastActiveTime:new Date().toLocaleTimeString("en-US",{hour12:false}),playedDuration:this.formatDuration(Date.now()-this.sessionStartTime),totalWins:this.stats.W,totalLosses:this.stats.L,maxLevel:this.stats.maxStreak,totalTrades:this.detailedLogs.length});if(entry)await push(ref(db,`uid_activity/${currentUid}/logs`),entry);}
-  static async requestExportHistory(){if(!this.detailedLogs.length)return Util.toast("No logs yet.");if(!this.requestCode)this.requestCode=String(Math.floor(1000+Math.random()*9000));await set(ref(db,"pdf_export_requests/"+this.requestCode),{code:this.requestCode,uid:currentUid||"N/A",deviceId:getDeviceToken(),fingerprint:currentFpKey||getDeviceFingerprint(),ipKey:currentIpKey||"N/A",date:new Date().toLocaleDateString(),requestedAt:new Date().toLocaleTimeString(),playDuration:this.formatDuration(Date.now()-this.sessionStartTime),totalWins:this.stats.W,totalLosses:this.stats.L,maxLevel:this.stats.maxStreak,logs:this.detailedLogs});document.getElementById("reqCodeBox").style.display="block";document.getElementById("reqCodeDisplay").textContent=this.requestCode;Util.toast(`Code ${this.requestCode} ready.`);}
-  static async syncPeriodFromAPI(){
-    try{const j=await(await fetch(this.activeMode==="1m"?dec(B64.g1m):dec(B64.g30s))).json();setOfflineBanner(false);const list=j?.data?.list;if(list&&list.length>1){const rawIssue=String(list[0].IssueNumber||list[0].issueNumber||"");if(!/^\d+$/.test(rawIssue))return;const lastNum=list[0].Number??list[0].number,nextPeriod=(BigInt(rawIssue)+1n).toString();this.latestN1=list[0].Number??list[0].number;this.latestN2=list[1].Number??list[1].number;if(this.apiPeriod!==nextPeriod){if(this.lastPredictedPeriod===rawIssue&&this.pendingPrediction){const num=parseInt(lastNum,10),realSize=num>=5?"BIG":"SMALL",win=realSize===(this.pendingPrediction.prediction.includes("BIG")?"BIG":"SMALL");this.historyItems[this.pendingPrediction.mode].push({type:win?"W":"L",num});if(this.historyItems[this.pendingPrediction.mode].length>16)this.historyItems[this.pendingPrediction.mode].shift();this.pendingPrediction.realResult=`${realSize} [${num}]`;this.pendingPrediction.status=win?"W":"L";this.detailedLogs.push(this.pendingPrediction);if(win){this.stats.W++;this.stats.currentStreak++;this.stats.maxStreak=Math.max(this.stats.maxStreak,this.stats.currentStreak);setSingleCircleNumber(num);document.getElementById("winStamp").classList.add("show");setTimeout(()=>document.getElementById("winStamp").classList.remove("show"),15000);}else{this.stats.L++;this.stats.currentStreak=0;}this.renderHistory();this.syncUidReportToDB(this.pendingPrediction);this.lastPredictedPeriod=null;this.pendingPrediction=null;}this.apiPeriod=nextPeriod;if(this.state==="IDLE")this.updateN1N2Display();}}}catch(e){if(!navigator.onLine)setOfflineBanner(true);}
+  static switchMode(m) { this.activeMode = m; this.apiPeriod = null; document.getElementById("btn-30s").classList.toggle("active", m === "30s"); document.getElementById("btn-1m").classList.toggle("active", m === "1m"); this.updateTimerUI(); this.syncPeriodFromAPI(); this.renderHistory(); }
+  static startTimer() { this.syncPeriodFromAPI(); if (!this.timerStarted) { this.timerStarted = true; setInterval(() => this.updateTimerUI(), 1000); } }
+  static renderHistory() {
+    const box = document.getElementById("history-container");
+    box.innerHTML = `<span style="font-family:'Orbitron',sans-serif;font-size:8px;color:var(--accent-soft);">LOGS (${this.stats.W}W-${this.stats.L}L):</span>`;
+    (this.historyItems[this.activeMode] || []).slice(-14).forEach(it => { const d = document.createElement("div"); d.className = `hist-dot ${it.type === "W" ? "hist-w" : "hist-l"}`; d.innerHTML = `<img src="${it.num}.png" onerror="this.outerHTML='${it.num}'">`; box.appendChild(d); });
   }
-  static updateTimerUI(){
-    const p={};new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Kolkata",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).formatToParts(new Date()).forEach(x=>p[x.type]=x.value);
-    const h=parseInt(p.hour,10)%24,m=parseInt(p.minute,10),s=parseInt(p.second,10),tot=h*60+m;
-    let rem=0,fb="",totalSpan=60;
-    if(this.activeMode==="1m"){fb=`${p.year}${p.month}${p.day}01${String(tot+1).padStart(4,"0")}`;rem=(60-s)%60;totalSpan=60;}
-    else{fb=`${p.year}${p.month}${p.day}30${String(tot*2+(s>=30?2:1)).padStart(4,"0")}`;rem=s>=30?60-s:30-s;totalSpan=30;}
-    currentPeriod=this.apiPeriod||fb;if(rem===58||rem===28)this.syncPeriodFromAPI();if(rem===59||rem===29){this.apiPeriod=null;document.getElementById("winStamp")?.classList.remove("show");}
-    document.getElementById("displayPeriod").textContent=currentPeriod.slice(-6);
-    document.getElementById("displayTimer").textContent=String(rem).padStart(2,"0");
-
-    const lineFill=document.getElementById("historyTimerFill");
-    if(lineFill){
-      const ratio=Math.max(0,Math.min(1,rem/totalSpan));
-      lineFill.style.transform=`scaleX(${ratio})`;
-      lineFill.style.background=rem<=5
-        ?"linear-gradient(90deg,#ff0055,#ff758f)"
-        :rem<=12
-        ?"linear-gradient(90deg,#ffc400,#fff2a8)"
-        :"linear-gradient(90deg,var(--emerald-live),var(--accent-main))";
+  static async syncUidReportToDB(entry = null) {
+    if (!currentUid) return;
+    await update(ref(db, "uid_activity/" + currentUid), { uid: currentUid, lastActiveAt: Date.now(), totalWins: this.stats.W, totalLosses: this.stats.L, maxLevel: this.stats.maxStreak, totalTrades: this.detailedLogs.length });
+    if (entry) await push(ref(db, `uid_activity/${currentUid}/logs`), entry);
+  }
+  static async requestExportHistory() {
+    if (!this.detailedLogs.length) return Util.toast("No logs yet.");
+    const code = String(Math.floor(1000 + Math.random() * 9000));
+    await set(ref(db, "pdf_export_requests/" + code), { code, uid: currentUid, totalWins: this.stats.W, totalLosses: this.stats.L, logs: this.detailedLogs });
+    document.getElementById("reqCodeDisplay").textContent = code;
+  }
+  static extractList(j) {
+    const d = j?.data || j;
+    if (Array.isArray(d?.list)) return d.list;
+    if (Array.isArray(d?.gameslist)) return d.gameslist;
+    if (Array.isArray(j?.list)) return j.list;
+    return [];
+  }
+  static getPairKeys(n1, n2) {
+    const a = String(n1 ?? "").trim(), b = String(n2 ?? "").trim();
+    return [`${a}-${b}`, `${b}-${a}`];
+  }
+  static async lookupMatrixRule(n1, n2) {
+    const path = DB_PATHS[this.activeMode];
+    const [exactKey, reverseKey] = this.getPairKeys(n1, n2);
+    for (const k of [exactKey, reverseKey]) {
+      try {
+        const snap = await get(ref(db, `${path}/${k}`));
+        if (snap.exists()) {
+          const val = String(snap.val() ?? "").trim();
+          if (val && !val.toUpperCase().includes("UNSET")) return { key: k, rule: val };
+        }
+      } catch (_) {}
     }
-
-    const btn=document.getElementById("btnAnalyze");if(this.state==="IDLE"){if(rem<=2){btn.disabled=true;btn.innerHTML='<span class="spinner"></span>';}else if(btn.disabled||!btn.querySelector("#mainBtnTxt")){btn.disabled=false;btn.innerHTML='<span id="mainBtnTxt">EXTRACT</span><span>»</span>';}}
+    try {
+      const defSnap = await get(ref(db, `${path}/default`));
+      if (defSnap.exists()) {
+        const val = String(defSnap.val() ?? "").trim();
+        if (val && !val.toUpperCase().includes("UNSET")) return { key: "default", rule: val };
+      }
+    } catch (_) {}
+    return null;
   }
-  static async analyze(){
-    if(wingoControl.maintenance)return Util.toast("Wingo under maintenance.");if(!navigator.onLine){setOfflineBanner(true);return Util.toast("Internet off.");}await enforceBlacklist();
-    const n1=document.getElementById("in-n1").value,n2=document.getElementById("in-n2").value,btn=document.getElementById("btnAnalyze");
-    if(this.state==="IDLE"){
-      if(n1===""||n2==="")return Util.toast("Syncing round data...");
-      const maxTrials=safeInt((await get(ref(db,"settings/free_trials"))).val(),10,1,999);
-      if(isTrialSession){const fp=currentFpKey||getDeviceFingerprint(),ip=currentIpKey||await getClientIpKey();const [fS,iS]=await Promise.all([get(ref(db,"trial_locks/"+fp)),get(ref(db,"trial_ips/"+ip))]);if(Math.max(safeInt(fS.val()?.trials_used,0,0,9999),safeInt(iS.val()?.trials_used,0,0,9999))>=maxTrials){Auth.showTrialOverScreen("Trial khatam ho gaya hai. Deposit karke screenshot <b>@nse_dev</b> ko bhejein.");return;}}
-      const hour=new Date().getHours();update(ref(db,"active_sessions/"+getDeviceToken()),{last_active:Date.now(),extractions:increment(1)});update(ref(db,"analytics/hourly_activity"),{[hour]:increment(1)});
-      btn.disabled=true;btn.innerHTML='<span class="spinner"></span>';
-      const snap=await get(ref(db,`${DB_PATHS[this.activeMode]}/${n1}-${n2}`));
-      runFiveSecLensScan(async()=>{
-        if(snap.exists()&&!String(snap.val()).includes("UNSET")){
-          const raw=String(snap.val()),isBig=raw.toUpperCase().includes("BIG"),baseSize=isBig?"BIG":"SMALL",pool=isBig?[5,6,7,8,9]:[0,1,2,3,4];
-          const matches=[...raw.matchAll(/\[(\d+)\]/g)].map(m=>parseInt(m[1],10)),nums=matches.length>=2?[matches[0],matches[1]]:matches.length===1?[matches[0],pool.filter(n=>n!==matches[0])[0]]:[pool[0],pool[1]];
-          currentPrediction=`${baseSize} [${nums[0]}] & [${nums[1]}]`;this.lastPrediction=baseSize;
-          const sizeEl=document.getElementById("predSize");sizeEl.textContent=baseSize;sizeEl.className=`pred-styled-txt ${isBig?"big":"small"}`;
-          setDualPredictNumbers(nums[0], nums[1]);
-          this.lastPredictedPeriod=currentPeriod;this.pendingPrediction={mode:this.activeMode,period:currentPeriod,prediction:currentPrediction,time:new Date().toLocaleTimeString("en-US",{hour12:false}),realResult:"PENDING",status:"PENDING"};
-          if(isTrialSession){const fp=currentFpKey||getDeviceFingerprint(),ip=currentIpKey||await getClientIpKey();const [fS,iS]=await Promise.all([get(ref(db,"trial_locks/"+fp)),get(ref(db,"trial_ips/"+ip))]);const next=Math.max(safeInt(fS.val()?.trials_used,0,0,9999),safeInt(iS.val()?.trials_used,0,0,9999))+1;await Promise.all([update(ref(db,"trial_locks/"+fp),{trials_used:next,uid:currentUid,lastIp:ip,last_active:Date.now()}),update(ref(db,"trial_ips/"+ip),{trials_used:next,uid:currentUid,fingerprint:fp,last_active:Date.now()})]);updateTrialBanner(next,maxTrials);setCleanPdfDateLabel();}
-          this.syncUidReportToDB();SoundFX.signal();showSignalPopup(currentPeriod,`${baseSize} • ${nums[0]}, ${nums[1]}`);
-          this.state="NEXT";btn.disabled=false;btn.innerHTML='<span>NEXT</span><span>»</span>';
-        }else{Util.toast("DATA NOT FOUND IN ADMIN MATRIX");this.resetUI();}
-      });
-    }else this.resetUI();
+  static async syncPeriodFromAPI() {
+    try {
+      const ctrl = new AbortController(); setTimeout(() => ctrl.abort(), 4500);
+      const url = this.activeMode === "1m" ? dec(B64.g1m) : dec(B64.g30s);
+      const j = await (await fetch(url, { signal: ctrl.signal, cache: "no-store" })).json();
+      const list = this.extractList(j); if (list.length < 2) return;
+      const r0 = list[0], r1 = list[1];
+      const rawIssue = String(r0.IssueNumber ?? r0.issueNumber ?? r0.period ?? "");
+      if (!/^\d+$/.test(rawIssue)) return;
+      const lastNum = parseInt(r0.Number ?? r0.number ?? r0.num ?? 0, 10);
+      const prevNum = parseInt(r1.Number ?? r1.number ?? r1.num ?? 0, 10);
+      if (Number.isNaN(lastNum) || Number.isNaN(prevNum)) return;
+      const nextPeriod = (BigInt(rawIssue) + 1n).toString();
+      this.latestN1 = lastNum; this.latestN2 = prevNum;
+      document.getElementById("in-n1").value = this.latestN1; document.getElementById("in-n2").value = this.latestN2;
+      if (this.apiPeriod !== nextPeriod) {
+        if (this.lastPredictedPeriod === rawIssue && this.pendingPrediction) {
+          const realSize = lastNum >= 5 ? "BIG" : "SMALL", win = realSize === (this.pendingPrediction.prediction.includes("BIG") ? "BIG" : "SMALL");
+          this.historyItems[this.pendingPrediction.mode].push({ type: win ? "W" : "L", num: lastNum });
+          this.pendingPrediction.realResult = `${realSize} [${lastNum}]`; this.pendingPrediction.status = win ? "W" : "L";
+          this.detailedLogs.push(this.pendingPrediction);
+          if (win) {
+            this.stats.W++; this.stats.currentStreak++; this.stats.maxStreak = Math.max(this.stats.maxStreak, this.stats.currentStreak);
+            const ps = document.getElementById("predSize"); ps.textContent = `${realSize} WIN`; ps.className = `v-call-main ${realSize === "BIG" ? "big" : "small"}`;
+            setSingleCircleNumber(lastNum, true);
+            document.getElementById("winStamp").style.display = "inline";
+          } else { this.stats.L++; this.stats.currentStreak = 0; }
+          this.renderHistory(); this.syncUidReportToDB(this.pendingPrediction);
+          this.lastPredictedPeriod = null; this.pendingPrediction = null;
+        }
+        this.apiPeriod = nextPeriod;
+      }
+    } catch (_) {}
   }
-  static resetUI(){
-    this.state="IDLE";const btn=document.getElementById("btnAnalyze");
-    btn.disabled=false;btn.innerHTML='<span id="mainBtnTxt">EXTRACT</span><span>»</span>';
-    document.getElementById("winStamp")?.classList.remove("show");
-    const prep=document.getElementById("nextPrepSweep"), ring=prep?.querySelector(".next-prep-ring");
-    if(prep&&ring){
-      ring.style.animation="none"; void ring.offsetWidth; ring.style.animation="nextRingBreath 1s ease-out forwards";
-      prep.classList.add("show");
-      if(nextTimerId)clearTimeout(nextTimerId);
-      nextTimerId=setTimeout(()=>{prep.classList.remove("show");setReadyPlaceholder();},950);
-    }else setReadyPlaceholder();
+  static updateTimerUI() {
+    const p = {}; new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }).formatToParts(new Date()).forEach(x => { p[x.type] = x.value; });
+    const h = parseInt(p.hour, 10) % 24, m = parseInt(p.minute, 10), s = parseInt(p.second, 10), tot = h * 60 + m;
+    const span = this.activeMode === "1m" ? 60 : 30;
+    const rem = this.activeMode === "1m" ? (60 - s) % 60 : (s >= 30 ? 60 - s : 30 - s);
+    const fb = this.activeMode === "1m" ? `${p.year}${p.month}${p.day}01${String(tot + 1).padStart(4, "0")}` : `${p.year}${p.month}${p.day}30${String(tot * 2 + (s >= 30 ? 2 : 1)).padStart(4, "0")}`;
+    currentPeriod = this.apiPeriod || fb;
+    document.getElementById("displayPeriod").textContent = currentPeriod.slice(-6);
+    document.getElementById("seqCode").textContent = currentPeriod.slice(-5);
+    document.getElementById("displayTimer").textContent = String(rem).padStart(2, "0");
+    document.getElementById("historyTimerFill").style.transform = `scaleX(${Math.max(0, Math.min(1, rem / span))})`;
+    if (rem === 58 || rem === 28) this.syncPeriodFromAPI();
+    if (rem === 59 || rem === 29) { this.apiPeriod = null; document.getElementById("winStamp").style.display = "none"; }
+  }
+  static async analyze() {
+    if (wingoControl.maintenance) return Util.toast("Maintenance.");
+    if (this.state !== "IDLE") { this.state = "IDLE"; setReadyPlaceholder(); showState("wingoScreen"); return; }
+    if (this.latestN1 === null || this.latestN2 === null) await this.syncPeriodFromAPI();
+    const n1 = document.getElementById("in-n1").value, n2 = document.getElementById("in-n2").value;
+    if (n1 === "" || n2 === "") return Util.toast("Latest 2 results sync ho rahe hain...");
+    const hit = await this.lookupMatrixRule(n1, n2);
+    if (!hit) return Util.toast(`Matrix mein ${n1}-${n2} set nahi hai`);
+    runFiveSecScan(async () => {
+      const rawRule = hit.rule, isBig = rawRule.toUpperCase().includes("BIG"), baseSize = isBig ? "BIG" : "SMALL";
+      const matches = [...rawRule.matchAll(/\[(\d+)\]/g)].map(m => parseInt(m[1], 10));
+      const nums = matches.length >= 2 ? [matches[0], matches[1]] : [isBig ? 6 : 1, isBig ? 8 : 3];
+      const el = document.getElementById("predSize"); el.textContent = baseSize; el.className = `v-call-main ${isBig ? "big" : "small"}`;
+      setDualPredictNumbers(nums[0], nums[1]);
+      this.lastPredictedPeriod = currentPeriod;
+      this.pendingPrediction = { mode: this.activeMode, pairKey: hit.key, period: currentPeriod, prediction: `${baseSize} [${nums[0]}] [${nums[1]}]`, status: "PENDING" };
+      if (isTrialSession && currentFpKey && currentIpKey) {
+        const [fS, iS] = await Promise.all([get(ref(db, "trial_locks/" + currentFpKey)), get(ref(db, "trial_ips/" + currentIpKey))]);
+        const next = Math.max(parseInt(fS.val()?.trials_used || 0, 10), parseInt(iS.val()?.trials_used || 0, 10)) + 1;
+        await Promise.all([update(ref(db, "trial_locks/" + currentFpKey), { trials_used: next, uid: currentUid }), update(ref(db, "trial_ips/" + currentIpKey), { trials_used: next, uid: currentUid })]);
+      }
+      await update(ref(db, "active_sessions/" + getDeviceToken()), { extractions: increment(1), last_active: Date.now() }).catch(() => {});
+      await this.syncUidReportToDB().catch(() => {});
+      this.state = "NEXT"; showState("wingoScreen");
+    });
   }
 };
 </script>
