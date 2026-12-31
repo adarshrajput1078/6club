@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
-<title>DEV PDF PANNEL • FAST</title>
+<title>DEV PDF PANNEL • FINAL</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Montserrat:wght@700;800;900&family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@600;700;800&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
@@ -33,11 +33,9 @@ html, body { width: 100vw; height: 100vh; height: 100dvh; background: var(--pane
 
 @keyframes spin { 100% { transform: rotate(360deg); } }
 @keyframes footerEq { 0%, 100% { transform: scaleY(0.32); } 50% { transform: scaleY(1); } }
-@keyframes ballTriggerBurst {
-  0%   { transform: scale(0.9); }
-  50%  { transform: scale(1.12); }
-  100% { transform: scale(1); }
-}
+@keyframes dockBorderScan { 0% { left: -45%; } 100% { left: 115%; } }
+@keyframes callCardShimmer { 0% { left: -70%; } 100% { left: 140%; } }
+@keyframes ballTriggerBurst { 0% { transform: scale(0.9); } 50% { transform: scale(1.12); } 100% { transform: scale(1); } }
 
 #bottom-panel {
   position: fixed; left: 0; right: 0; bottom: 0; top: var(--dock-h); height: calc(100dvh - var(--dock-h));
@@ -47,11 +45,16 @@ body.dock-hidden #bottom-panel { top: 0; height: 100dvh; }
 iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: none; display: block; }
 
 #topDock {
-  position: fixed; top: 0; left: 0; right: 0; height: var(--dock-h); min-height: 136px; max-height: 21dvh;
+  position: fixed; top: 0; left: 0; right: 0; height: var(--dock-h); min-height: 138px; max-height: 21.5dvh;
   z-index: 9999; background: linear-gradient(180deg, var(--panel-top) 0%, var(--panel-mid) 72%, var(--panel-bot) 100%);
   border-bottom: 2px solid rgba(var(--accent-rgb), 0.85);
   display: flex; flex-direction: column; justify-content: space-between; padding: 5px 9px 4px;
   overflow: hidden; contain: layout style paint; transform: translateZ(0); transition: transform 0.16s ease;
+}
+#topDock::after {
+  content: ""; position: absolute; left: -45%; bottom: 0; width: 45%; height: 2px;
+  background: linear-gradient(90deg, transparent, #fff, var(--accent-main), transparent);
+  animation: dockBorderScan 3.2s linear infinite; pointer-events: none; z-index: 30;
 }
 body.dock-hidden #topDock { transform: translateY(-102%); }
 
@@ -76,7 +79,29 @@ body.dock-hidden #topDock { transform: translateY(-102%); }
 .auth-lock-title { font-family: 'Orbitron', sans-serif; font-size: 9px; font-weight: 900; color: #fff; }
 .auth-lock-sub { font-family: 'Share Tech Mono', monospace; font-size: 8px; color: var(--accent-soft); }
 .auth-uid-input { width: 124px; height: 32px; border-radius: 9px; border: 1.5px solid rgba(var(--accent-rgb), 0.72); background: var(--panel-bot); color: #fff; text-align: center; font-family: 'Orbitron', monospace; font-size: 11.5px; font-weight: 900; letter-spacing: 1.2px; outline: none; user-select: text; }
-.dep-msg { flex: 1; font-size: 9.5px; line-height: 1.25; color: #fef08a; font-weight: 700; }
+
+/* Deposit Wallet -> Bank Coin Flow Animation */
+.dep-wallet-anim {
+  width: 66px; height: 34px; flex-shrink: 0; border-radius: 9px; padding: 0 6px;
+  background: rgba(255, 196, 0, 0.12); border: 1px solid rgba(255, 196, 0, 0.55);
+  display: flex; align-items: center; justify-content: space-between; position: relative; overflow: hidden;
+}
+.dep-ico { font-size: 13px; line-height: 1; z-index: 2; }
+.dep-coin {
+  position: absolute; left: 16px; top: 50%; width: 11px; height: 11px; border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #fff7b2, #f59e0b);
+  box-shadow: 0 0 8px rgba(251, 191, 36, 0.9); transform: translateY(-50%);
+  animation: walletTransferFlow 1.25s ease-in-out infinite; z-index: 1;
+}
+.dep-coin:nth-child(3) { animation-delay: 0.42s; }
+.dep-coin:nth-child(4) { animation-delay: 0.84s; }
+@keyframes walletTransferFlow {
+  0%   { left: 16px; opacity: 0; transform: translateY(-50%) scale(0.75); }
+  25%  { opacity: 1; transform: translateY(-68%) scale(1); }
+  80%  { opacity: 1; transform: translateY(-35%) scale(0.95); }
+  100% { left: 42px; opacity: 0; transform: translateY(-50%) scale(0.7); }
+}
+.dep-msg { flex: 1; font-size: 9px; line-height: 1.25; color: #fef08a; font-weight: 700; }
 
 .w-left { display: flex; flex-direction: column; gap: 2px; min-width: 92px; }
 .w-period { font-family: 'Share Tech Mono', monospace; font-size: 9px; color: var(--accent-soft); }
@@ -85,7 +110,8 @@ body.dock-hidden #topDock { transform: translateY(-102%); }
 .w-mode-btn.active { background: var(--accent-main); color: var(--panel-mid); }
 .w-tmr { font-family: 'Orbitron', sans-serif; font-size: 8.5px; font-weight: 800; color: var(--emerald-live); }
 
-.w-center { flex: 1; display: flex; align-items: center; justify-content: center; gap: 9px; background: rgba(var(--accent-rgb), 0.12); border: 1px solid rgba(var(--accent-rgb), 0.45); border-radius: 12px; padding: 4px 9px; height: 50px; }
+.w-center { position: relative; overflow: hidden; flex: 1; display: flex; align-items: center; justify-content: center; gap: 9px; background: rgba(var(--accent-rgb), 0.12); border: 1px solid rgba(var(--accent-rgb), 0.45); border-radius: 12px; padding: 4px 9px; height: 50px; }
+.w-center::after { content: ""; position: absolute; top: 0; left: -70%; width: 55%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.16), transparent); animation: callCardShimmer 2.8s ease-in-out infinite; pointer-events: none; }
 .w-call { font-family: 'Montserrat', sans-serif; font-size: 18px; font-weight: 900; color: #fff; letter-spacing: 0.7px; line-height: 1; }
 .w-call.big { color: var(--gold-light); }
 .w-call.small { color: var(--accent-soft); }
@@ -93,11 +119,24 @@ body.dock-hidden #topDock { transform: translateY(-102%); }
 .w-ball-ring.burst { animation: ballTriggerBurst 0.4s ease; }
 .w-ball-ring img { width: 28px; height: 28px; object-fit: contain; display: none; }
 .w-ball-txt { font-family: 'Orbitron', sans-serif; font-size: 15px; font-weight: 900; color: #fff; }
-.w-win-badge { font-family: 'Orbitron', sans-serif; font-size: 7.5px; color: var(--emerald-live); font-weight: 900; display: none; }
 
-.w-btn-primary { height: 40px; min-width: 78px; padding: 0 9px; border-radius: 11px; border: 1.5px solid var(--accent-soft); background: linear-gradient(180deg, var(--violet-main), var(--violet-deep)); color: #fff; font-family: 'Orbitron', sans-serif; font-size: 9px; font-weight: 900; letter-spacing: 0.6px; cursor: pointer; flex-shrink: 0; }
+.w-btn-primary { height: 40px; min-width: 74px; padding: 0 8px; border-radius: 11px; border: 1.5px solid var(--accent-soft); background: linear-gradient(180deg, var(--violet-main), var(--violet-deep)); color: #fff; font-family: 'Orbitron', sans-serif; font-size: 9px; font-weight: 900; letter-spacing: 0.6px; cursor: pointer; flex-shrink: 0; }
 .w-btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
 
+/* Normal Deposit Loader (separate from WinGo scan) */
+.dock-dep-loader {
+  display: none; position: absolute; inset: 0; z-index: 22;
+  background: rgba(6, 3, 14, 0.98); border-radius: 10px;
+  flex-direction: column; justify-content: center; gap: 6px; padding: 0 14px;
+  border: 1.5px solid rgba(255, 196, 0, 0.7);
+}
+.dock-dep-loader.show { display: flex; }
+.ddl-top { display: flex; justify-content: space-between; font-family: 'Orbitron', sans-serif; font-size: 8.5px; font-weight: 800; color: var(--gold-light); }
+.ddl-track { width: 100%; height: 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.14); overflow: hidden; }
+.ddl-fill { width: 0%; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--gold-primary), var(--emerald-live)); transition: width 0.12s linear; }
+.ddl-sub { font-size: 9px; font-weight: 700; color: #e2e8f0; }
+
+/* WinGo 5s Scan Overlay */
 .dock-scan { display: none; position: absolute; inset: 0; z-index: 20; background: rgba(6,3,14,0.97); border-radius: 10px; align-items: center; justify-content: space-between; gap: 10px; padding: 0 10px; border: 1px solid rgba(var(--accent-rgb), 0.6); }
 .dock-scan.show { display: flex; }
 .scan-ball { width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0; border: 2px solid var(--emerald-live); display: grid; place-items: center; animation: spin 0.9s linear infinite; }
@@ -109,21 +148,51 @@ body.dock-hidden #topDock { transform: translateY(-102%); }
 .scan-seg.on { background: linear-gradient(180deg, #fff, var(--accent-main)); }
 .scan-msg { font-family: 'Share Tech Mono', monospace; font-size: 7.5px; color: var(--gold-light); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-.dock-status { display: none; position: absolute; inset: 0; z-index: 25; background: rgba(6,3,14,0.97); border-radius: 10px; align-items: center; justify-content: center; gap: 10px; padding: 0 12px; border: 1px solid rgba(var(--accent-rgb), 0.6); }
+/* 4 Distinct Status Animations */
+.dock-status {
+  display: none; position: absolute; inset: 0; z-index: 25;
+  background: rgba(6, 3, 14, 0.98); border-radius: 10px;
+  align-items: center; justify-content: flex-start; gap: 10px; padding: 0 12px;
+  border: 1.5px solid rgba(var(--accent-rgb), 0.65); overflow: hidden;
+}
 .dock-status.show { display: flex; }
-.ds-ring { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-size: 15px; font-weight: 900; border: 2px solid var(--emerald-live); color: var(--emerald-live); }
-.dock-status.reject .ds-ring { border-color: var(--crimson-warn); color: var(--crimson-warn); }
-.dock-status.deposit .ds-ring { border-color: var(--gold-primary); color: var(--gold-light); }
-.ds-title { font-family: 'Orbitron', sans-serif; font-size: 9.5px; font-weight: 900; }
-.ds-sub { font-family: 'Share Tech Mono', monospace; font-size: 8px; color: var(--accent-soft); }
+.ds-visual { width: 44px; height: 36px; flex-shrink: 0; border-radius: 9px; display: grid; place-items: center; position: relative; font-size: 17px; font-weight: 900; }
+.dock-status.verify { border-color: rgba(34, 197, 94, 0.85); box-shadow: inset 0 0 18px rgba(34, 197, 94, 0.16); }
+.dock-status.verify .ds-visual { background: rgba(34, 197, 94, 0.18); border: 1.5px solid var(--emerald-live); color: var(--emerald-live); animation: dsVerifyPop 0.45s cubic-bezier(0.16, 1, 0.3, 1); }
+.dock-status.verify .ds-title { color: #86efac; }
+.dock-status.reject { border-color: rgba(255, 0, 85, 0.88); box-shadow: inset 0 0 20px rgba(255, 0, 85, 0.2); animation: dsRejectShake 0.42s ease; }
+.dock-status.reject .ds-visual { background: rgba(255, 0, 85, 0.2); border: 1.5px solid var(--crimson-warn); color: #fda4af; animation: dsRejectPulse 0.65s ease-in-out infinite; }
+.dock-status.reject .ds-title { color: #fda4af; }
+.dock-status.deposit { border-color: rgba(255, 196, 0, 0.9); box-shadow: inset 0 0 20px rgba(255, 196, 0, 0.16); }
+.dock-status.deposit .ds-visual { width: 62px; background: rgba(255, 196, 0, 0.14); border: 1.5px solid var(--gold-primary); color: var(--gold-light); display: flex; align-items: center; justify-content: space-between; padding: 0 5px; }
+.ds-coin-stop { width: 8px; height: 8px; border-radius: 50%; background: #fbbf24; animation: dsCoinBounce 0.8s ease-in-out infinite; }
+.dock-status.deposit .ds-title { color: var(--gold-light); }
+.dock-status.expired { border-color: rgba(251, 146, 60, 0.9); box-shadow: inset 0 0 20px rgba(251, 146, 60, 0.16); }
+.dock-status.expired .ds-visual { background: rgba(251, 146, 60, 0.18); border: 1.5px solid #fb923c; color: #fed7aa; animation: dsHourglassFlip 1.2s ease-in-out infinite; }
+.dock-status.expired .ds-title { color: #fed7aa; }
+.ds-cta { margin-left: auto; padding: 5px 8px; border-radius: 7px; border: 1px solid rgba(255,255,255,0.35); background: rgba(255,255,255,0.1); color: #fff; font-family: 'Orbitron', sans-serif; font-size: 7.5px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+.ds-title { font-family: 'Orbitron', sans-serif; font-size: 9.5px; font-weight: 900; letter-spacing: 0.5px; }
+.ds-sub { font-size: 9.5px; font-weight: 700; color: #e2e8f0; line-height: 1.2; margin-top: 1px; }
 
-.dock-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 2px; border-top: 1px solid rgba(var(--accent-rgb), 0.22); font-family: 'Orbitron', sans-serif; font-size: 7.5px; font-weight: 800; color: var(--accent-soft); }
-.dock-logs { flex: 1; display: flex; align-items: center; gap: 3px; overflow-x: auto; scrollbar-width: none; }
+@keyframes dsVerifyPop { 0% { transform: scale(0.6); opacity: 0.2; } 70% { transform: scale(1.12); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
+@keyframes dsRejectShake { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+@keyframes dsRejectPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(0.92); } }
+@keyframes dsCoinBounce { 0%, 100% { transform: translateY(0); opacity: 0.45; } 50% { transform: translateY(-4px); opacity: 1; } }
+@keyframes dsHourglassFlip { 0%, 45% { transform: rotate(0deg); } 55%, 100% { transform: rotate(180deg); } }
+
+/* History Strip: Larger Dots (19px) + Golden Blinking Win */
+.dock-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 3px; border-top: 1px solid rgba(var(--accent-rgb), 0.22); font-family: 'Orbitron', sans-serif; font-size: 7.5px; font-weight: 800; color: var(--accent-soft); }
+.dock-logs { flex: 1; display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; padding: 2px 0; }
 .dock-logs::-webkit-scrollbar { display: none; }
-.hist-dot { width: 14px; height: 14px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0; font-size: 7px; font-weight: 900; }
+.hist-dot { width: 19px; height: 19px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0; font-size: 8.5px; font-weight: 900; }
 .hist-dot img { width: 100%; height: 100%; object-fit: contain; }
-.hist-w { border: 1px solid var(--emerald-live); background: rgba(34,197,94,0.2); }
-.hist-l { border: 1px solid var(--crimson-warn); background: rgba(255,0,85,0.2); }
+.hist-w { border: 1.5px solid var(--gold-primary); background: radial-gradient(circle, rgba(255, 242, 168, 0.35), rgba(255, 196, 0, 0.16)); animation: winGoldBlink 1.15s ease-in-out infinite; }
+.hist-l { border: 1px solid var(--crimson-warn); background: rgba(255, 0, 85, 0.2); }
+@keyframes winGoldBlink {
+  0%, 100% { opacity: 1; box-shadow: 0 0 6px rgba(255, 196, 0, 0.65); transform: scale(1); }
+  50% { opacity: 0.45; box-shadow: 0 0 13px rgba(255, 242, 168, 0.95); transform: scale(1.08); }
+}
+
 .v-footer-anim { display: inline-flex; align-items: flex-end; gap: 2px; height: 9px; }
 .v-footer-anim span { width: 2.5px; height: 100%; border-radius: 99px; background: linear-gradient(180deg, var(--accent-main), var(--emerald-live)); animation: footerEq 0.9s ease-in-out infinite; }
 .v-footer-anim span:nth-child(2) { animation-delay: 0.2s; }
@@ -155,7 +224,7 @@ body.dock-hidden #showDockBtn { display: inline-flex; align-items: center; gap: 
   <div class="splash-box">
     <img class="splash-logo" src="khelv.png" alt="DEV PDF PANNEL" onerror="this.style.display='none'">
     <div class="splash-title">DEV PDF PANNEL</div>
-    <div class="splash-sub" id="splashPdfSub">LATEST PDF :- 28/12</div>
+    <div class="splash-sub" id="splashPdfSub">LATEST PDF :- 31/12</div>
     <div class="splash-bar"><div class="splash-fill" id="splashFill"></div></div>
   </div>
 </div>
@@ -168,7 +237,7 @@ body.dock-hidden #showDockBtn { display: inline-flex; align-items: center; gap: 
       <img class="dock-logo" src="khelv.png" alt="DEV" onerror="this.style.display='none'">
       <div>
         <div class="dock-title">DEV PDF PANNEL</div>
-        <div class="dock-sub" id="trialsDisplay">LATEST PDF :- 28/12</div>
+        <div class="dock-sub" id="trialsDisplay">LATEST PDF :- 31/12</div>
       </div>
     </div>
     <div class="dock-right">
@@ -180,11 +249,23 @@ body.dock-hidden #showDockBtn { display: inline-flex; align-items: center; gap: 
 
   <div class="dock-body">
     <div class="dock-status" id="statusAnimOverlay">
-      <div class="ds-ring" id="saRing">✓</div>
-      <div>
+      <div class="ds-visual" id="dsVisual">✓</div>
+      <div style="min-width:0;flex:1;">
         <div class="ds-title" id="saTitle">VERIFYING...</div>
         <div class="ds-sub" id="saSub">Checking Firebase</div>
       </div>
+      <button class="ds-cta" id="dsActionBtn" style="display:none;" onclick="Auth.openDepositFrame()">DEPOSIT</button>
+    </div>
+
+    <div class="dock-dep-loader" id="depositLoaderOverlay">
+      <div class="ddl-top">
+        <span>WALLET CHECK</span>
+        <span id="depLoadPct">0%</span>
+      </div>
+      <div class="ddl-track">
+        <div class="ddl-fill" id="depLoadFill"></div>
+      </div>
+      <div class="ddl-sub">Deposit status verify ho raha hai...</div>
     </div>
 
     <div class="dock-scan" id="scanOverlay">
@@ -212,9 +293,18 @@ body.dock-hidden #showDockBtn { display: inline-flex; align-items: center; gap: 
     </div>
 
     <div class="pstate" id="depositScreen">
-      <div class="dep-msg" id="depSubText">UID Verify Ha — Ab 500–1000₹ Ka Deposit Karke Screenshot @nse_dev Ko Bhejein.</div>
+      <div class="dep-wallet-anim" aria-hidden="true">
+        <span class="dep-ico">👛</span>
+        <span class="dep-coin"></span>
+        <span class="dep-coin"></span>
+        <span class="dep-coin"></span>
+        <span class="dep-ico">🏦</span>
+      </div>
+      <div class="dep-msg" id="depSubText">
+        आपके wallet में आज कोई भी Deposit नहीं है। जल्दी से Deposit करके Deposit Screenshot <b>Dev Bhai (@nse_dev)</b> को भेज दो।
+      </div>
       <button class="w-btn-primary" onclick="Auth.openDepositFrame()">DEPOSIT</button>
-      <button class="dock-ico-btn" style="height:34px;" onclick="location.reload()">RETRY</button>
+      <button class="dock-ico-btn" style="height:34px;" onclick="window.AudioFX?.stopDeposit(); location.reload()">RETRY</button>
     </div>
 
     <div class="pstate" id="wingoScreen">
@@ -233,7 +323,6 @@ body.dock-hidden #showDockBtn { display: inline-flex; align-items: center; gap: 
         <div class="w-center">
           <div style="text-align:center;">
             <div class="w-call ready" id="predSize">READY</div>
-            <span class="w-win-badge" id="winStamp">WIN ✓</span>
           </div>
           <div class="w-ball-ring">
             <input type="hidden" id="in-n1"><input type="hidden" id="in-n2">
@@ -285,14 +374,46 @@ window.applyAdminTheme = function(themeName) {
 applyAdminTheme("purple");
 window.toggleDock = function(hide) { document.body.classList.toggle("dock-hidden", Boolean(hide)); };
 
+window.AudioFX = {
+  depositAudio: null,
+  playDeposit() {
+    try {
+      if (!this.depositAudio) {
+        this.depositAudio = new Audio("Deposit.mp3");
+        this.depositAudio.preload = "auto";
+        this.depositAudio.volume = 0.9;
+      }
+      this.depositAudio.currentTime = 0;
+      this.depositAudio.play().catch(() => {});
+    } catch (_) {}
+  },
+  stopDeposit() {
+    try {
+      if (this.depositAudio) {
+        this.depositAudio.pause();
+        this.depositAudio.currentTime = 0;
+      }
+    } catch (_) {}
+  }
+};
+
 window.StatusFX = {
-  show(mode, icon, title, sub, ms = 700) {
+  timer: null,
+  show(mode, title, sub, ms = 1400, showDepositCta = false) {
     return new Promise(resolve => {
-      const ov = document.getElementById("statusAnimOverlay"), ring = document.getElementById("saRing"), t = document.getElementById("saTitle"), s = document.getElementById("saSub");
+      clearTimeout(this.timer);
+      const ov = document.getElementById("statusAnimOverlay"), vis = document.getElementById("dsVisual"), t = document.getElementById("saTitle"), s = document.getElementById("saSub"), cta = document.getElementById("dsActionBtn");
       if (!ov) return resolve();
       ov.className = `dock-status show ${mode}`;
-      if (ring) ring.textContent = icon; if (t) t.textContent = title; if (s) s.textContent = sub;
-      setTimeout(() => { ov.className = "dock-status"; resolve(); }, ms);
+      if (vis) {
+        if (mode === "deposit") vis.innerHTML = `<span>👛</span><span class="ds-coin-stop"></span><span>🏦</span>`;
+        else if (mode === "reject") vis.textContent = "⛔";
+        else if (mode === "expired") vis.textContent = "⏳";
+        else vis.textContent = "✓";
+      }
+      if (t) t.textContent = title; if (s) s.textContent = sub;
+      if (cta) cta.style.display = showDepositCta ? "inline-flex" : "none";
+      this.timer = setTimeout(() => { ov.className = "dock-status"; if (cta) cta.style.display = "none"; resolve(); }, ms);
     });
   }
 };
@@ -323,11 +444,9 @@ window.StatusFX = {
   function step() {
     const w = dock.clientWidth || 360, h = dock.clientHeight || 150;
     const rgb = getComputedStyle(document.body).getPropertyValue("--accent-rgb").trim() || "192, 132, 252";
-    ctx.clearRect(0, 0, w, h);
-    ctx.fillStyle = `rgba(${rgb}, 0.7)`;
+    ctx.clearRect(0, 0, w, h); ctx.fillStyle = `rgba(${rgb}, 0.7)`;
     for (const d of dots) {
-      d.x = (d.x + d.vx + 1) % 1;
-      d.y = (d.y + d.vy + 1) % 1;
+      d.x = (d.x + d.vx + 1) % 1; d.y = (d.y + d.vy + 1) % 1;
       ctx.beginPath(); ctx.arc(d.x * w, d.y * h, d.r, 0, Math.PI * 2); ctx.fill();
     }
     if (!document.hidden) raf = requestAnimationFrame(step);
@@ -355,6 +474,9 @@ window.SoundFX = class {
   }
 };
 
+const DEPOSIT_HI_MSG =
+  "आपके wallet में आज कोई भी Deposit नहीं है। जल्दी से Deposit करके Deposit Screenshot <b>Dev Bhai (@nse_dev)</b> को भेज दो।";
+
 const B64 = {
   cfg: "eyJhcGlLZXkiOiJBSXphU3lBSmszRTVJdGN6N0RVLW9wX2Jxd2dxU29ibUQ4cmZOcTgiLCJhdXRoRG9tYWluIjoic2lra2ltYWl0b29sLmZpcmViYXNlYXBwLmNvbSIsImRhdGFiYXNlVVJMIjoiaHR0cHM6Ly9zaWtraW1haXRvb2wtZGVmYXVsdC1ydGRiLmFzaWEtc291dGhlYXN0MS5maXJlYmFzZWRhdGFiYXNlLmFwcCIsInByb2plY3RJZCI6InNpa2tpbWFpdG9vbCJ9",
   p1m: "cGF0dGVybnM=", p30s: "cGF0dGVybnNfMzBz",
@@ -371,7 +493,7 @@ const DB_PATHS = { "30s": dec(B64.p30s), "1m": dec(B64.p1m) };
 
 function getTodayDDMM() {
   const parts = {}; new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kolkata", day: "2-digit", month: "2-digit" }).formatToParts(new Date()).forEach(x => { parts[x.type] = x.value; });
-  return `${parts.day || "28"}/${parts.month || "12"}`;
+  return `${parts.day || "31"}/${parts.month || "12"}`;
 }
 
 let currentPeriod = "", globalPdfDate = `LATEST PDF :- ${getTodayDDMM()}`;
@@ -401,7 +523,6 @@ function setReadyPlaceholder() {
   const s = document.getElementById("predSize"); s.textContent = "READY"; s.className = "w-call";
   document.getElementById("disp-n1").style.display = "none"; document.getElementById("disp-n2").style.display = "none";
   document.getElementById("predNumTxt").style.display = "block"; document.getElementById("predNumTxt").textContent = "?";
-  document.getElementById("winStamp").style.display = "none";
 }
 function setDualPredictNumbers(n1, n2) {
   document.getElementById("predNumTxt").style.display = "none";
@@ -411,6 +532,23 @@ function setDualPredictNumbers(n1, n2) {
 function setSingleCircleNumber(num) {
   document.getElementById("predNumTxt").style.display = "none"; document.getElementById("disp-n2").style.display = "none";
   const d1 = document.getElementById("disp-n1"); d1.src = `${num}.png`; d1.style.display = "block"; triggerBallBurst();
+}
+
+function runNormalDepositLoader(ms = 1400) {
+  return new Promise(resolve => {
+    const ov = document.getElementById("depositLoaderOverlay"), fill = document.getElementById("depLoadFill"), pct = document.getElementById("depLoadPct");
+    if (!ov) return resolve();
+    ov.classList.add("show");
+    if (fill) fill.style.width = "0%";
+    if (pct) pct.textContent = "0%";
+    const start = Date.now();
+    const iv = setInterval(() => {
+      const r = Math.min(1, (Date.now() - start) / ms);
+      if (fill) fill.style.width = Math.round(r * 100) + "%";
+      if (pct) pct.textContent = Math.round(r * 100) + "%";
+      if (r >= 1) { clearInterval(iv); ov.classList.remove("show"); resolve(); }
+    }, 60);
+  });
 }
 
 function runFiveSecScan(onDone) {
@@ -435,9 +573,14 @@ function getDeviceToken() { let t = localStorage.getItem("device_token"); if (!t
 function getDeviceFingerprint() { let f = localStorage.getItem("device_fp"); if (!f) { f = "DFP_" + hashString([navigator.userAgent, screen.width, screen.height].join("|")); localStorage.setItem("device_fp", f); } return f; }
 async function getClientIpKey() { try { const ctrl = new AbortController(); setTimeout(() => ctrl.abort(), 1800); const j = await (await fetch(dec(B64.ipApi), { signal: ctrl.signal })).json(); if (j?.ip) return j.ip.replace(/[^a-zA-Z0-9]/g, "_"); } catch (_) {} return "IP_" + getDeviceFingerprint(); }
 async function enforceBlacklist() {
-  const dev = getDeviceToken(), fp = getDeviceFingerprint(), ip = await getClientIpKey();
-  const [a, b, c] = await Promise.all([get(ref(db, "blacklist_ips/" + ip)), get(ref(db, "blacklist_devices/" + fp)), get(ref(db, "blacklist_devices/" + dev))]);
-  if (a.exists() || b.exists() || c.exists()) { document.body.innerHTML = "<div style='color:#ff0055;display:flex;height:100vh;align-items:center;justify-content:center;font-family:Orbitron'>ACCESS BLOCKED</div>"; throw new Error("BLACKLISTED"); }
+  try {
+    const dev = getDeviceToken(), fp = getDeviceFingerprint(), ip = await getClientIpKey();
+    const [a, b, c] = await Promise.all([get(ref(db, "blacklist_ips/" + ip)), get(ref(db, "blacklist_devices/" + fp)), get(ref(db, "blacklist_devices/" + dev))]);
+    if (a.exists() || b.exists() || c.exists()) {
+      document.body.innerHTML = "<div style='color:#ff0055;display:flex;height:100vh;align-items:center;justify-content:center;font-family:Orbitron'>ACCESS BLOCKED</div>";
+      throw new Error("BLACKLISTED");
+    }
+  } catch (e) { if (e.message === "BLACKLISTED") throw e; }
 }
 
 window.Util = class { static toast(msg) { const t = document.getElementById("toast"); t.textContent = msg; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 2200); } };
@@ -459,45 +602,65 @@ setInterval(() => { document.getElementById("pingValue").textContent = (Math.flo
 window.addEventListener("beforeunload", () => { remove(ref(db, "active_sessions/" + getDeviceToken())).catch(() => {}); });
 
 window.Auth = class {
-  static openDepositFrame() { setFrameSrcIfChanged(globalDepositLink); }
-  static showTrialOverScreen(msg) { showState("depositScreen"); if (msg) document.getElementById("depSubText").innerHTML = msg; setFrameSrcIfChanged(globalDepositLink); }
+  static openDepositFrame() { setFrameSrcIfChanged(globalDepositLink); window.AudioFX?.playDeposit(); }
+  static showTrialOverScreen(msg = DEPOSIT_HI_MSG) {
+    showState("depositScreen");
+    document.getElementById("depSubText").innerHTML = msg || DEPOSIT_HI_MSG;
+    setFrameSrcIfChanged(globalDepositLink);
+    window.AudioFX?.playDeposit();
+  }
   static async verify() {
-    await enforceBlacklist();
-    const uid = document.getElementById("uidInput").value.trim();
-    if (!new RegExp(`^\\d{${uidMinDigits},${uidMaxDigits}}$`).test(uid)) return StatusFX.show("reject", "✕", "UID REJECTED", `Enter ${uidMinDigits}–${uidMaxDigits} digits`, 900);
-    await StatusFX.show("verify", "◎", "VERIFYING UID...", "Scanning Firebase...", 500);
-    const s = (await get(ref(db, "settings"))).val() || {};
-    if (s.maintenance_mode === true) return StatusFX.show("reject", "✕", "MAINTENANCE", "Paused by Admin", 900);
-    const maxTrials = parseInt(s.free_trials ?? 10, 10);
-    currentUid = uid; currentFpKey = getDeviceFingerprint(); currentIpKey = await getClientIpKey(); const dev = getDeviceToken();
-    const uSnap = await get(ref(db, "approved_uids/" + uid));
-    if (uSnap.exists()) {
-      const u = uSnap.val();
-      if (u.active === false) return StatusFX.show("reject", "✕", "UID DISABLED", "Blocked by Admin", 900);
-      if (u.expireAt && Date.now() > u.expireAt) { await StatusFX.show("deposit", "₹", "UID EXPIRED", "Renew via @nse_dev", 950); return this.showTrialOverScreen("UID expired. Renew via <b>@nse_dev</b>."); }
-      if (!u.deviceId) await update(ref(db, "approved_uids/" + uid), { deviceId: dev, fingerprint: currentFpKey, lastLoginIp: currentIpKey });
-      else if (u.deviceId !== dev) return StatusFX.show("reject", "✕", "UID REJECTED", "Bound to another device", 900);
-      await StatusFX.show("verify", "✓", "UID VERIFIED", "Access Granted", 450);
-      isTrialSession = false; this.grant(); return;
+    try {
+      await enforceBlacklist();
+      const uid = document.getElementById("uidInput").value.trim();
+      if (!new RegExp(`^\\d{${uidMinDigits},${uidMaxDigits}}$`).test(uid)) {
+        return StatusFX.show("reject", "UID REJECTED", `Sahi ${uidMinDigits}–${uidMaxDigits} digit UID daalo.`, 1300);
+      }
+      await StatusFX.show("verify", "VERIFYING UID...", "Firebase registry check ho raha hai.", 600);
+      const s = (await get(ref(db, "settings"))).val() || {};
+      if (s.maintenance_mode === true) return StatusFX.show("reject", "MAINTENANCE", "Admin ne server pause kiya hai.", 1300);
+      const maxTrials = parseInt(s.free_trials ?? 10, 10);
+      currentUid = uid; currentFpKey = getDeviceFingerprint(); currentIpKey = await getClientIpKey(); const dev = getDeviceToken();
+      const uSnap = await get(ref(db, "approved_uids/" + uid));
+      if (uSnap.exists()) {
+        const u = uSnap.val();
+        if (u.active === false) return StatusFX.show("reject", "UID BLOCKED", "Admin ne UID reject/lock kiya hai.", 1450);
+        if (u.expireAt && Date.now() > u.expireAt) {
+          await StatusFX.show("expired", "UID EXPIRED", "Validity khatam — @nse_dev se renew karo.", 1200, true);
+          await runNormalDepositLoader(1200);
+          return this.showTrialOverScreen(DEPOSIT_HI_MSG);
+        }
+        if (!u.deviceId) await update(ref(db, "approved_uids/" + uid), { deviceId: dev, fingerprint: currentFpKey, lastLoginIp: currentIpKey });
+        else if (u.deviceId !== dev) return StatusFX.show("reject", "UID REJECTED", "Yeh UID dusre device se lock hai.", 1450);
+        await StatusFX.show("verify", "UID VERIFIED", "Access mil gaya — Wingo ready hai.", 800);
+        isTrialSession = false; this.grant(); return;
+      }
+      if (maxTrials <= 0) {
+        await StatusFX.show("deposit", "DEPOSIT NAHI HAI", "Deposit karke screenshot @nse_dev ko bhejo.", 1050, true);
+        await runNormalDepositLoader(1400);
+        return this.showTrialOverScreen(DEPOSIT_HI_MSG);
+      }
+      const [fS, iS] = await Promise.all([get(ref(db, "trial_locks/" + currentFpKey)), get(ref(db, "trial_ips/" + currentIpKey))]);
+      const used = Math.max(parseInt(fS.val()?.trials_used || 0, 10), parseInt(iS.val()?.trials_used || 0, 10));
+      if (used >= maxTrials) {
+        await StatusFX.show("expired", "TRIAL OVER", "Free trial khatam — Deposit karke prove bhejo.", 1200, true);
+        await runNormalDepositLoader(1200);
+        return this.showTrialOverScreen(DEPOSIT_HI_MSG);
+      }
+      await StatusFX.show("verify", "TRIAL APPROVED", `${Math.max(0, maxTrials - used)} trials remaining.`, 800);
+      isTrialSession = true; this.grant();
+    } catch (err) {
+      if (err?.message !== "BLACKLISTED") Util.toast("Connection issue — retry.");
     }
-    if (maxTrials <= 0) {
-      await StatusFX.show("deposit", "₹", "DEPOSIT REQUIRED", "500–1000₹ + Proof to @nse_dev", 900);
-      await new Promise(resolve => runFiveSecScan(resolve));
-      return this.showTrialOverScreen("<b>UID Verify Ha</b> — Ab <b>500–1000₹</b> Deposit Karke Screenshot <b>Dev Bhai (@nse_dev)</b> Ko Bhejein.");
-    }
-    const [fS, iS] = await Promise.all([get(ref(db, "trial_locks/" + currentFpKey)), get(ref(db, "trial_ips/" + currentIpKey))]);
-    const used = Math.max(parseInt(fS.val()?.trials_used || 0, 10), parseInt(iS.val()?.trials_used || 0, 10));
-    if (used >= maxTrials) { await StatusFX.show("deposit", "₹", "TRIAL OVER", "Deposit + Proof to @nse_dev", 900); return this.showTrialOverScreen("Trial over. Screenshot bhejein <b>@nse_dev</b>."); }
-    await StatusFX.show("verify", "✓", "TRIAL APPROVED", `${Math.max(0, maxTrials - used)} Left`, 450);
-    isTrialSession = true; this.grant();
   }
   static grant() {
+    window.AudioFX?.stopDeposit();
     uidVerifiedFlag = true; setReadyPlaceholder(); showState("wingoScreen");
     document.getElementById("wingoMaintBox").style.display = wingoControl.maintenance ? "block" : "none";
     document.getElementById("wingoActiveControls").style.display = wingoControl.maintenance ? "none" : "flex";
     setFrameSrcIfChanged((wingoControl.link || "").trim() || DEFAULT_WINGO_URL);
     Engine.switchMode("1m"); Engine.startTimer();
-    set(ref(db, "active_sessions/" + getDeviceToken()), { uid: currentUid, modeType: isTrialSession ? "TRIAL" : "VIP", login_time: Date.now(), last_active: Date.now() });
+    set(ref(db, "active_sessions/" + getDeviceToken()), { uid: currentUid, modeType: isTrialSession ? "TRIAL" : "VIP", login_time: Date.now(), last_active: Date.now() }).catch(() => {});
     Util.toast("UID Verified!");
   }
 };
@@ -552,10 +715,11 @@ window.Engine = class {
           this.detailedLogs.push(this.pendingPrediction);
           if (win) {
             this.stats.W++; this.stats.currentStreak++; this.stats.maxStreak = Math.max(this.stats.maxStreak, this.stats.currentStreak);
-            const ps = document.getElementById("predSize"); ps.textContent = `${realSize} WIN`; ps.className = `w-call ${realSize === "BIG" ? "big" : "small"}`;
-            setSingleCircleNumber(lastNum); document.getElementById("winStamp").style.display = "inline";
+            const ps = document.getElementById("predSize"); ps.textContent = realSize; ps.className = `w-call ${realSize === "BIG" ? "big" : "small"}`;
+            setSingleCircleNumber(lastNum);
           } else { this.stats.L++; this.stats.currentStreak = 0; }
-          this.renderHistory(); this.syncUidReportToDB(this.pendingPrediction); this.lastPredictedPeriod = null; this.pendingPrediction = null;
+          this.renderHistory(); this.syncUidReportToDB(this.pendingPrediction).catch(() => {});
+          this.lastPredictedPeriod = null; this.pendingPrediction = null;
         }
         this.apiPeriod = nextPeriod;
       }
@@ -570,7 +734,7 @@ window.Engine = class {
     document.getElementById("displayPeriod").textContent = currentPeriod.slice(-6);
     document.getElementById("displayTimer").textContent = String(rem).padStart(2, "0");
     if (rem === 58 || rem === 28) this.syncPeriodFromAPI();
-    if (rem === 59 || rem === 29) { this.apiPeriod = null; document.getElementById("winStamp").style.display = "none"; }
+    if (rem === 59 || rem === 29) this.apiPeriod = null;
   }
   static async analyze() {
     if (wingoControl.maintenance) return Util.toast("Maintenance.");
